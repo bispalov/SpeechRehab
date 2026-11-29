@@ -1076,6 +1076,66 @@
         #numScreen .nm-key.ok { background: #2e7d32; color: #fff; font-size: 20px; }
         #numScreen .nm-key.del { font-size: 26px; }
         #numScreen .nm-sumline { font-size: 20px; margin-top: 8px; overflow-wrap: anywhere; }
+        /* 📅 Какой сегодня день — выделенная карточка на стартовом экране и экран режима (тёмная тема: без светлых плашек) */
+        .mode-card.day-home { border: 3px solid #ffb300; background: linear-gradient(135deg, rgba(255, 179, 0, 0.16), rgba(255, 179, 0, 0.04)); padding: 16px; margin-bottom: 6px; }
+        .mode-card.day-home .mode-title { font-size: 1.3em; }
+        .mode-card.day-home.day-live .mode-desc { opacity: 1; display: flex; flex-direction: column; gap: 2px; }
+        .day-home-wd { font-size: clamp(24px, 7.5vw, 34px); font-weight: 800; line-height: 1.15; white-space: nowrap; overflow-wrap: normal; }
+        .day-home-date { font-size: clamp(18px, 5.2vw, 22px); font-weight: 700; }
+        .day-home-ev { font-size: 17px; font-weight: 700; }
+        #dayScreen .day-card { text-align: center; border: 3px solid #ffb300; border-radius: 18px; padding: 14px 10px; background: rgba(255, 179, 0, 0.10); }
+        #dayScreen .day-wd { font-size: clamp(34px, 12vw, 64px); font-weight: 900; line-height: 1.05; white-space: nowrap; overflow-wrap: normal; }
+        #dayScreen .day-date { font-size: clamp(26px, 8vw, 40px); font-weight: 800; margin-top: 4px; }
+        #dayScreen .day-ps { font-size: clamp(19px, 5.6vw, 24px); font-weight: 700; margin-top: 6px; }
+        #dayScreen .day-ev-line { font-size: clamp(18px, 5.4vw, 22px); font-weight: 700; margin-top: 8px; padding: 6px 8px; border-radius: 10px; border: 2px dashed #ffb300; overflow-wrap: anywhere; }
+        #dayScreen .day-ctl { margin-top: 10px; flex-wrap: wrap; }
+        #dayScreen .day-ctl > button { flex: 1 1 140px; width: auto; min-width: 0; white-space: normal; }
+        #dayScreen .assist-btn { min-height: 48px; }
+        #dayScreen .day-evdel { min-width: 52px; min-height: 48px; }
+        #dayScreen .day-start, #dayScreen .day-evbtn, #dayScreen .day-tocard { margin-top: 12px; }
+        .day-cal { margin-top: 12px; }
+        .day-cal-h { text-align: center; font-weight: 800; font-size: 20px; margin-bottom: 6px; }
+        .day-cal-g { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+        .day-cal-w { text-align: center; font-weight: 800; font-size: 15px; opacity: 0.85; padding: 2px 0; }
+        .day-cal-w.now { color: #ffb300; opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+        .day-cal-d { text-align: center; font-size: clamp(15px, 4.6vw, 20px); font-weight: 700; padding: 6px 0; border-radius: 8px; position: relative; border: 2px solid transparent; }
+        .day-cal-d.we, .day-cal-w.we { color: #ef9a9a; }
+        .day-cal-d.today { border-color: #ffb300; background: rgba(255, 179, 0, 0.25); color: var(--text-color); opacity: 1; font-weight: 900; }
+        .day-cal.mini .day-cal-h { font-size: 17px; margin-bottom: 2px; }
+        .day-cal.mini .day-cal-d { padding: 2px 0; font-size: clamp(14px, 4.2vw, 17px); }
+        .day-cal.mini .day-cal-w { font-size: 13px; padding: 0; }
+        .day-cal-d.ev::after { content: ''; position: absolute; left: 50%; bottom: 2px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #4fc3f7; }
+        #dayScreen .day-q, #dayPop .day-q { text-align: center; font-size: clamp(24px, 7.2vw, 32px); font-weight: 800; line-height: 1.25; margin: 10px 0; overflow-wrap: anywhere; }
+        #dayScreen .day-model { text-align: center; border: 3px solid #43a047; border-radius: 14px; padding: 8px; margin: 8px 0; }
+        #dayScreen .day-model.bad { border-color: #ffb300; }
+        #dayScreen .day-model-l { font-size: 17px; font-weight: 700; opacity: 0.85; }
+        #dayScreen .day-model-x { font-size: clamp(26px, 8vw, 40px); font-weight: 900; overflow-wrap: anywhere; }
+        #dayScreen .day-letters { text-align: center; font-size: clamp(22px, 7vw, 30px); font-weight: 800; margin: 6px 0; }
+        #dayScreen .day-reptitle { font-size: clamp(22px, 6.6vw, 28px); margin-top: 10px; }
+        #dayScreen .fp-choices, #dayPop .fp-choices { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+        #dayScreen .fp-choices.fp-yn { grid-template-columns: 1fr 1fr; }
+        #dayScreen .fp-choice, #dayPop .fp-choice { width: 100%; min-height: 64px; padding: 8px 12px; font-size: clamp(22px, 7vw, 30px); font-weight: 800; border-radius: 16px; border: 3px solid var(--input-border); background: var(--card-bg); color: var(--text-color); cursor: pointer; overflow-wrap: anywhere; line-height: 1.2; }
+        #dayScreen .fp-yn .fp-choice { min-height: 84px; }
+        #dayScreen .fp-choice.day-hint { border-color: #43a047; box-shadow: 0 0 0 3px rgba(67, 160, 71, 0.45); }
+        #dayPop .fp-choice.day-right { border-color: #43a047; box-shadow: 0 0 0 3px rgba(67, 160, 71, 0.45); }
+        #dayPop .fp-choice.day-wrong { opacity: 0.55; }
+        #dayScreen .day-micyn { width: 100%; min-height: 56px; margin-top: 10px; font-size: 20px; }
+        #dayScreen .nm-mic.rec, #dayScreen .day-micyn.rec, #dayScreen .day-cardmic.rec { background: #B3261E; color: #fff; }
+        #dayScreen .nm-mic { position: sticky; bottom: 8px; z-index: 5; width: 100%; min-height: 64px; margin-top: 12px; font-size: 22px; }
+        #dayScreen .nm-cue, #dayScreen .day-choices.nm-cue { animation: nmCue 0.9s ease-in-out 3; }
+        .res-calm { color: #ffb300; font-weight: bold; }
+        [data-theme="light"] .res-calm, :root:not([data-theme="dark"]) .res-calm { color: #b26a00; }
+        #dayScreen .day-evform .control-group { margin-bottom: 8px; }
+        #dayScreen .day-evform input, #dayScreen .day-evform select { width: 100%; min-height: 48px; font-size: 18px; box-sizing: border-box; }
+        [data-theme="dark"] #dayScreen .day-evform input, [data-theme="dark"] #dayScreen .day-evform select { color-scheme: dark; background: var(--input-bg); color: var(--text-color); border: 2px solid var(--input-border); }
+        #dayScreen .day-evtxt { text-align: left; }
+        #dayScreen .day-evitem { align-items: center; margin-top: 8px; }
+        #dayScreen .day-evitem.past { opacity: 0.6; }
+        #dayScreen .day-evtxt { flex: 1 1 auto; min-width: 0; font-size: 18px; overflow-wrap: anywhere; }
+        #dayPop { z-index: 990; }
+        #dayPop .day-pop h2 { margin: 0 0 6px; font-size: 1.2em; }
+        #dayPop .day-poplater, #dayPop .day-popok { margin-top: 12px; min-height: 52px; }
+        #dayPop .day-popres { text-align: center; font-size: 22px; margin-top: 10px; }
         /* 💬 Фразы на слух */
         #fphScreen .nm-show { padding: 12px 8px; text-align: center; }
         #fphScreen .nm-hidden { width: auto; min-width: 140px; min-height: 120px; padding: 8px 28px; font-size: 64px; border-radius: 16px; border: 3px dashed var(--input-border); background: transparent; color: var(--text-color); cursor: pointer; }
@@ -1282,6 +1342,10 @@
             <p class="bk-note" id="keepAwakeNote"></p>
         </div>
             </div>
+        </div>
+        <div class="sg" data-g="day">
+            <button type="button" class="sg-h" onclick="settToggle('day')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-t" id="sgt_day"></span></button>
+            <div class="sg-b" id="daySettBox"></div>
         </div>
         <div class="sg" data-g="train">
             <button type="button" class="sg-h" onclick="settToggle('train')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-t" id="sgt_train"></span></button>
@@ -1492,6 +1556,9 @@
     </div>
 </div>
 
+<div id="dayPop" class="help-overlay hidden">
+    <div class="help-panel day-pop" role="dialog" aria-modal="true" id="dayPopBox"></div>
+</div>
 <div id="brwOverlay" class="help-overlay hidden">
     <div class="help-panel brw-panel" role="dialog" aria-modal="true" aria-labelledby="brwTitle">
         <h2 id="brwTitle"></h2>
@@ -1577,6 +1644,10 @@
 
     <div id="modeSelect" class="screen">
         <div class="step-title" id="modeIntro">Choose a training mode:</div>
+        <button class="mode-card day-home" data-m="day" onclick="startMode('day')">
+            <span class="mode-title" id="modeDayTitle"></span>
+            <span class="mode-desc" id="modeDayDesc"></span>
+        </button>
         <div class="home-today" id="homeToday" style="display:none"></div>
         <div class="control-group">
             <label for="modeCategorySelect" id="modeCatLabel">Word category:</label>
@@ -1632,6 +1703,7 @@
     <div id="readScreen" class="screen hidden"></div>
     <div id="numScreen" class="screen hidden"></div>
     <div id="fphScreen" class="screen hidden"></div>
+    <div id="dayScreen" class="screen hidden"></div>
     <div id="quizScreen" class="screen hidden"></div>
     <div id="abcScreen" class="screen hidden"></div>
     <div id="phrScreen" class="screen hidden"></div>
@@ -2256,7 +2328,7 @@
 
     // Группы настроек: открыта одна; при открытии из режима раскрывается его группа
     let settCur = 'main';
-    const SETT_FOR = { full: 'train', listen: 'train', quiz: 'train', wr: 'train', abc: 'abc', hear: 'abc', phr: 'phr', ser: 'ser', read: 'read', num: 'num', fph: 'fph' };
+    const SETT_FOR = { full: 'train', listen: 'train', quiz: 'train', wr: 'train', abc: 'abc', hear: 'abc', phr: 'phr', ser: 'ser', read: 'read', num: 'num', fph: 'fph', day: 'day' };
     function settToggle(g) { settShow(settCur === g ? '' : g); }
     function settShow(g) {
         settCur = g;
@@ -3142,7 +3214,7 @@
     }
 
     // Статистика по режимам: в каком режиме сейчас человек (полный тренажёр, слух, тест, письмо; перечисления — отдельно)
-    const STAT_MODES = { full: 1, listen: 1, quiz: 1, wr: 1, read: 1, num: 1, fph: 1 };
+    const STAT_MODES = { full: 1, listen: 1, quiz: 1, wr: 1, read: 1, num: 1, fph: 1, day: 1 };
     function statDayKey() {
         const d = new Date();
         return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -3230,7 +3302,7 @@
     }
 
     let statsTab = 'all';
-    const STAT_TABS = ['all', 'full', 'ser', 'listen', 'read', 'num', 'fph', 'wr'];
+    const STAT_TABS = ['all', 'day', 'full', 'ser', 'listen', 'read', 'num', 'fph', 'wr'];
     function statTabName(t) {
         if (t === 'all') return ex().stAll;
         if (t === 'ser') return sT().title;
@@ -3238,6 +3310,7 @@
         if (t === 'read') return rdT().title;
         if (t === 'num') return nmT().title;
         if (t === 'fph') return fpT().title;
+        if (t === 'day') return dayT().title;
         return t === 'full' ? mt().fullTitle : mt().listenTitle;
     }
     // Таблица по дням: сегодня и последние 7 дней с занятиями
@@ -3364,7 +3437,7 @@
         return false;
     }
     function mlModeName(m) {
-        const id = { full: 'modeFullTitle', ser: 'modeSerTitle', listen: 'modeListenTitle', read: 'modeReadTitle', num: 'modeNumTitle', fph: 'modeFphTitle', quiz: 'modeQuizTitle', phr: 'modePhrTitle' }[m];
+        const id = { full: 'modeFullTitle', ser: 'modeSerTitle', listen: 'modeListenTitle', read: 'modeReadTitle', num: 'modeNumTitle', fph: 'modeFphTitle', day: 'modeDayTitle', quiz: 'modeQuizTitle', phr: 'modePhrTitle' }[m];
         const el = id && document.getElementById(id);
         return (el && el.textContent.trim()) || m;
     }
@@ -4368,7 +4441,7 @@
 
     function mt() { return modeI18n[currentLang] || modeI18n.ru; }
 
-    const SCREEN_IDS = { select: 'modeSelect', listen: 'listenScreen', read: 'readScreen', num: 'numScreen', fph: 'fphScreen', quiz: 'quizScreen', abc: 'abcScreen', full: 'fullTrainer', phr: 'phrScreen', hear: 'hearScreen', ser: 'serScreen', wr: 'wrScreen' };
+    const SCREEN_IDS = { select: 'modeSelect', listen: 'listenScreen', read: 'readScreen', num: 'numScreen', fph: 'fphScreen', day: 'dayScreen', quiz: 'quizScreen', abc: 'abcScreen', full: 'fullTrainer', phr: 'phrScreen', hear: 'hearScreen', ser: 'serScreen', wr: 'wrScreen' };
     let screenName = 'select', modeLang = null, modeCatChanged = false, modeRec = null;
     const quiz = { words: [], i: 0, results: [], active: false, answered: false, cur: null };
 
@@ -4380,7 +4453,7 @@
 
     // Идёт ли сейчас распознавание речи в каком-либо режиме
     function micBusy() {
-        try { return !!modeRec || isRecording || ser.listening || phr.listening || HP.busy() || rd.recording || nm.listening || fp.listening || !!fp.mr; } catch (e) { return false; }
+        try { return !!modeRec || isRecording || ser.listening || phr.listening || HP.busy() || rd.recording || nm.listening || fp.listening || !!fp.mr || dd.listening; } catch (e) { return false; }
     }
 
     function stopModeSpeech() {
@@ -4411,6 +4484,7 @@
               phr1: 'Нажмите и скажите новую фразу.', phr2: 'Или впишите фразу и нажмите «Добавить».', phr3: 'Нажмите на фразу, чтобы потренировать её.',
               read1: 'Впишите слово, которое трудно понять на слух, и нажмите «Добавить».', read2: 'Нажмите, чтобы начать тренировку.', read3: 'Читайте по слогам вслед за подсветкой. Нажмите на слог — он прозвучит.', read4: 'Нажмите и прочитайте слово вслух — приложение скажет, верно ли.', read5: 'Здесь можно записать себя и сравнить с тем, как правильно.',
               num1: 'Приложение говорит число. Нажмите здесь, чтобы послушать ещё раз.', num2: 'Ещё раз или медленно — если не расслышали.', num3: 'Ответьте здесь. Если ошибётесь, число появится крупно: прочитайте его вслух, потом послушайте снова.',
+              day1: 'Здесь крупно — какой сегодня день, число, время дня. «🔊 Послушать» читает это вслух.', day2: 'Календарь месяца: сегодняшний день в рамке, ваши события отмечены точкой.', day3: 'Вопросы о сегодняшнем дне — с подсказками. Ошибиться не страшно: приложение спокойно покажет ответ.', day4: 'Здесь можно добавить свои события: приезды, врача, дни рождения.',
               fph1: 'Приложение говорит фразу. Нажмите здесь, чтобы послушать ещё раз.', fph2: 'Ещё раз или медленно — по словам.', fph3: 'Ответьте здесь. Если ошибётесь, фраза появится крупно, а неверно услышанные слова будут выделены.', fph4: 'Здесь можно добавить свои фразы и записать их своим голосом.' },
         uk: { offer: 'Показати, як тут займатися?', yes: '▶ Так, показати', no: 'Не зараз', next: 'Далі ➔', end: '✕ Завершити', finish: 'Готово ✔',
               done: 'Готово! Навчання можна повторити: ❓ → «🎓 Навчання».', help: '🎓 Навчання', offerLbl: 'Пропонувати навчання під час першого входу в режим',
@@ -4425,6 +4499,7 @@
               phr1: 'Натисніть і скажіть нову фразу.', phr2: 'Або впишіть фразу й натисніть «Додати».', phr3: 'Натисніть на фразу, щоб потренувати її.',
               read1: 'Впишіть слово, яке важко зрозуміти на слух, і натисніть «Додати».', read2: 'Натисніть, щоб почати тренування.', read3: 'Читайте по складах слідом за підсвічуванням. Натисніть на склад — він прозвучить.', read4: 'Натисніть і прочитайте слово вголос — застосунок скаже, чи правильно.', read5: 'Тут можна записати себе й порівняти з тим, як правильно.',
               num1: 'Застосунок каже число. Натисніть тут, щоб послухати ще раз.', num2: 'Ще раз або повільно — якщо не розчули.', num3: 'Відповідайте тут. Якщо помилитеся, число з’явиться великим: прочитайте його вголос, потім послухайте знову.',
+              day1: 'Тут великим — який сьогодні день, число, час доби. «🔊 Послухати» читає це вголос.', day2: 'Календар місяця: сьогоднішній день у рамці, ваші події позначено крапкою.', day3: 'Питання про сьогоднішній день — з підказками. Помилитися не страшно: застосунок спокійно покаже відповідь.', day4: 'Тут можна додати свої події: приїзди, лікаря, дні народження.',
               fph1: 'Застосунок каже фразу. Натисніть тут, щоб послухати ще раз.', fph2: 'Ще раз або повільно — по словах.', fph3: 'Відповідайте тут. Якщо помилитеся, фраза з’явиться великим, а неправильно почуті слова буде виділено.', fph4: 'Тут можна додати свої фрази й записати їх своїм голосом.' },
         en: { offer: 'Show how to practise here?', yes: '▶ Yes, show me', no: 'Not now', next: 'Next ➔', end: '✕ Finish', finish: 'Done ✔',
               done: 'Done! You can repeat this: ❓ → “🎓 Tutorial”.', help: '🎓 Tutorial', offerLbl: 'Offer a tutorial on first entering a mode',
@@ -4439,6 +4514,7 @@
               phr1: 'Tap and say a new phrase.', phr2: 'Or type a phrase and tap “Add”.', phr3: 'Tap a phrase to practise it.',
               read1: 'Type a word that is hard to understand by ear and tap “Add”.', read2: 'Tap to start practising.', read3: 'Read syllable by syllable along with the highlight. Tap a syllable to hear it.', read4: 'Tap and read the word aloud: the app will say whether it was right.', read5: 'Here you can record yourself and compare with how it should sound.',
               num1: 'The app says a number. Tap here to hear it again.', num2: 'Again or slowly — if you did not catch it.', num3: 'Answer here. After a mistake the number appears big: read it aloud, then listen again.',
+              day1: 'Here in big letters — what day it is today, the date, the time of day. “🔊 Listen” reads it aloud.', day2: 'The month calendar: today is framed, your events are marked with a dot.', day3: 'Questions about today — with hints. Mistakes are fine: the app calmly shows the answer.', day4: 'Here you can add your own events: visits, the doctor, birthdays.',
               fph1: 'The app says a phrase. Tap here to hear it again.', fph2: 'Again or slowly — word by word.', fph3: 'Answer here. After a mistake the phrase appears big with the misheard words marked.', fph4: 'Here you can add your own phrases and record them in your voice.' }
     };
     const $1 = sel => document.querySelector(sel);
@@ -4466,6 +4542,12 @@
             { t: 'num1', el: () => $1('#numScreen .nm-hidden') },
             { t: 'num2', el: () => $1('#numScreen .nm-ctl') },
             { t: 'num3', el: () => $1('#numScreen .nm-mic') || $1('#numScreen .nm-choices') || $1('#numScreen .nm-keys') }
+        ],
+        day: [
+            { t: 'day1', el: () => dd.view === 'card' ? $1('#dayScreen .day-card') : null },
+            { t: 'day2', el: () => dd.view === 'card' ? $1('#dayScreen .day-cal') : null },
+            { t: 'day3', el: () => dd.view === 'card' ? $1('#dayScreen .day-start') : null },
+            { t: 'day4', el: () => dd.view === 'card' ? $1('#dayScreen .day-evbtn') : null }
         ],
         fph: [
             { t: 'fph1', el: () => fp.view === 'do' ? $1('#fphScreen .fp-show') : null },
@@ -4691,19 +4773,19 @@
     // открыто окно, перерыв или приложение свёрнуто, время не считается.
     // Ответ после третьей ступени не засчитывается как верный «с первой попытки» (IH.used, см. recordResult).
     const IH_T = {
-        ru: { label: 'Подсказывать, если долго нет действия (🧩 👂 📖 🔟 💬 ✍️ 🔢)', off: 'Выключено', voice: 'Подсказка голосом',
+        ru: { label: 'Подсказывать, если долго нет действия (📅 🧩 👂 📖 🔟 💬 ✍️ 🔢)', off: 'Выключено', voice: 'Подсказка голосом',
               listen: 'Послушайте:', choose: 'Послушайте слово ещё раз 🔊 и выберите ответ.', say: 'Нажмите 🎤 и повторите слово.', sayV: 'Повторите:',
               build: 'Соберите слово из букв.', fix: 'Нажмите на красную букву, чтобы заменить её.', next: 'Готово. Можно дальше ➔', nextV: 'Готово. Можно дальше.',
               type: 'Наберите слово по буквам.', check: 'Нажмите «Проверить».', wrfix: 'Исправьте отмеченные буквы.',
               ser: 'Нажмите «Назвать» и скажите следующее слово.', serV: 'Назовите следующее слово.', serAll: 'Нажмите «Говорить» и назовите ряд.', serAllV: 'Назовите ряд по порядку.',
               read: 'Прочитайте слово вслух и нажмите «Прочитать».', readV: 'Прочитайте слово вслух.', ear: 'Послушайте слово и нажмите «Повторить».', earV: 'Послушайте и повторите:', starts: 'Начинается так:', strongNote: '💡 Подсказка', hinted: 'с подсказкой', wake: 'Пока подсказка включена, экран в этих режимах не гаснет.' },
-        uk: { label: 'Підказувати, якщо довго немає дії (🧩 👂 📖 🔟 💬 ✍️ 🔢)', off: 'Вимкнено', voice: 'Підказка голосом',
+        uk: { label: 'Підказувати, якщо довго немає дії (📅 🧩 👂 📖 🔟 💬 ✍️ 🔢)', off: 'Вимкнено', voice: 'Підказка голосом',
               listen: 'Послухайте:', choose: 'Послухайте слово ще раз 🔊 і виберіть відповідь.', say: 'Натисніть 🎤 і повторіть слово.', sayV: 'Повторіть:',
               build: 'Зберіть слово з літер.', fix: 'Натисніть на червону літеру, щоб замінити її.', next: 'Готово. Можна далі ➔', nextV: 'Готово. Можна далі.',
               type: 'Наберіть слово по літерах.', check: 'Натисніть «Перевірити».', wrfix: 'Виправте позначені літери.',
               ser: 'Натисніть «Назвати» і скажіть наступне слово.', serV: 'Назвіть наступне слово.', serAll: 'Натисніть «Говорити» і назвіть ряд.', serAllV: 'Назвіть ряд по порядку.',
               read: 'Прочитайте слово вголос і натисніть «Прочитати».', readV: 'Прочитайте слово вголос.', ear: 'Послухайте слово й натисніть «Повторити».', earV: 'Послухайте й повторіть:', starts: 'Починається так:', strongNote: '💡 Підказка', hinted: 'з підказкою', wake: 'Поки підказку ввімкнено, екран у цих режимах не гасне.' },
-        en: { label: 'Give a hint when nothing happens for a while (🧩 👂 📖 🔟 💬 ✍️ 🔢)', off: 'Off', voice: 'Spoken hint',
+        en: { label: 'Give a hint when nothing happens for a while (📅 🧩 👂 📖 🔟 💬 ✍️ 🔢)', off: 'Off', voice: 'Spoken hint',
               listen: 'Listen:', choose: 'Listen to the word again 🔊 and choose the answer.', say: 'Tap 🎤 and repeat the word.', sayV: 'Repeat:',
               build: 'Assemble the word from letters.', fix: 'Tap a red letter to replace it.', next: 'Done. You can go on ➔', nextV: 'Done. You can go on.',
               type: 'Type the word letter by letter.', check: 'Tap “Check”.', wrfix: 'Fix the marked letters.',
@@ -4733,7 +4815,7 @@
     // Экран не гаснет, пока включена подсказка и открыт режим с подсказками (Wake Lock API; где его нет — ничего не происходит).
     // Блокировку браузер сам снимает, когда приложение свёрнуто; при возврате она запрашивается снова.
     let ihWake = null, ihWakeReq = false;
-    function ihWakeWanted() { return !document.hidden && (tapSet().awake || (!!ihSec() && ['full', 'listen', 'read', 'num', 'fph', 'wr', 'ser'].includes(screenName))); }
+    function ihWakeWanted() { return !document.hidden && (tapSet().awake || (!!ihSec() && ['day', 'full', 'listen', 'read', 'num', 'fph', 'wr', 'ser'].includes(screenName))); }
     function ihWakeSync() {
         try {
             if (!('wakeLock' in navigator)) return;
@@ -4776,6 +4858,7 @@
         if (screenName === 'read') return rd.view === 'do' && !rd.stageNext && !rd.done && !rd.listening && !rdBusy();
         if (screenName === 'num') return !!nm.cur && !nm.summary && ['ear', 'ear2', 'read'].includes(nm.cur.phase) && !nm.listening && !nm.cur.trans;
         if (screenName === 'fph') return fp.view === 'do' && !!fp.cur && !fp.summary && ['ear', 'ear2', 'read'].includes(fp.cur.phase) && !fp.listening && !fp.cur.trans;
+        if (screenName === 'day') return dd.view === 'q' && !!dd.cur && !dd.summary && ['ask', 'rep'].includes(dd.cur.phase) && !dd.listening && !dd.cur.trans;
         return false;
     }
     function ihBlocked() {
@@ -4896,6 +4979,13 @@
             const txt = rdg ? tt.pRead : ss.answer === 'choice' ? tt.pChoose : ss.answer === 'keys' ? tt.pKeys : tt.pEar;
             return { el, text: txt, voice: txt + '.', word: null,
                      strong: () => { if (rdg) { nmSay([[nmWords(c.n), 0.7]]); return true; } nmSpeak(true); return false; } };
+        }
+        if (screenName === 'day') {
+            const c = dd.cur; if (!c) return null;
+            const el = document.querySelector('#dayScreen .day-mic, #dayScreen .day-choices');
+            const txt = dayQText(c);
+            return { el, text: txt, voice: txt, word: null,
+                     strong: () => { c.cueOn = true; if (c.lv > 1) c.lv = 1; dayRender(); daySay([c.q.answer]); return true; } };
         }
         if (screenName === 'fph') {
             const c = fp.cur; if (!c) return null;
@@ -5607,6 +5697,864 @@
         sel('rdSetRecSec', t.sRecSec, [[3, t.recSecs[0]], [5, t.recSecs[1]], [8, t.recSecs[2]]], s.recSec, 'recSec');
         chk('rdSetRecModel', t.sRecModel, s.recModel, 'recModel');
         sel('rdSetDays', t.sDays, t.days.map((x, i) => [i + 1, x]), s.days, 'days');
+    }
+
+    // ===== 📅 Какой сегодня день (v94, решение пользователя 2026-11-29) =====
+    // У близкого кроме афазии проблемы с памятью: часто спрашивает, какой день недели и какое число. Режим — опора на каждый
+    // день: карточка «Сегодня» (крупно, вслух, календарь), вопросы с подсказками ступенями (сначала ответ показан, потом
+    // календарь или первые буквы, потом без подсказки — меньше ошибок), «Мои события» (приезды, врач, дни рождения),
+    // повтор вопроса с ошибкой через пару вопросов и, по желанию, короткий вопрос в других режимах через растущие промежутки.
+    // Первый на стартовом экране, выделен, не запоминается как «последний режим» (он для каждого дня).
+    const DAY_T = {
+        ru: { title: '📅 Какой сегодня день', desc: 'Карточка «Сегодня», вопросы о дне недели, числе, месяце и ваших событиях — с подсказками.',
+              wd: ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'],
+              wdAcc: ['воскресенье', 'понедельник', 'вторник', 'среду', 'четверг', 'пятницу', 'субботу'],
+              wdShort: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'], wdWas: ['было', 'был', 'был', 'была', 'был', 'была', 'была'], on: ['в ', 'в ', 'во ', 'в ', 'в ', 'в ', 'в '],
+              mon: ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'],
+              monG: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
+              parts: { morning: 'утро', day: 'день', evening: 'вечер', night: 'ночь' },
+              partF: { morning: ['утро', 'утром', 'утра'], day: ['день', 'днём', 'днем'], evening: ['вечер', 'вечером', 'вечера'], night: ['ночь', 'ночью', 'ночи'] },
+              partWhen: { morning: 'утром', day: 'днём', evening: 'вечером', night: 'ночью' },
+              seasons: { winter: 'зима', spring: 'весна', summer: 'лето', autumn: 'осень' },
+              seasonF: { winter: ['зима', 'зимой', 'зиму'], spring: ['весна', 'весной', 'весну'], summer: ['лето', 'летом'], autumn: ['осень', 'осенью'] },
+              today: 'сегодня', tomorrow: 'завтра', at: ' в ', yearW: 'года', daysF: ['день', 'дня', 'дней'],
+              say: 'Сегодня {w}, {d} {y} года.', sayPart: 'Сейчас {p}. {S}.', evToday: 'Сегодня:', evTomor: 'Завтра:',
+              q: { wday: 'Какой сегодня день недели?', date: 'Какое сегодня число?', month: 'Какой сейчас месяц?', year: 'Какой сейчас год?', part: 'Сейчас утро, день, вечер или ночь?',
+                   season: 'Какое сейчас время года?', yest: 'Какой день недели был вчера?', tomor: 'Какой день недели будет завтра?', nextm: 'Какой месяц будет следующим?',
+                   time: 'Сколько сейчас времени?', evwhen: 'Когда — {t}?', evtoday: 'Что у нас сегодня?', evdays: 'Сколько дней осталось до: {t}?' },
+              yn: { wday: 'Сегодня {x}?', date: 'Сегодня {x} {m}?', month: 'Сейчас {x}?', year: 'Сейчас {x} год?', part: 'Сейчас {x}?', season: 'Сейчас {x}?',
+                    yest: 'Вчера {was} {x}?', tomor: 'Завтра будет {x}?', nextm: 'Следующий месяц — {x}?', time: 'Сейчас {x}?', evwhen: '{t} — {x}?', evtoday: 'Сегодня: {x}?', evdays: 'До «{t}» осталось {x}?' },
+              ans: { wday: 'Сегодня {x}.', date: 'Сегодня {x} {m}.', month: 'Сейчас {x}.', year: 'Сейчас {x} год.', part: 'Сейчас {x}.', season: 'Сейчас {x}.',
+                     yest: 'Вчера {was} {x}.', tomor: 'Завтра будет {x}.', nextm: 'Следующий месяц — {x}.', time: 'Сейчас {x}.', evwhen: '{t} — {x}.', evtoday: 'Сегодня: {x}.', evdays: 'До «{t}» осталось {x}.' },
+              listen: '🔊 Послушать', rep: '🎤 Повторить день недели', start: '▶ Вопросы', events: '📝 Мои события', toCard: '📅 К карточке «Сегодня»',
+              again: '🔊 Ещё раз', mic: '🎤 Ответить', micRep: '🎤 Повторить', listening: '⏺ Слушаю…', yes: 'Да', no: 'Нет',
+              pRep: 'Повторите:', cueCal: 'Подсказка — посмотрите на календарь:', cueLet: 'Начинается так:', model: 'Ответ:',
+              ok: '✅ Верно!', vOk: 'Верно!', right: 'Правильно так:', heard: 'Услышано:', nothing: 'Ничего не распознано.',
+              countOk: '✔ Я сказал(а) верно', counted: 'Засчитано как верно.', next: '➡ Следующий вопрос', understood: '✔ Понятно',
+              progress: 'Вопрос {i} из {n}', progressFree: 'Вопрос {i}', sumTitle: 'Занятие закончено', sumOk: 'Верно: {k} из {n}', sumHard: 'Стоит повторять:', sumNone: 'Всё верно — отлично!', againS: '▶ Ещё вопросы',
+              vRep: 'Повторите.', vNext: 'Следующий вопрос.', vDone: 'Занятие закончено.',
+              evTitle: '📝 Мои события', evNote: 'Добавьте то, что важно помнить: приезды, визиты к врачу, дни рождения, ежедневные дела. Приложение покажет их на карточке «Сегодня» и будет о них спрашивать.',
+              evText: 'Что (например: «Сын приедет», «Врач», «День рождения внучки»)', evKind: 'Когда', kinds: { once: 'в определённый день', week: 'каждую неделю', year: 'каждый год (день рождения)', day: 'каждый день' },
+              evDate: 'Дата', evWday: 'День недели', evTime: 'Время (если важно)', add: '➕ Добавить', none: 'Событий пока нет.', past: 'прошло', delQ: 'Удалить событие?', evBad: 'Напишите, что за событие, и выберите дату.',
+              every: 'каждый день', everyW: 'каждую неделю:', everyY: 'каждый год:',
+              popTitle: '📅 Вопрос', later: 'Позже',
+              sTask: 'Как отвечать', tasks: { choice: 'выбрать из вариантов', voice: 'голосом', yesno: '«да» или «нет»', mix: 'по очереди' }, sOpts: 'Сколько вариантов',
+              sQs: 'О чём спрашивать', qn: { wday: 'день недели', date: 'число', month: 'месяц', year: 'год', part: 'утро, день, вечер, ночь', season: 'время года', rel: 'вчера, завтра, следующий месяц', time: 'время по часам', ev: 'мои события' },
+              sLadder: 'Подсказки ступенями: сначала ответ показан, потом — календарь или первые буквы, потом без подсказки', sSay: 'Произносить вопросы вслух', sRate: 'Темп речи', rates: ['медленно', 'чуть медленнее', 'обычно'],
+              sCardSay: 'Карточка «Сегодня»: произносить при открытии', sCardRep: 'Карточка «Сегодня»: кнопка «Повторить день недели» (голосом)', sHome: 'Показывать сегодняшний день на стартовом экране',
+              sSess: 'Вопросов в занятии', sesss: { 5: '5', 10: '10', 0: 'без конца' }, sSpaced: 'Вопрос с ошибкой задавать снова через пару вопросов',
+              sPop: 'Вопрос «Какой сегодня день» в других режимах', pops: ['не задавать', 'изредка (от 5 минут)', 'чаще (от 2 минут)'],
+              sPopNote: 'Между заданиями иногда появится короткий вопрос с вариантами. Верный ответ — следующий вопрос будет позже (промежуток растёт: 5, 10, 20 минут…), ошибка — скоро снова.',
+              sAuto: 'После верного ответа сразу следующий вопрос', sAutoMic: 'Сам включать микрофон, когда нужно ответить голосом' },
+        uk: { title: '📅 Який сьогодні день', desc: 'Картка «Сьогодні», питання про день тижня, число, місяць і ваші події — з підказками.',
+              wd: ['неділя', 'понеділок', 'вівторок', 'середа', 'четвер', 'п’ятниця', 'субота'],
+              wdAcc: ['неділю', 'понеділок', 'вівторок', 'середу', 'четвер', 'п’ятницю', 'суботу'],
+              wdShort: ['Нд', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'], wdWas: ['була', 'був', 'був', 'була', 'був', 'була', 'була'], on: ['у ', 'у ', 'у ', 'у ', 'у ', 'у ', 'у '],
+              mon: ['січень', 'лютий', 'березень', 'квітень', 'травень', 'червень', 'липень', 'серпень', 'вересень', 'жовтень', 'листопад', 'грудень'],
+              monG: ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'],
+              parts: { morning: 'ранок', day: 'день', evening: 'вечір', night: 'ніч' },
+              partF: { morning: ['ранок', 'вранці', 'зранку', 'уранці', 'ранку'], day: ['день', 'вдень', 'удень'], evening: ['вечір', 'ввечері', 'увечері', 'вечора'], night: ['ніч', 'вночі', 'уночі'] },
+              partWhen: { morning: 'вранці', day: 'вдень', evening: 'ввечері', night: 'вночі' },
+              seasons: { winter: 'зима', spring: 'весна', summer: 'літо', autumn: 'осінь' },
+              seasonF: { winter: ['зима', 'взимку', 'узимку', 'зиму'], spring: ['весна', 'навесні', 'весну'], summer: ['літо', 'влітку', 'улітку'], autumn: ['осінь', 'восени'] },
+              today: 'сьогодні', tomorrow: 'завтра', at: ' о ', yearW: 'року', daysF: ['день', 'дні', 'днів'],
+              say: 'Сьогодні {w}, {d} {y} року.', sayPart: 'Зараз {p}. {S}.', evToday: 'Сьогодні:', evTomor: 'Завтра:',
+              q: { wday: 'Який сьогодні день тижня?', date: 'Яке сьогодні число?', month: 'Який зараз місяць?', year: 'Який зараз рік?', part: 'Зараз ранок, день, вечір чи ніч?',
+                   season: 'Яка зараз пора року?', yest: 'Який день тижня був учора?', tomor: 'Який день тижня буде завтра?', nextm: 'Який місяць буде наступним?',
+                   time: 'Котра зараз година?', evwhen: 'Коли — {t}?', evtoday: 'Що в нас сьогодні?', evdays: 'Скільки днів залишилося до: {t}?' },
+              yn: { wday: 'Сьогодні {x}?', date: 'Сьогодні {x} {m}?', month: 'Зараз {x}?', year: 'Зараз {x} рік?', part: 'Зараз {x}?', season: 'Зараз {x}?',
+                    yest: 'Учора {was} {x}?', tomor: 'Завтра буде {x}?', nextm: 'Наступний місяць — {x}?', time: 'Зараз {x}?', evwhen: '{t} — {x}?', evtoday: 'Сьогодні: {x}?', evdays: 'До «{t}» залишилося {x}?' },
+              ans: { wday: 'Сьогодні {x}.', date: 'Сьогодні {x} {m}.', month: 'Зараз {x}.', year: 'Зараз {x} рік.', part: 'Зараз {x}.', season: 'Зараз {x}.',
+                     yest: 'Учора {was} {x}.', tomor: 'Завтра буде {x}.', nextm: 'Наступний місяць — {x}.', time: 'Зараз {x}.', evwhen: '{t} — {x}.', evtoday: 'Сьогодні: {x}.', evdays: 'До «{t}» залишилося {x}.' },
+              listen: '🔊 Послухати', rep: '🎤 Повторити день тижня', start: '▶ Питання', events: '📝 Мої події', toCard: '📅 До картки «Сьогодні»',
+              again: '🔊 Ще раз', mic: '🎤 Відповісти', micRep: '🎤 Повторити', listening: '⏺ Слухаю…', yes: 'Так', no: 'Ні',
+              pRep: 'Повторіть:', cueCal: 'Підказка — подивіться на календар:', cueLet: 'Починається так:', model: 'Відповідь:',
+              ok: '✅ Правильно!', vOk: 'Правильно!', right: 'Правильно так:', heard: 'Почуто:', nothing: 'Нічого не розпізнано.',
+              countOk: '✔ Я сказав(ла) правильно', counted: 'Зараховано як правильно.', next: '➡ Наступне питання', understood: '✔ Зрозуміло',
+              progress: 'Питання {i} з {n}', progressFree: 'Питання {i}', sumTitle: 'Заняття завершено', sumOk: 'Правильно: {k} з {n}', sumHard: 'Варто повторювати:', sumNone: 'Усе правильно — чудово!', againS: '▶ Ще питання',
+              vRep: 'Повторіть.', vNext: 'Наступне питання.', vDone: 'Заняття завершено.',
+              evTitle: '📝 Мої події', evNote: 'Додайте те, що важливо пам’ятати: приїзди, візити до лікаря, дні народження, щоденні справи. Застосунок покаже їх на картці «Сьогодні» й питатиме про них.',
+              evText: 'Що (наприклад: «Син приїде», «Лікар», «День народження онуки»)', evKind: 'Коли', kinds: { once: 'певного дня', week: 'щотижня', year: 'щороку (день народження)', day: 'щодня' },
+              evDate: 'Дата', evWday: 'День тижня', evTime: 'Час (якщо важливо)', add: '➕ Додати', none: 'Подій поки немає.', past: 'минуло', delQ: 'Видалити подію?', evBad: 'Напишіть, що за подія, і виберіть дату.',
+              every: 'щодня', everyW: 'щотижня:', everyY: 'щороку:',
+              popTitle: '📅 Питання', later: 'Пізніше',
+              sTask: 'Як відповідати', tasks: { choice: 'вибрати з варіантів', voice: 'голосом', yesno: '«так» чи «ні»', mix: 'по черзі' }, sOpts: 'Скільки варіантів',
+              sQs: 'Про що питати', qn: { wday: 'день тижня', date: 'число', month: 'місяць', year: 'рік', part: 'ранок, день, вечір, ніч', season: 'пора року', rel: 'учора, завтра, наступний місяць', time: 'час за годинником', ev: 'мої події' },
+              sLadder: 'Підказки сходинками: спершу відповідь показано, потім — календар або перші літери, потім без підказки', sSay: 'Вимовляти питання вголос', sRate: 'Темп мовлення', rates: ['повільно', 'трохи повільніше', 'звичайно'],
+              sCardSay: 'Картка «Сьогодні»: вимовляти під час відкриття', sCardRep: 'Картка «Сьогодні»: кнопка «Повторити день тижня» (голосом)', sHome: 'Показувати сьогоднішній день на стартовому екрані',
+              sSess: 'Питань у занятті', sesss: { 5: '5', 10: '10', 0: 'без кінця' }, sSpaced: 'Питання з помилкою ставити знову через кілька питань',
+              sPop: 'Питання «Який сьогодні день» в інших режимах', pops: ['не ставити', 'зрідка (від 5 хвилин)', 'частіше (від 2 хвилин)'],
+              sPopNote: 'Між завданнями іноді з’явиться коротке питання з варіантами. Правильна відповідь — наступне питання буде пізніше (проміжок зростає: 5, 10, 20 хвилин…), помилка — скоро знову.',
+              sAuto: 'Після правильної відповіді одразу наступне питання', sAutoMic: 'Самому вмикати мікрофон, коли треба відповісти голосом' },
+        en: { title: '📅 What day is it today', desc: 'The “Today” card, questions about the day, date, month and your own events — with hints.',
+              wd: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], wdAcc: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+              wdShort: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'], wdWas: ['was', 'was', 'was', 'was', 'was', 'was', 'was'], on: ['on ', 'on ', 'on ', 'on ', 'on ', 'on ', 'on '],
+              mon: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+              monG: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+              parts: { morning: 'morning', day: 'afternoon', evening: 'evening', night: 'night' },
+              partF: { morning: ['morning'], day: ['afternoon', 'day', 'daytime'], evening: ['evening'], night: ['night'] },
+              partWhen: { morning: 'in the morning', day: 'in the afternoon', evening: 'in the evening', night: 'at night' },
+              seasons: { winter: 'winter', spring: 'spring', summer: 'summer', autumn: 'autumn' },
+              seasonF: { winter: ['winter'], spring: ['spring'], summer: ['summer'], autumn: ['autumn', 'fall'] },
+              today: 'today', tomorrow: 'tomorrow', at: ' at ', yearW: '', daysF: ['day', 'days'],
+              say: 'Today is {w}, {d}, {y}.', sayPart: 'It is {p} now. {S}.', evToday: 'Today:', evTomor: 'Tomorrow:',
+              q: { wday: 'What day of the week is it today?', date: 'What is the date today?', month: 'What month is it?', year: 'What year is it?', part: 'Is it morning, afternoon, evening or night?',
+                   season: 'What season is it?', yest: 'What day was it yesterday?', tomor: 'What day will it be tomorrow?', nextm: 'Which month comes next?',
+                   time: 'What time is it?', evwhen: 'When is it — {t}?', evtoday: 'What do we have today?', evdays: 'How many days are left until: {t}?' },
+              yn: { wday: 'Is it {x} today?', date: 'Is it {m} {x} today?', month: 'Is it {x} now?', year: 'Is it {x} now?', part: 'Is it {x} now?', season: 'Is it {x} now?',
+                    yest: 'Was it {x} yesterday?', tomor: 'Will it be {x} tomorrow?', nextm: 'Is the next month {x}?', time: 'Is it {x} now?', evwhen: '{t} — {x}?', evtoday: 'Today: {x}?', evdays: 'Are there {x} left until “{t}”?' },
+              ans: { wday: 'Today is {x}.', date: 'Today is {m} {x}.', month: 'It is {x} now.', year: 'It is {x} now.', part: 'It is {x} now.', season: 'It is {x} now.',
+                     yest: 'Yesterday was {x}.', tomor: 'Tomorrow will be {x}.', nextm: 'The next month is {x}.', time: 'It is {x} now.', evwhen: '{t} — {x}.', evtoday: 'Today: {x}.', evdays: 'There are {x} left until “{t}”.' },
+              listen: '🔊 Listen', rep: '🎤 Repeat the day', start: '▶ Questions', events: '📝 My events', toCard: '📅 Back to “Today”',
+              again: '🔊 Again', mic: '🎤 Answer', micRep: '🎤 Repeat', listening: '⏺ Listening…', yes: 'Yes', no: 'No',
+              pRep: 'Repeat:', cueCal: 'Hint — look at the calendar:', cueLet: 'It starts like this:', model: 'The answer:',
+              ok: '✅ Correct!', vOk: 'Correct!', right: 'The right answer:', heard: 'Heard:', nothing: 'Nothing recognised.',
+              countOk: '✔ I said it correctly', counted: 'Counted as correct.', next: '➡ Next question', understood: '✔ Got it',
+              progress: 'Question {i} of {n}', progressFree: 'Question {i}', sumTitle: 'Session finished', sumOk: 'Correct: {k} of {n}', sumHard: 'Worth repeating:', sumNone: 'All correct — great!', againS: '▶ More questions',
+              vRep: 'Repeat it.', vNext: 'Next question.', vDone: 'Session finished.',
+              evTitle: '📝 My events', evNote: 'Add what is important to remember: visits, doctor appointments, birthdays, daily routines. The app shows them on the “Today” card and asks about them.',
+              evText: 'What (for example: “Son is coming”, “Doctor”, “Granddaughter’s birthday”)', evKind: 'When', kinds: { once: 'on a certain day', week: 'every week', year: 'every year (birthday)', day: 'every day' },
+              evDate: 'Date', evWday: 'Day of the week', evTime: 'Time (if it matters)', add: '➕ Add', none: 'No events yet.', past: 'passed', delQ: 'Delete the event?', evBad: 'Type what the event is and choose a date.',
+              every: 'every day', everyW: 'every week:', everyY: 'every year:',
+              popTitle: '📅 Question', later: 'Later',
+              sTask: 'How to answer', tasks: { choice: 'choose from options', voice: 'by voice', yesno: '“yes” or “no”', mix: 'in turn' }, sOpts: 'Number of options',
+              sQs: 'What to ask about', qn: { wday: 'day of the week', date: 'date', month: 'month', year: 'year', part: 'morning, afternoon, evening, night', season: 'season', rel: 'yesterday, tomorrow, next month', time: 'clock time', ev: 'my events' },
+              sLadder: 'Step-by-step hints: first the answer is shown, then the calendar or first letters, then no hint', sSay: 'Read the questions aloud', sRate: 'Speech speed', rates: ['slow', 'a bit slower', 'normal'],
+              sCardSay: '“Today” card: read it aloud when opened', sCardRep: '“Today” card: “Repeat the day” button (by voice)', sHome: 'Show today on the start screen',
+              sSess: 'Questions per session', sesss: { 5: '5', 10: '10', 0: 'no limit' }, sSpaced: 'Ask a missed question again a couple of questions later',
+              sPop: '“What day is it” question in other modes', pops: ['do not ask', 'now and then (from 5 minutes)', 'more often (from 2 minutes)'],
+              sPopNote: 'Between tasks a short question with options appears now and then. A correct answer — the next question comes later (the gap grows: 5, 10, 20 minutes…), a mistake — soon again.',
+              sAuto: 'After a correct answer go to the next question at once', sAutoMic: 'Turn the microphone on by itself when a voice answer is needed' }
+    };
+    function dayT() { return DAY_T[currentLang] || DAY_T.ru; }
+    const DAY_PART_EMO = { morning: '🌅', day: '☀️', evening: '🌆', night: '🌙' };
+    const DAY_SEASON_EMO = { winter: '❄️', spring: '🌱', summer: '🌞', autumn: '🍂' };
+    const DAY_QKEYS = ['wday', 'date', 'month', 'year', 'part', 'season', 'rel', 'time', 'ev'];
+    const DAY_SET_DEF = { task: 'choice', opts: 3, q: { wday: 1, date: 1, month: 1, year: 1, part: 1, season: 1, rel: 1, time: 0, ev: 1 }, ladder: 1, say: 1, rate: 1,
+                          cardSay: 1, cardRep: 0, home: 1, sess: 5, spaced: 1, pop: 0, auto: 1, autoMic: 0 };
+    function daySet() {
+        let o = {};
+        try { o = JSON.parse(localStorage.getItem('sr.day.set') || '{}') || {}; } catch (e) {}
+        const s = Object.assign({}, DAY_SET_DEF, o);
+        s.q = Object.assign({}, DAY_SET_DEF.q, (o && typeof o.q === 'object') ? o.q : {});
+        if (!['choice', 'voice', 'yesno', 'mix'].includes(s.task)) s.task = 'choice';
+        s.opts = [2, 3, 4].includes(+s.opts) ? +s.opts : 3;
+        s.rate = [0, 1, 2].includes(+s.rate) ? +s.rate : 1;
+        s.sess = [0, 5, 10].includes(+s.sess) ? +s.sess : 5;
+        s.pop = [0, 1, 2].includes(+s.pop) ? +s.pop : 0;
+        ['ladder', 'say', 'cardSay', 'cardRep', 'home', 'spaced', 'auto', 'autoMic'].forEach(k => { s[k] = s[k] ? 1 : 0; });
+        DAY_QKEYS.forEach(k => { s.q[k] = s.q[k] ? 1 : 0; });
+        if (!DAY_QKEYS.some(k => s.q[k])) s.q.wday = 1;   // спрашивать хоть о чём-то
+        return s;
+    }
+    function daySetChange(k, v) {
+        const o = daySet();
+        if (k.startsWith('q.')) o.q[k.slice(2)] = v; else o[k] = v;
+        try { localStorage.setItem('sr.day.set', JSON.stringify(o)); } catch (e) {}
+        if (k === 'home') dayHomeSync();
+        if (k === 'pop') dayPopReset();
+        if (screenName === 'day' && !dd.listening && dd.view === 'card' && ['cardRep'].includes(k)) dayRender();
+        if (screenName === 'day' && !dd.listening && dd.view === 'q' && ['task', 'opts'].includes(k) && dd.cur && !dd.cur.res) { dd.cur.method = null; dd.cur.q = dayMakeQ(dd.cur.id); dayRender(); }
+    }
+    const DAY_RATE = [0.75, 0.88, 1];
+
+    // ----- время -----
+    function dayNow() { try { if (window.__dayNow) return new Date(window.__dayNow + (Date.now() - (window.__dayNowSet || Date.now()))); } catch (e) {} return new Date(); }
+    function dayMid(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
+    function dayDiff(a, b) { return Math.round((dayMid(a) - dayMid(b)) / 86400000); }
+    function dayPad(n) { return String(n).padStart(2, '0'); }
+    function dayYmd(d) { return d.getFullYear() + '-' + dayPad(d.getMonth() + 1) + '-' + dayPad(d.getDate()); }
+    function dayPartKey(h) { return h >= 5 && h < 12 ? 'morning' : h >= 12 && h < 17 ? 'day' : h >= 17 && h < 23 ? 'evening' : 'night'; }
+    function daySeasonKey(m) { return (m === 11 || m <= 1) ? 'winter' : m <= 4 ? 'spring' : m <= 7 ? 'summer' : 'autumn'; }
+    function dayCap(s) { s = String(s || ''); return s ? s.charAt(0).toLocaleUpperCase() + s.slice(1) : s; }
+    function dayFacts(d) {
+        d = d || dayNow();
+        return { d, wd: d.getDay(), day: d.getDate(), mon: d.getMonth(), year: d.getFullYear(), h: d.getHours(), mi: d.getMinutes(), part: dayPartKey(d.getHours()), season: daySeasonKey(d.getMonth()) };
+    }
+    function dayDateText(day, mon) { const t = dayT(); return currentLang === 'en' ? t.monG[mon] + ' ' + day : day + ' ' + t.monG[mon]; }
+    function dayClock(f) { return dayPad(f.h) + ':' + dayPad(f.mi); }
+    function daySentence(f) {
+        const t = dayT();
+        const a = t.say.replace('{w}', t.wd[f.wd]).replace('{d}', dayDateText(f.day, f.mon)).replace('{y}', f.year);
+        const b = t.sayPart.replace('{p}', t.parts[f.part]).replace('{S}', dayCap(t.seasons[f.season]));
+        return a + ' ' + b;
+    }
+
+    // ----- мои события -----
+    function dayEvLoad() { try { const a = JSON.parse(localStorage.getItem('sr.day.ev') || '[]'); return Array.isArray(a) ? a.filter(x => x && typeof x.t === 'string' && x.t.trim() && ['once', 'week', 'year', 'day'].includes(x.k)) : []; } catch (e) { return []; } }
+    function dayEvSave(a) { try { localStorage.setItem('sr.day.ev', JSON.stringify(a.slice(0, 100))); } catch (e) {} }
+    function dayEvNext(ev, now) {
+        const t0 = dayMid(now);
+        if (ev.k === 'once') { const d = new Date(String(ev.d) + 'T00:00:00'); if (isNaN(d)) return null; return d >= t0 ? d : null; }
+        if (ev.k === 'week') { const w = +ev.d; if (!(w >= 0 && w <= 6)) return null; const d = new Date(t0); d.setDate(d.getDate() + ((w - d.getDay() + 7) % 7)); return d; }
+        if (ev.k === 'year') {
+            const m = /^(\d{1,2})-(\d{1,2})$/.exec(String(ev.d)); if (!m) return null;
+            let d = new Date(t0.getFullYear(), +m[1] - 1, +m[2]); if (d < t0) d = new Date(t0.getFullYear() + 1, +m[1] - 1, +m[2]); return d;
+        }
+        if (ev.k === 'day') return t0;
+        return null;
+    }
+    function dayEvLabel(ev) { return ev.t + (ev.tm ? dayT().at + ev.tm : ''); }
+    function dayEvOnDate(date) { return dayEvLoad().filter(ev => { const n = dayEvNext(ev, date); return n && dayDiff(n, date) === 0; }); }
+    // когда событие: текст ответа и формы для проверки голосом
+    function dayEvWhen(ev, now) {
+        const t = dayT(), n = dayEvNext(ev, now); if (!n) return null;
+        if (ev.k === 'day') {
+            const p = ev.tm ? dayPartKey(+String(ev.tm).split(':')[0]) : null;
+            if (!p) return null;
+            return { x: t.partWhen[p] + (ev.tm ? ' (' + ev.tm + ')' : ''), forms: t.partF[p], kind: 'part', p };
+        }
+        const df = dayDiff(n, now);
+        if (df === 0) return { x: t.today, forms: [t.today], kind: 'rel', df };
+        if (df === 1) return { x: t.tomorrow, forms: [t.tomorrow], kind: 'rel', df };
+        if (df <= 6) return { x: t.on[n.getDay()] + t.wdAcc[n.getDay()], forms: [t.wd[n.getDay()], t.wdAcc[n.getDay()]], kind: 'wd', wd: n.getDay(), df };
+        return { x: dayDateText(n.getDate(), n.getMonth()), forms: [], num: n.getDate(), kind: 'date', mon: n.getMonth(), df };
+    }
+
+    // ----- числа голосом: «двадцать девятое», «две тысячи двадцать шестой», «29-е» -----
+    const DAY_ORD = {
+        ru: [['одиннадцат', 11], ['двенадцат', 12], ['тринадцат', 13], ['четырнадцат', 14], ['пятнадцат', 15], ['шестнадцат', 16], ['семнадцат', 17], ['восемнадцат', 18], ['девятнадцат', 19],
+             ['двадцат', 20], ['тридцат', 30], ['четверт', 4], ['перв', 1], ['втор', 2], ['трет', 3], ['пят', 5], ['шест', 6], ['седьм', 7], ['восьм', 8], ['девят', 9], ['десят', 10]],
+        uk: [['одинадцят', 11], ['дванадцят', 12], ['тринадцят', 13], ['чотирнадцят', 14], ['пятнадцят', 15], ['шістнадцят', 16], ['сімнадцят', 17], ['вісімнадцят', 18], ['девятнадцят', 19],
+             ['двадцят', 20], ['тридцят', 30], ['четверт', 4], ['перш', 1], ['друг', 2], ['трет', 3], ['пят', 5], ['шост', 6], ['сьом', 7], ['восьм', 8], ['девят', 9], ['десят', 10]],
+        en: [['first', 1], ['second', 2], ['third', 3], ['fourth', 4], ['fifth', 5], ['sixth', 6], ['seventh', 7], ['eighth', 8], ['ninth', 9], ['tenth', 10], ['eleventh', 11], ['twelfth', 12],
+             ['thirteenth', 13], ['fourteenth', 14], ['fifteenth', 15], ['sixteenth', 16], ['seventeenth', 17], ['eighteenth', 18], ['nineteenth', 19], ['twentieth', 20], ['thirtieth', 30]]
+    };
+    const DAY_ORD_END = {
+        ru: ['ый', 'ий', 'ой', 'ое', 'ее', 'ье', 'ая', 'яя', 'ья', 'ого', 'его', 'ьего', 'ому', 'ему', 'ьему', 'ым', 'им', 'ом', 'ем', 'ых', 'их', 'ые', 'ие', 'ьи', 'е'],
+        uk: ['ий', 'ій', 'е', 'є', 'а', 'я', 'ого', 'ього', 'ому', 'ім', 'им', 'ої', 'ої'],
+        en: ['']
+    };
+    const DAY_THOUS = { ru: ['тысячи', 'тысяч', 'тысячный', 'тысячного'], uk: ['тисячі', 'тисяч'], en: [] };
+    function dayOrd(tk) {
+        const L = currentLang, list = DAY_ORD[L] || DAY_ORD.ru, ends = DAY_ORD_END[L] || DAY_ORD_END.ru;
+        for (const [st, v] of list) { if (tk.startsWith(st) && ends.includes(tk.slice(st.length))) return v; }
+        return null;
+    }
+    function dayNumParse(text) {
+        const raw = String(text || '');
+        const dm = raw.match(/\d+/); if (dm) return parseInt(dm[0], 10);
+        const V = nmVocabGet(), T = DAY_THOUS[currentLang] || [];
+        let total = 0, cur = 0, seen = false;
+        for (const tk of normSpeech(raw).split(' ').filter(Boolean)) {
+            let e = V[tk];
+            if (!e && T.includes(tk)) e = { v: 1000, kind: 'k' };
+            let v = null, kind = null;
+            if (e && e.kind !== 'a') { v = e.v; kind = e.kind; }
+            else if (!e) { const o = dayOrd(tk); if (o != null) { v = o; kind = 'u'; } }
+            if (v == null) { if (e && e.kind === 'a') continue; if (seen) break; continue; }
+            seen = true;
+            if (kind === 'k' || kind === 'K') { total += (cur || 1) * 1000; cur = 0; }
+            else if (kind === 'H') cur = (cur || 1) * 100;
+            else cur += v;
+        }
+        return seen ? total + cur : null;
+    }
+    // «девять тридцать», «9:30», «в десять» → [часы, минуты|null]
+    function dayTimeParse(text) {
+        const raw = String(text || '');
+        let m = raw.match(/(\d{1,2})\s*[:.]\s*(\d{2})/); if (m) return [+m[1], +m[2]];
+        const ds = raw.match(/\d+/g); if (ds && ds.length) return [+ds[0], ds.length > 1 ? +ds[1] : null];
+        const V = nmVocabGet(), g = []; let cur = null, last = null;
+        for (const tk of normSpeech(raw).split(' ').filter(Boolean)) {
+            const e = V[tk]; if (!e || e.kind === 'a') { if (cur != null) { g.push(cur); cur = null; last = null; } continue; }
+            if (cur != null && last === 'd' && e.kind === 'u' && e.v > 0) { cur += e.v; last = 'u'; }
+            else { if (cur != null) g.push(cur); cur = e.v; last = e.kind; }
+        }
+        if (cur != null) g.push(cur);
+        return g.length ? [g[0], g.length > 1 ? g[1] : null] : null;
+    }
+    function dayTimeOk(f, hm) {
+        if (!hm) return false;
+        const [h, m] = hm, now = f.h * 60 + f.mi;
+        const cand = [h % 24, (h % 12) + 12].map(x => x * 60 + (m == null ? 0 : m));
+        const near = c => { const d = Math.abs(c - now) % 1440; return Math.min(d, 1440 - d) <= (m == null ? 30 : 10); };
+        return cand.some(near);
+    }
+
+    // ----- вопросы -----
+    function dayShuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+    function dayOpts(right, pool, k) {
+        const out = [right];
+        dayShuffle(pool).forEach(x => { if (out.length < k && x !== right && !out.includes(x)) out.push(x); });
+        return dayShuffle(out);
+    }
+    // id: wday, date, month, year, part, season, yest, tomor, nextm, time, evtoday, ev<N>w (когда), ev<N>d (сколько дней)
+    function dayCandidates() {
+        const s = daySet(), now = dayNow(), out = [];
+        ['wday', 'date', 'month', 'year', 'part', 'season', 'time'].forEach(k => { if (s.q[k]) out.push(k); });
+        if (s.q.rel) out.push('yest', 'tomor', 'nextm');
+        if (s.q.ev) {
+            const evs = dayEvLoad();
+            evs.forEach((ev, i) => {
+                const n = dayEvNext(ev, now); if (!n) return;
+                const df = dayDiff(n, now), w = dayEvWhen(ev, now);
+                if (w && (ev.k === 'day' || df <= (ev.k === 'year' ? 60 : 14))) out.push('ev' + i + 'w');
+                if ((ev.k === 'once' || ev.k === 'year') && df >= 2 && df <= 60) out.push('ev' + i + 'd');
+            });
+            if (dayEvOnDate(now).length) out.push('evtoday');
+        }
+        return out.length ? out : ['wday'];
+    }
+    function dayMakeQ(id) {
+        const t = dayT(), s = daySet(), f = dayFacts(), k = s.opts;
+        const wdPool = i => [t.wd[(i + 1) % 7], t.wd[(i + 6) % 7], t.wd[(i + 2) % 7], t.wd[(i + 5) % 7], t.wd[(i + 3) % 7]];
+        let q = null;
+        const base = (key, x, forms, pool, extra) => Object.assign({ id, key, x, forms: forms || [x], text: t.q[key], opts: dayOpts(x, pool, k), cue: 'cal' }, extra || {});
+        if (id === 'wday') q = base('wday', t.wd[f.wd], [t.wd[f.wd], t.wdAcc[f.wd]], wdPool(f.wd));
+        else if (id === 'date') { const p = [f.day - 1, f.day + 1, f.day + 2, f.day - 2, f.day + 10].map(x => ((x - 1 + 31) % 31) + 1).map(String); q = base('date', String(f.day), [], p, { num: f.day, m: t.monG[f.mon] }); }
+        else if (id === 'month') q = base('month', t.mon[f.mon], [t.mon[f.mon], t.monG[f.mon]], [1, 11, 2, 10, 6].map(d => t.mon[(f.mon + d) % 12]));
+        else if (id === 'year') q = base('year', String(f.year), [], [f.year - 1, f.year + 1, f.year - 2, f.year + 2].map(String), { num: f.year });
+        else if (id === 'part') q = base('part', t.parts[f.part], t.partF[f.part], Object.keys(t.parts).filter(x => x !== f.part).map(x => t.parts[x]), { cue: 'let', pk: f.part });
+        else if (id === 'season') q = base('season', t.seasons[f.season], t.seasonF[f.season], Object.keys(t.seasons).filter(x => x !== f.season).map(x => t.seasons[x]), { cue: 'let' });
+        else if (id === 'yest') { const w = (f.wd + 6) % 7; q = base('yest', t.wd[w], [t.wd[w], t.wdAcc[w]], [t.wd[f.wd], t.wd[(w + 6) % 7], t.wd[(f.wd + 1) % 7], t.wd[(w + 5) % 7]], { was: t.wdWas[w] }); }
+        else if (id === 'tomor') { const w = (f.wd + 1) % 7; q = base('tomor', t.wd[w], [t.wd[w], t.wdAcc[w]], [t.wd[f.wd], t.wd[(w + 1) % 7], t.wd[(f.wd + 6) % 7], t.wd[(w + 2) % 7]]); }
+        else if (id === 'nextm') { const m = (f.mon + 1) % 12; q = base('nextm', t.mon[m], [t.mon[m], t.monG[m]], [t.mon[f.mon], t.mon[(m + 1) % 12], t.mon[(f.mon + 11) % 12], t.mon[(m + 2) % 12]]); }
+        else if (id === 'time') {
+            const r = Math.round((f.h * 60 + f.mi) / 5) * 5, hm = x => dayPad(Math.floor(((x + 1440) % 1440) / 60)) + ':' + dayPad(((x + 1440) % 1440) % 60);
+            q = base('time', hm(r), [], [hm(r - 60), hm(r + 60), hm(r - 30), hm(r + 30), hm(r + 120)], { time: 1, cue: 'let' });
+        } else if (id === 'evtoday') {
+            const evs = dayEvOnDate(dayNow()), all = dayEvLoad();
+            if (evs.length) { const ev = evs[Math.floor(Math.random() * evs.length)], x = dayEvLabel(ev);
+                q = base('evtoday', x, [], all.filter(e => !evs.includes(e)).map(dayEvLabel), { phrase: ev.t, cue: 'let' }); }
+        } else if (/^ev\d+[wd]$/.test(id)) {
+            const ev = dayEvLoad()[+id.slice(2, -1)], now = dayNow();
+            if (ev && id.endsWith('w')) {
+                const w = dayEvWhen(ev, now);
+                if (w) {
+                    let pool;
+                    if (w.kind === 'part') pool = Object.keys(t.partWhen).filter(p => p !== w.p).map(p => t.partWhen[p]);
+                    else if (w.kind === 'date') pool = [w.num - 1, w.num + 1, w.num + 7, w.num - 7].filter(x => x >= 1 && x <= 31).map(x => dayDateText(x, w.mon));
+                    else pool = [t.today, t.tomorrow].concat([1, 2, 3, 4, 5, 6].map(d => t.on[(f.wd + d) % 7] + t.wdAcc[(f.wd + d) % 7]));
+                    q = base('evwhen', w.x, w.forms, pool, { t: ev.t, num: w.kind === 'date' ? w.num : undefined, cue: 'cal' });
+                }
+            } else if (ev) {
+                const n = dayEvNext(ev, now), df = n ? dayDiff(n, now) : 0;
+                const dx = x => x + ' ' + nmPlural(x, t.daysF);
+                if (n && df >= 2) q = base('evdays', dx(df), [], [df - 1, df + 1, df + 2, df + 7, df - 2].filter(x => x >= 1).map(dx), { t: ev.t, num: df, cue: 'cal' });
+            }
+        }
+        if (!q) return dayMakeQ('wday');
+        // текст вопроса, утверждение «да/нет» и ответ целиком
+        const fill = (tpl, x) => tpl.replace('{x}', x).replace('{t}', q.t || '').replace('{m}', q.m || '').replace('{was}', q.was || '');
+        q.text = fill(t.q[q.key], q.x);
+        q.answer = fill(t.ans[q.key], q.x);
+        const truth = Math.random() < 0.5, wrong = q.opts.find(o => o !== q.x) || q.x;
+        q.ynTruth = truth || wrong === q.x;
+        q.ynX = q.ynTruth ? q.x : wrong;
+        q.ynText = dayCap(fill(t.yn[q.key], q.ynX));
+        if (q.key === 'yest') { const wi = t.wd.indexOf(q.ynX); q.ynText = dayCap(t.yn.yest.replace('{was}', wi >= 0 ? t.wdWas[wi] : q.was).replace('{x}', q.ynX)); }
+        return q;
+    }
+    // проверка голосом: числа — по значению, время — по часам, события «что сегодня» — по словам, остальное — по формам слов
+    function dayTokens(s) { return normSpeech(s).split(' ').filter(Boolean); }
+    function dayVoiceOk(q, alts) {
+        const f = dayFacts();
+        for (const a of alts) {
+            if (q.time) { if (dayTimeOk(f, dayTimeParse(a))) return true; continue; }
+            if (q.num != null) {
+                const n = dayNumParse(a);
+                if (n != null && (n === q.num || (q.key === 'year' && n === q.num % 100))) return true;
+                if (q.key !== 'evwhen') continue;
+            }
+            if (q.phrase) { const r = phrCompare(q.phrase, [a]).rows.filter(x => x.t); if (r.length && r.filter(x => x.st === 'ok').length * 2 >= r.length) return true; continue; }
+            const toks = dayTokens(a);
+            const forms = q.forms.map(x => dayTokens(x)).filter(x => x.length);
+            if (forms.some(fw => fw.every(w => toks.some(tk => tk === w || serSameWord(w, tk))))) return true;
+        }
+        return false;
+    }
+    // что именно послышалось вместо ответа (для статистики путаниц): другой вариант из списка, если он прозвучал
+    function dayHeardOpt(q, alts) {
+        for (const a of alts) {
+            const toks = dayTokens(a);
+            const o = q.opts.find(x => x !== q.x && dayTokens(x).length && dayTokens(x).every(w => toks.some(tk => tk === w || serSameWord(w, tk))));
+            if (o) return o;
+            if (q.num != null) { const n = dayNumParse(a); if (n != null) return String(n); }
+        }
+        return (alts[0] || '').trim();
+    }
+    function dayYesNo(text) { try { return fpYN(text); } catch (e) { return null; } }
+
+    // ----- ступени подсказок (0 — ответ показан, 1 — календарь / первые буквы, 2 — без подсказки) -----
+    function dayLvAll() { try { return JSON.parse(localStorage.getItem('sr.day.lv') || '{}') || {}; } catch (e) { return {}; } }
+    function dayLvKey(id) { return /^ev\d+[wd]$/.test(id) ? 'ev:' + ((dayEvLoad()[+id.slice(2, -1)] || {}).t || id) + ':' + id.slice(-1) : id; }
+    function dayLv(id) { if (!daySet().ladder) return 2; const v = dayLvAll()[dayLvKey(id)]; return [0, 1, 2].includes(v) ? v : 1; }
+    function dayLvSet(id, v) { const a = dayLvAll(); a[dayLvKey(id)] = Math.max(0, Math.min(2, v)); try { localStorage.setItem('sr.day.lv', JSON.stringify(a)); } catch (e) {} }
+
+    // ----- состояние режима -----
+    const dd = { view: 'card', cur: null, i: 0, okN: 0, total: 0, hard: {}, reask: [], last: null, listening: false, tok: 0, timer: null, summary: false, methodI: 0, msg: '', cardRes: null, clock: null };
+    const DAY_GAP = 1300;
+    function dayOpen() {
+        dd.view = 'card'; dd.cur = null; dd.summary = false; dd.cardRes = null;
+        dayRender(); window.scrollTo(0, 0);
+        const s = daySet();
+        if (s.cardSay) dd.timer = setTimeout(() => { if (screenName === 'day' && dd.view === 'card' && !TOUR.active && !TOUR.offer) daySayCard(); }, 450);
+        clearInterval(dd.clock);
+        dd.clock = setInterval(() => { if (screenName === 'day' && dd.view === 'card' && !dd.listening) { const c = document.querySelector('#dayScreen .day-clock'); if (c) c.textContent = dayClock(dayFacts()); } }, 20000);
+    }
+    function dayStop() {
+        dd.tok++; clearTimeout(dd.timer);
+        if (dd.listening) { try { stopModeRec(); } catch (e) {} dd.listening = false; }
+    }
+    function daySay(list, cb) {
+        if (micBusy()) { if (cb) cb(); return; }
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        const tok = ++dd.tok, r = DAY_RATE[daySet().rate];
+        const step = k => {
+            if (tok !== dd.tok || screenName !== 'day') return;
+            if (k >= list.length) { restAfterSpeech(); if (cb) cb(); return; }
+            const txt = list[k];
+            if (typeof txt === 'number') { setTimeout(() => step(k + 1), txt); return; }
+            if (!txt || !('speechSynthesis' in window)) { step(k + 1); return; }
+            let fired = false; const go = () => { if (fired) return; fired = true; setTimeout(() => step(k + 1), 250); };
+            const u = makeUtterance(speakableText ? speakableText(txt) : txt, r); u.onend = go; u.onerror = go;
+            window.speechSynthesis.speak(u);
+            setTimeout(go, 1500 + 110 * String(txt).length / r);
+        };
+        warmupSpeechSynthesis(); step(0);
+    }
+    function daySayCard() {
+        const f = dayFacts(), t = dayT(), list = [daySentence(f)];
+        const ev0 = dayEvOnDate(f.d), ev1 = dayEvOnDate(new Date(dayMid(f.d).getTime() + 86400000 + 3600000));
+        if (ev0.length) list.push(t.evToday + ' ' + ev0.map(dayEvLabel).join(', ') + '.');
+        if (ev1.length) list.push(t.evTomor + ' ' + ev1.map(dayEvLabel).join(', ') + '.');
+        daySay(list, () => { if (daySet().cardRep && daySet().autoMic && dd.view === 'card') dayCardMic(); });
+    }
+    function dayCardMic() {
+        if (dd.listening || dd.view !== 'card') return;
+        dayStop(); dd.listening = true; daySyncMic();
+        const f = dayFacts(), t = dayT();
+        recognizeOnce(null, res => {
+            dd.listening = false;
+            if (screenName !== 'day' || dd.view !== 'card') { daySyncMic(); return; }
+            if (res.error) { if (res.error !== 'aborted') { dd.cardRes = { err: recErrorText(res.error) }; dayRender(); } else daySyncMic(); return; }
+            const alts = res.alts && res.alts.length ? res.alts : [res.transcript || ''];
+            const q = { forms: [t.wd[f.wd], t.wdAcc[f.wd]], opts: [], x: t.wd[f.wd], key: 'wday' };
+            const ok = dayVoiceOk(q, alts);
+            recordResult('speech', t.wd[f.wd], ok ? '' : dayHeardOpt({ opts: t.wd, x: t.wd[f.wd] }, alts), ok);
+            if (!ok) mlAdd('day', t.wd[f.wd], alts);
+            dd.cardRes = { ok, heard: alts[0] || '' };
+            dayRender();
+            daySay(ok ? (verdictOn() ? [t.vOk] : []) : [t.right, dayCap(t.ans.wday.replace('{x}', t.wd[f.wd]))]);
+        });
+    }
+    // вопросы
+    function dayStartQs() {
+        dayStop(); dd.view = 'q'; dd.i = 0; dd.okN = 0; dd.total = 0; dd.hard = {}; dd.reask = []; dd.summary = false; dd.last = null;
+        dayNextQ(false);
+    }
+    function dayPickId() {
+        const due = dd.reask.findIndex(r => r.at <= dd.i);
+        if (due >= 0) return dd.reask.splice(due, 1)[0].id;
+        const C = dayCandidates().filter(x => x !== dd.last);
+        const pool = C.length ? C : dayCandidates();
+        // вес: ниже ступень (труднее) — чаще; вопросы о сегодняшнем дне — чаще остальных
+        const w = pool.map(id => (3 - dayLv(id)) + (['wday', 'date', 'evtoday'].includes(id) ? 1.5 : 0) + (/^ev/.test(id) ? 0.5 : 0));
+        let r = Math.random() * w.reduce((a, b) => a + b, 0);
+        for (let i = 0; i < pool.length; i++) { r -= w[i]; if (r <= 0) return pool[i]; }
+        return pool[0];
+    }
+    function dayMethod() {
+        const s = daySet();
+        if (s.task !== 'mix') return s.task;
+        const m = ['voice', 'choice', 'yesno'][dd.methodI % 3]; dd.methodI++; return m;
+    }
+    function dayNextQ(intro) {
+        dayStop();
+        const s = daySet(), t = dayT();
+        if (s.sess && dd.i >= s.sess && !dd.reask.length) { dd.summary = true; dd.cur = null; dayRender(); daySay([t.vDone]); return; }
+        const id = dayPickId(); dd.last = id; dd.i++;
+        const q = dayMakeQ(id), method = dayMethod();
+        dd.cur = { id, q, method, lv: dayLv(id), phase: 'ask', res: null, first: null, counted: false, trans: false, prev: null, cueOn: false };
+        try { ihNewTask(); } catch (e) {}
+        dayRender(); window.scrollTo(0, 0);
+        const c = dd.cur;
+        dd.timer = setTimeout(() => { if (screenName === 'day' && dd.cur === c && !TOUR.active && !TOUR.offer) dayPresent(intro ? t.vNext : ''); }, 400);
+    }
+    function dayQText(c) { return c.method === 'yesno' ? c.q.ynText : dayCap(c.q.text); }
+    function dayPresent(intro) {
+        const c = dd.cur; if (!c) return;
+        const s = daySet(), t = dayT(), list = [];
+        dayCue();
+        if (intro) list.push(intro, 400);
+        if (s.say) list.push(dayQText(c));
+        if (c.lv === 0) list.push(300, c.q.answer, c.method === 'voice' ? t.vRep : '');
+        daySay(list, () => dayAutoMic(c));
+    }
+    function dayAutoMic(c) {
+        const s = daySet();
+        if (s.autoMic && dd.cur === c && !c.trans && screenName === 'day' && dd.view === 'q' && !TOUR.active && !TOUR.offer && !dd.listening &&
+            ((c.phase === 'ask' && c.method !== 'choice') || c.phase === 'rep')) dayMic();
+    }
+    function dayCue() {
+        setTimeout(() => { const b = document.querySelector('#dayScreen .day-mic, #dayScreen .day-choices'); if (b) { b.classList.remove('nm-cue'); void b.offsetWidth; b.classList.add('nm-cue'); } }, 0);
+    }
+    function dayMic() {
+        const c = dd.cur; if (!c || dd.listening || c.trans || c.phase === 'done') return;
+        dayStop(); dd.listening = true; daySyncMic();
+        recognizeOnce(null, res => {
+            dd.listening = false;
+            if (screenName !== 'day' || dd.cur !== c) { daySyncMic(); return; }
+            if (res.error) { if (res.error !== 'aborted') { mlAdd('day', c.q.x, [], { err: res.error }); c.res = { err: recErrorText(res.error) }; dayRender(); } else daySyncMic(); return; }
+            const alts = res.alts && res.alts.length ? res.alts : [res.transcript || ''];
+            if (c.method === 'yesno' && c.phase === 'ask') { const a = alts.map(dayYesNo).find(x => x != null); dayCheck(a == null ? null : a === (c.q.ynTruth ? 1 : 0), alts[0] || '', alts); return; }
+            const ok = dayVoiceOk(c.q, alts);
+            dayCheck(ok, ok ? '' : dayHeardOpt(c.q, alts), alts);
+        });
+    }
+    function dayChoose(x) {
+        const c = dd.cur; if (!c || c.phase !== 'ask' || c.trans || dd.listening) return;
+        dayStop();
+        if (c.method === 'yesno') dayCheck(x === (c.q.ynTruth ? 1 : 0), x ? dayT().yes : dayT().no, null);
+        else dayCheck(x === c.q.x, x, null);
+    }
+    // ok: true/false (null — ответ не понят); said — что сказано/выбрано; alts — варианты распознавания (голос)
+    function dayCheck(ok, said, alts) {
+        const c = dd.cur; if (!c) return;
+        const s = daySet(), t = dayT();
+        ok = !!ok;
+        c.prev = { phase: c.phase, lv: c.lv };
+        if (c.phase === 'rep') {
+            recordResult('speech', c.q.x, ok ? '' : said, ok);
+            if (!ok && alts) mlAdd('day', c.q.x, alts);
+            c.res = { ok, heard: said, viaVoice: !!alts, rep: true };
+            if (ok) { dayFinish(c, verdictOn() ? [t.vOk] : []); return; }
+            c.phase = 'done'; dayRender(); daySay([t.right, c.q.answer], () => dayAfter(c)); return;
+        }
+        recordResult(alts ? 'speech' : 'choice', c.q.x, ok ? '' : (c.method === 'yesno' ? '' : said), ok);
+        if (!ok && alts) mlAdd('day', c.q.x, alts);
+        dd.total++;
+        c.first = ok; if (ok) dd.okN++;
+        c.res = { ok, heard: said, viaVoice: !!alts };
+        if (ok) {
+            dayLvSet(c.id, c.lv + 1);
+            dayPopGood(c.id);
+            dayFinish(c, verdictOn() ? [t.vOk] : []);
+            return;
+        }
+        // ошибка: спокойно показать ответ (и календарь), опустить ступень, через пару вопросов спросить снова
+        dayLvSet(c.id, c.lv >= 2 ? 0 : c.lv - 1 < 0 ? 0 : c.lv - 1);
+        dayPopBad(c.id);
+        dd.hard[c.q.answer] = (dd.hard[c.q.answer] || 0) + 1;
+        if (s.spaced && !dd.reask.some(r => r.id === c.id)) dd.reask.push({ id: c.id, at: dd.i + 2 });
+        c.cueOn = true;
+        const voiceRep = c.method === 'voice' || (alts && c.method !== 'yesno');
+        c.phase = voiceRep ? 'rep' : 'shown';
+        dayRender(); window.scrollTo(0, 0);
+        dayCue();
+        daySay([t.right, c.q.answer].concat(voiceRep ? [t.vRep] : []), () => dayAutoMic(c));
+    }
+    function dayFinish(c, say) {
+        c.phase = 'done'; c.trans = true; dayRender();
+        const go = () => { c.trans = false; dayRender(); dayAfter(c); };
+        if (say && say.length) daySay(say, () => { dd.timer = setTimeout(go, 300); }); else dd.timer = setTimeout(go, 200);
+    }
+    function dayAfter(c) {
+        if (daySet().auto && dd.cur === c && c.phase === 'done' && (!c.res || c.res.ok)) dd.timer = setTimeout(() => { if (dd.cur === c && screenName === 'day' && dd.view === 'q') dayNextQ(true); }, DAY_GAP);
+    }
+    function dayUnderstood() { const c = dd.cur; if (!c || c.phase !== 'shown') return; c.phase = 'done'; dayRender(); }
+    function dayCountOk() {
+        const c = dd.cur; if (!c || !c.res || c.res.ok || !c.res.viaVoice || c.counted) return;
+        c.counted = true;
+        recordResult('fix', c.q.x, '', true); mlFix('day', c.q.x);
+        if (!c.res.rep) { dd.okN++; c.first = true; dayLvSet(c.id, (c.prev ? c.prev.lv : c.lv) + 1); dd.reask = dd.reask.filter(r => r.id !== c.id); delete dd.hard[c.q.answer]; }
+        c.res = { ok: true, counted: true };
+        dayFinish(c);
+    }
+
+    // ----- отрисовка -----
+    function dayCalendar(f, opt) {
+        const t = dayT(), box = abcMk('div', 'day-cal');
+        const first = new Date(f.year, f.mon, 1), days = new Date(f.year, f.mon + 1, 0).getDate();
+        box.append(abcMk('div', 'day-cal-h', dayCap(t.mon[f.mon]) + ' ' + f.year));
+        const g = abcMk('div', 'day-cal-g');
+        const order = [1, 2, 3, 4, 5, 6, 0];   // с понедельника
+        order.forEach(w => g.append(abcMk('div', 'day-cal-w' + (w === f.wd ? ' now' : '') + (w === 0 || w === 6 ? ' we' : ''), t.wdShort[w])));
+        const lead = (first.getDay() + 6) % 7;
+        for (let i = 0; i < lead; i++) g.append(abcMk('div', 'day-cal-e'));
+        const evDays = new Set();
+        dayEvLoad().forEach(ev => { for (let dd2 = 1; dd2 <= days; dd2++) { const dt = new Date(f.year, f.mon, dd2); const n = dayEvNext(ev, dt); if (n && dayDiff(n, dt) === 0 && ev.k !== 'day') evDays.add(dd2); } });
+        for (let dd2 = 1; dd2 <= days; dd2++) {
+            const wd = new Date(f.year, f.mon, dd2).getDay();
+            g.append(abcMk('div', 'day-cal-d' + (dd2 === f.day ? ' today' : '') + (dd2 < f.day ? ' past' : '') + (wd === 0 || wd === 6 ? ' we' : '') + (evDays.has(dd2) ? ' ev' : ''), String(dd2)));
+        }
+        box.append(g);
+        return box;
+    }
+    function dayRender() {
+        const el = document.getElementById('dayScreen'); if (!el) return;
+        el.innerHTML = '';
+        if (dd.view === 'ev') { dayRenderEv(el); return; }
+        if (dd.view === 'q') { dayRenderQ(el); return; }
+        const t = dayT(), s = daySet(), f = dayFacts();
+        const card = abcMk('div', 'day-card');
+        card.append(abcMk('div', 'day-wd', dayCap(t.wd[f.wd])), abcMk('div', 'day-date', dayDateText(f.day, f.mon) + ' ' + f.year));
+        const ps = abcMk('div', 'day-ps');
+        ps.append(document.createTextNode(DAY_PART_EMO[f.part] + ' ' + dayCap(t.parts[f.part]) + ' · ' + DAY_SEASON_EMO[f.season] + ' ' + dayCap(t.seasons[f.season]) + ' · '), abcMk('span', 'day-clock', dayClock(f)));
+        card.append(ps);
+        const ev0 = dayEvOnDate(f.d), ev1 = dayEvOnDate(new Date(dayMid(f.d).getTime() + 86400000 + 3600000));
+        if (ev0.length) card.append(abcMk('div', 'day-ev-line', '📌 ' + t.evToday + ' ' + ev0.map(dayEvLabel).join(', ')));
+        if (ev1.length) card.append(abcMk('div', 'day-ev-line tom', '🔜 ' + t.evTomor + ' ' + ev1.map(dayEvLabel).join(', ')));
+        el.append(card);
+        const row = abcMk('div', 'abc-row day-ctl');
+        row.append(abcMk('button', 'assist-btn day-listen', t.listen, () => { dd.cardRes = null; daySayCard(); }));
+        if (s.cardRep) row.append(abcMk('button', 'assist-btn day-mic day-cardmic', t.rep, dayCardMic));
+        el.append(row);
+        if (dd.cardRes) {
+            const r = abcMk('div', 'ph-box nm-res');
+            if (dd.cardRes.err) r.append(abcMk('div', 'res-bad', dd.cardRes.err));
+            else { r.append(abcMk('div', dd.cardRes.ok ? 'res-ok' : 'res-bad', dd.cardRes.ok ? t.ok : t.right + ' ' + dayCap(t.wd[f.wd])));
+                   if (!dd.cardRes.ok) { const h = abcMk('div', 'nm-heard'); h.append(document.createTextNode(t.heard + ' '), abcMk('b', null, dd.cardRes.heard || t.nothing)); r.append(h); } }
+            el.append(r);
+        }
+        el.append(dayCalendar(f));
+        el.append(abcMk('button', 'primary-btn ph-say day-start', t.start, dayStartQs));
+        el.append(abcMk('button', 'abc-online day-evbtn', t.events, () => { dayStop(); dd.view = 'ev'; dd.msg = ''; dayRender(); window.scrollTo(0, 0); }));
+        dayFit('#dayScreen .day-wd');
+        daySyncMic();
+    }
+    function dayFit(sel) {
+        document.querySelectorAll(sel).forEach(e => {
+            e.style.fontSize = '';
+            let fs = parseFloat(getComputedStyle(e).fontSize), n = 0;
+            while (e.scrollWidth > e.clientWidth + 1 && fs > 16 && n++ < 40) { fs -= 1; e.style.fontSize = fs + 'px'; }
+        });
+    }
+    function dayRenderQ(el) {
+        const t = dayT(), s = daySet(), c = dd.cur;
+        if (dd.summary || !c) {
+            const box = abcMk('div', 'ph-box nm-sum');
+            box.append(abcMk('div', 'ph-score ph-great', t.sumTitle), abcMk('div', 'nm-sumline', t.sumOk.replace('{k}', dd.okN).replace('{n}', dd.total)));
+            const hard = Object.keys(dd.hard);
+            box.append(abcMk('div', 'nm-sumline', hard.length ? t.sumHard + ' ' + hard.join(' ') : t.sumNone));
+            el.append(box, abcMk('button', 'primary-btn ph-say nm-again day-again', t.againS, dayStartQs),
+                      abcMk('button', 'abc-online day-tocard', t.toCard, () => { dayStop(); dayOpen(); }));
+            return;
+        }
+        el.append(abcMk('div', 'step-progress', (s.sess ? t.progress.replace('{n}', s.sess) : t.progressFree).replace('{i}', Math.min(dd.i, s.sess || dd.i))));
+        el.append(abcMk('div', 'day-q', dayQText(c)));
+        // подсказка по ступени
+        const showAns = c.lv === 0 && c.phase === 'ask';
+        if (showAns) { const b = abcMk('div', 'day-model'); b.append(abcMk('div', 'day-model-l', t.model), abcMk('div', 'day-model-x', dayCap(c.q.method === 'yesno' ? c.q.answer : c.q.x))); el.append(b); }
+        else if ((c.lv === 1 && c.phase === 'ask') || c.cueOn) {
+            if (c.phase !== 'ask') { const b = abcMk('div', 'day-model bad'); b.append(abcMk('div', 'day-model-l', t.right), abcMk('div', 'day-model-x', c.q.answer)); el.append(b); }
+            else if (c.q.cue === 'cal') { el.append(abcMk('div', 'step-note day-cuel', t.cueCal)); }
+            else { const x = String(c.q.method === 'yesno' ? '' : c.q.x); if (x) el.append(abcMk('div', 'day-letters', t.cueLet + ' ' + x.slice(0, Math.min(2, x.length)) + '…')); }
+            if (c.q.cue === 'cal' || c.phase !== 'ask') { const cal = dayCalendar(dayFacts()); cal.classList.add('mini'); el.append(cal); }
+        }
+        if (c.phase !== 'done' && !c.trans) {
+            const ctl = abcMk('div', 'abc-row nm-ctl day-ctl');
+            ctl.append(abcMk('button', 'assist-btn day-again', t.again, () => { if (!dd.listening) daySay([dayQText(c)].concat(c.phase !== 'ask' ? [c.q.answer] : []), () => dayAutoMic(c)); }));
+            el.append(ctl);
+        }
+        if (c.res && (c.res.err || c.res.ok || c.res.counted || c.res.viaVoice)) {
+            const r = abcMk('div', 'ph-box nm-res');
+            if (c.res.err) r.append(abcMk('div', 'res-bad', c.res.err));
+            else {
+                // после ошибки ответ уже крупно в рамке выше — здесь только что услышано
+                if (c.res.ok || c.res.counted) r.append(abcMk('div', 'res-ok nm-verdict', c.res.counted ? t.counted : t.ok));
+                if (!c.res.ok && c.res.viaVoice) {
+                    const h = abcMk('div', 'nm-heard'); h.append(document.createTextNode(t.heard + ' '), abcMk('b', null, c.res.heard || t.nothing)); r.append(h);
+                    if (!c.counted) r.append(abcMk('button', 'assist-btn nm-countok day-countok', t.countOk, dayCountOk));
+                }
+            }
+            el.append(r);
+        }
+        if (c.trans) { /* звучит похвала — следующего вопроса ещё нет */ }
+        else if (c.phase === 'ask') {
+            if (c.method === 'voice') el.append(abcMk('button', 'primary-btn ph-say nm-mic day-mic', t.mic, dayMic));
+            else if (c.method === 'yesno') {
+                const g = abcMk('div', 'fp-choices fp-yn day-choices day-yn');
+                g.append(abcMk('button', 'fp-choice yes', '👍 ' + t.yes, () => dayChoose(1)), abcMk('button', 'fp-choice no', '👎 ' + t.no, () => dayChoose(0)));
+                el.append(g, abcMk('button', 'assist-btn day-mic day-micyn', t.mic, dayMic));
+            } else {
+                const g = abcMk('div', 'fp-choices day-choices');
+                c.q.opts.forEach(x => g.append(abcMk('button', 'fp-choice' + (c.lv === 0 && x === c.q.x ? ' day-hint' : ''), x, () => dayChoose(x))));
+                el.append(g);
+            }
+        } else if (c.phase === 'rep') {
+            el.append(abcMk('div', 'step-title day-reptitle', t.pRep + ' ' + dayCap(c.q.x)));
+            el.append(abcMk('button', 'primary-btn ph-say nm-mic day-mic', t.micRep, dayMic));
+            el.append(abcMk('button', 'assist-btn day-understood', t.understood, () => { c.phase = 'done'; dayRender(); }));
+        } else if (c.phase === 'shown') {
+            el.append(abcMk('button', 'primary-btn ph-say day-understood', t.understood, dayUnderstood));
+        } else {
+            el.append(abcMk('button', (s.auto && c.res && c.res.ok ? 'abc-online' : 'primary-btn ph-say') + ' nm-next day-next', t.next, () => dayNextQ(false)));
+        }
+        el.append(abcMk('button', 'abc-online day-tocard', t.toCard, () => { dayStop(); dayOpen(); }));
+        daySyncMic();
+    }
+    function daySyncMic() {
+        const t = dayT(), c = dd.cur;
+        document.querySelectorAll('#dayScreen .day-mic').forEach(b => {
+            b.classList.toggle('rec', dd.listening);
+            b.textContent = dd.listening ? t.listening : b.classList.contains('day-cardmic') ? t.rep : (c && c.phase === 'rep' ? t.micRep : t.mic);
+        });
+    }
+    // мои события
+    function dayRenderEv(el) {
+        const t = dayT(), now = dayNow();
+        el.append(abcMk('button', 'abc-kbt ph-back day-back', t.toCard, () => { dayOpen(); }));
+        el.append(abcMk('div', 'step-title', t.evTitle), abcMk('div', 'step-note', t.evNote));
+        const form = abcMk('div', 'ph-box day-evform');
+        const lab = (txt, ctl) => { const g = abcMk('div', 'control-group'); const l = abcMk('label', null, txt); l.htmlFor = ctl.id; g.append(l, ctl); form.append(g); return g; };
+        const inp = document.createElement('input'); inp.type = 'text'; inp.id = 'dayEvText'; inp.maxLength = 60; inp.autocomplete = 'off'; inp.className = 'ph-input';
+        lab(t.evText, inp);
+        const kind = document.createElement('select'); kind.id = 'dayEvKind';
+        Object.entries(t.kinds).forEach(([k, x]) => { const o = document.createElement('option'); o.value = k; o.textContent = x; kind.append(o); });
+        lab(t.evKind, kind);
+        const date = document.createElement('input'); date.type = 'date'; date.id = 'dayEvDate'; date.value = dayYmd(now);
+        const gDate = lab(t.evDate, date);
+        const wsel = document.createElement('select'); wsel.id = 'dayEvWday';
+        [1, 2, 3, 4, 5, 6, 0].forEach(w => { const o = document.createElement('option'); o.value = String(w); o.textContent = dayCap(t.wd[w]); wsel.append(o); });
+        wsel.value = String(now.getDay());
+        const gW = lab(t.evWday, wsel);
+        const tm = document.createElement('input'); tm.type = 'time'; tm.id = 'dayEvTime';
+        lab(t.evTime, tm);
+        const sync = () => { const k = kind.value; gDate.style.display = (k === 'once' || k === 'year') ? '' : 'none'; gW.style.display = k === 'week' ? '' : 'none'; };
+        kind.onchange = sync; sync();
+        form.append(abcMk('button', 'assist-btn day-evadd', t.add, () => {
+            const txt = inp.value.replace(/\s+/g, ' ').trim(), k = kind.value;
+            let d = '';
+            if (k === 'once') d = date.value; else if (k === 'year') d = date.value ? date.value.slice(5) : ''; else if (k === 'week') d = wsel.value;
+            if (!txt || ((k === 'once' || k === 'year') && !d) || (k === 'day' && !tm.value && false)) { dd.msg = t.evBad; dayRender(); const i2 = document.getElementById('dayEvText'); if (i2) i2.value = txt; return; }
+            const a = dayEvLoad(); a.push({ t: txt, k, d, tm: tm.value || '' }); dayEvSave(a); dd.msg = ''; dayRender();
+        }));
+        el.append(form);
+        if (dd.msg) el.append(abcMk('div', 'step-note day-evmsg', dd.msg));
+        const list = dayEvLoad();
+        if (!list.length) el.append(abcMk('div', 'step-note', t.none));
+        list.forEach((ev, i) => {
+            const n = dayEvNext(ev, now);
+            let when;
+            if (ev.k === 'day') when = t.every;
+            else if (ev.k === 'week') when = t.everyW + ' ' + t.wd[+ev.d];
+            else if (ev.k === 'year') { const m = /^(\d{1,2})-(\d{1,2})$/.exec(ev.d) || []; when = t.everyY + ' ' + dayDateText(+m[2], +m[1] - 1); }
+            else { const d = new Date(ev.d + 'T00:00:00'); when = isNaN(d) ? ev.d : t.wd[d.getDay()] + ', ' + dayDateText(d.getDate(), d.getMonth()) + (n ? '' : ' — ' + t.past); }
+            const r = abcMk('div', 'ph-item day-evitem' + (n ? '' : ' past'));
+            const txt = abcMk('div', 'day-evtxt'); txt.append(abcMk('b', null, ev.t), abcMk('span', null, ' — ' + when + (ev.tm ? t.at + ev.tm : '')));
+            r.append(txt, abcMk('button', 'assist-btn abc-del ph-del day-evdel', '✖', () => { if (!confirm(t.delQ + '\n' + ev.t)) return; const a = dayEvLoad(); a.splice(i, 1); dayEvSave(a); dayRender(); }));
+            el.append(r);
+        });
+    }
+
+    // ----- стартовый экран -----
+    function dayHomeSync() {
+        const ti = document.getElementById('modeDayTitle'), de = document.getElementById('modeDayDesc'); if (!ti || !de) return;
+        const t = dayT(), s = daySet(), f = dayFacts();
+        ti.textContent = t.title;
+        const card = de.closest('.mode-card'); if (card) card.classList.toggle('day-live', !!s.home);
+        if (!s.home) { de.textContent = t.desc; return; }
+        de.innerHTML = '';
+        de.append(abcMk('span', 'day-home-wd', dayCap(t.wd[f.wd])), abcMk('span', 'day-home-date', dayDateText(f.day, f.mon) + ' ' + f.year + ' · ' + DAY_PART_EMO[f.part] + ' ' + t.parts[f.part]));
+        const ev0 = dayEvOnDate(f.d);
+        if (ev0.length) de.append(abcMk('span', 'day-home-ev', '📌 ' + ev0.map(dayEvLabel).join(', ')));
+        if (screenName === 'select') requestAnimationFrame(() => dayFit('.day-home-wd'));
+    }
+    setInterval(() => { try { if (screenName === 'select') dayHomeSync(); } catch (e) {} }, 60000);
+
+    // ----- вопрос в других режимах (повтор через растущие промежутки) -----
+    const DAY_POP_IV = [[], [5, 10, 20, 40, 60], [2, 4, 8, 16, 32, 60]];
+    const DAY_POP_IDS = ['wday', 'date', 'part', 'month', 'evtoday'];
+    function dayPopState() { try { return JSON.parse(localStorage.getItem('sr.day.pop') || '{}') || {}; } catch (e) { return {}; } }
+    function dayPopSave(st) { try { localStorage.setItem('sr.day.pop', JSON.stringify(st)); } catch (e) {} }
+    function dayPopReset() {
+        const s = daySet(), st = { day: dayYmd(dayNow()), it: {} };
+        if (s.pop) DAY_POP_IDS.forEach((id, i) => { st.it[id] = { s: 0, due: Date.now() + (DAY_POP_IV[s.pop][0] + i) * 60000 }; });
+        dayPopSave(st);
+    }
+    function dayPopFresh() {
+        let st = dayPopState();
+        if (st.day !== dayYmd(dayNow()) || !st.it) { dayPopReset(); st = dayPopState(); }   // новый день — новые ответы, промежутки сначала
+        return st;
+    }
+    function dayPopGood(id) { const s = daySet(); if (!s.pop || !DAY_POP_IDS.includes(id)) return; const st = dayPopFresh(), it = st.it[id] || { s: 0 }; const iv = DAY_POP_IV[s.pop]; it.s = Math.min(it.s + 1, iv.length - 1); it.due = Date.now() + iv[it.s] * 60000; st.it[id] = it; dayPopSave(st); }
+    function dayPopBad(id) { const s = daySet(); if (!s.pop || !DAY_POP_IDS.includes(id)) return; const st = dayPopFresh(); st.it[id] = { s: 0, due: Date.now() + DAY_POP_IV[s.pop][0] * 60000 }; dayPopSave(st); }
+    let dayPopLastAct = Date.now(), dayPopCur = null;
+    window.addEventListener('pointerdown', () => { dayPopLastAct = Date.now(); }, true);
+    function dayPopQuiet() {
+        if (!HOME_MODES.includes(screenName) || screenName === 'day' || document.hidden) return false;
+        if (micBusy() || (typeof isRecording !== 'undefined' && isRecording)) return false;
+        try { if (window.speechSynthesis.speaking) return false; } catch (e) {}
+        if (TOUR.active || TOUR.offer || NAV_OVERLAYS.some(overlayOpen) || overlayOpen('restOverlay') || overlayOpen('dayPop')) return false;
+        return Date.now() - dayPopLastAct > 5000;
+    }
+    function dayPopTick() {
+        const s = daySet(); if (!s.pop || dayPopCur || !dayPopQuiet()) return;
+        const st = dayPopFresh(), now = Date.now();
+        const ids = DAY_POP_IDS.filter(id => st.it[id] && st.it[id].due <= now && (id !== 'evtoday' || (s.q.ev && dayEvOnDate(dayNow()).length)) && (id === 'evtoday' || s.q[id === 'wday' ? 'wday' : id] !== 0));
+        if (!ids.length) return;
+        dayPopShow(ids.sort((a, b) => st.it[a].due - st.it[b].due)[0]);
+    }
+    setInterval(() => { try { dayPopTick(); } catch (e) {} }, 15000);
+    function dayPopShow(id) {
+        const t = dayT(), q = dayMakeQ(id), box = document.getElementById('dayPopBox'), ov = document.getElementById('dayPop');
+        if (!box || !ov) return;
+        dayPopCur = { id, q };
+        box.innerHTML = '';
+        box.append(abcMk('h2', 'day-pop-t', t.popTitle), abcMk('div', 'day-q', dayCap(q.text)));
+        const g = abcMk('div', 'fp-choices day-popch');
+        q.opts.forEach(x => g.append(abcMk('button', 'fp-choice', x, () => dayPopAnswer(x))));
+        box.append(g, abcMk('button', 'abc-online day-poplater', t.later, () => { const st = dayPopFresh(); if (st.it[id]) { st.it[id].due = Date.now() + 5 * 60000; dayPopSave(st); } dayPopClose(); }));
+        ov.classList.remove('hidden');
+        try { navSync(); } catch (e) {}
+        try { if (daySet().say && !resumeMute) { window.speechSynthesis.cancel(); window.speechSynthesis.speak(makeUtterance(dayCap(q.text), DAY_RATE[daySet().rate])); } } catch (e) {}
+    }
+    function dayPopAnswer(x) {
+        const p = dayPopCur; if (!p) return;
+        const t = dayT(), ok = x === p.q.x, box = document.getElementById('dayPopBox');
+        const sm = screenName;
+        try { screenName = 'day'; recordResult('choice', p.q.x, ok ? '' : x, ok); } finally { screenName = sm; }
+        if (ok) dayPopGood(p.id); else dayPopBad(p.id);
+        box.querySelectorAll('.fp-choice').forEach(b => { b.disabled = true; if (b.textContent === p.q.x) b.classList.add('day-right'); else if (b.textContent === x) b.classList.add('day-wrong'); });
+        const msg = abcMk('div', (ok ? 'res-ok' : 'res-calm') + ' day-popres', ok ? t.ok : t.right + ' ' + p.q.answer);
+        box.querySelector('.day-poplater').remove();
+        box.append(msg);
+        const say = ok ? (verdictOn() ? t.vOk : '') : t.right + ' ' + p.q.answer;
+        try { if (say) { window.speechSynthesis.cancel(); window.speechSynthesis.speak(makeUtterance(say, DAY_RATE[daySet().rate])); } } catch (e) {}
+        if (ok) setTimeout(() => { if (dayPopCur === p) dayPopClose(); }, 1800);
+        else box.append(abcMk('button', 'primary-btn ph-say day-popok', t.understood, dayPopClose));
+    }
+    function dayPopClose() {
+        dayPopCur = null;
+        const ov = document.getElementById('dayPop'); if (ov) ov.classList.add('hidden');
+        try { navSync(); } catch (e) {}
+    }
+
+    // ----- настройки режима (группа «📅 Какой сегодня день») -----
+    function daySettRender() {
+        const box = document.getElementById('daySettBox'); if (!box) return;
+        const t = dayT(), s = daySet();
+        box.innerHTML = '';
+        const sel = (id, label, opts, val, k, num) => {
+            const g = abcMk('div', 'control-group'); const lb = abcMk('label', null, label); lb.htmlFor = id;
+            const se = document.createElement('select'); se.id = id;
+            opts.forEach(([v, txt]) => { const o = document.createElement('option'); o.value = String(v); o.textContent = txt; se.append(o); });
+            se.value = String(val); se.onchange = () => daySetChange(k, num ? +se.value : se.value);
+            g.append(lb, se); box.append(g); return g;
+        };
+        const chk = (id, label, val, k, parent) => {
+            const g = abcMk('div', 'control-group'); const lb = abcMk('label', 'checkbox-label'); lb.htmlFor = id;
+            const cb = document.createElement('input'); cb.type = 'checkbox'; cb.id = id; cb.checked = !!val; cb.onchange = () => daySetChange(k, cb.checked ? 1 : 0);
+            lb.append(cb, abcMk('span', null, label)); g.append(lb); (parent || box).append(g); return g;
+        };
+        sel('daySetTask', t.sTask, Object.entries(t.tasks), s.task, 'task');
+        sel('daySetOpts', t.sOpts, [[2, '2'], [3, '3'], [4, '4']], s.opts, 'opts', 1);
+        const qb = abcMk('div', 'control-group day-qs'); qb.append(abcMk('span', 'sett-lbl', t.sQs)); box.append(qb);
+        DAY_QKEYS.forEach(k => chk('daySetQ_' + k, t.qn[k], s.q[k], 'q.' + k, qb));
+        chk('daySetLadder', t.sLadder, s.ladder, 'ladder');
+        chk('daySetSay', t.sSay, s.say, 'say');
+        sel('daySetRate', t.sRate, t.rates.map((x, i) => [i, x]), s.rate, 'rate', 1);
+        chk('daySetCardSay', t.sCardSay, s.cardSay, 'cardSay');
+        chk('daySetCardRep', t.sCardRep, s.cardRep, 'cardRep');
+        chk('daySetHome', t.sHome, s.home, 'home');
+        sel('daySetSess', t.sSess, [[5, t.sesss[5]], [10, t.sesss[10]], [0, t.sesss[0]]], s.sess, 'sess', 1);
+        chk('daySetSpaced', t.sSpaced, s.spaced, 'spaced');
+        const gp = sel('daySetPop', t.sPop, t.pops.map((x, i) => [i, x]), s.pop, 'pop', 1);
+        gp.append(abcMk('p', 'bk-note', t.sPopNote));
+        chk('daySetAuto', t.sAuto, s.auto, 'auto');
+        chk('daySetAutoMic', t.sAutoMic, s.autoMic, 'autoMic');
     }
 
     // ===== 💬 Фразы на слух (решение пользователя 2026-11-22) =====
@@ -6831,7 +7779,7 @@
     }
 
     // ===== Стартовый экран: последний режим, скрытые режимы, итог дня =====
-    const HOME_MODES = ['full', 'ser', 'listen', 'read', 'num', 'fph', 'wr', 'quiz', 'abc', 'hear', 'phr'];
+    const HOME_MODES = ['day', 'full', 'ser', 'listen', 'read', 'num', 'fph', 'wr', 'quiz', 'abc', 'hear', 'phr'];
     const HOME_T = {
         ru: { resume: 'При запуске открывать режим, в котором закончили', cont: '▶ Продолжить', today: 'Сегодня: упражнений — {n}, верно — {p}%', modes: 'Режимы на стартовом экране', modesNote: 'Снимите галочку, чтобы спрятать режим. Его данные и статистика сохраняются.' },
         uk: { resume: 'Під час запуску відкривати режим, у якому закінчили', cont: '▶ Продовжити', today: 'Сьогодні: вправ — {n}, правильно — {p}%', modes: 'Режими на стартовому екрані', modesNote: 'Зніміть позначку, щоб сховати режим. Його дані й статистика зберігаються.' },
@@ -6841,6 +7789,7 @@
         try { const a = JSON.parse(localStorage.getItem('sr.home.hide') || '[]'); return Array.isArray(a) ? a.filter(m => HOME_MODES.includes(m)) : []; } catch (e) { return []; }
     }
     function homeSync() {
+        try { dayHomeSync(); } catch (e) {}
         const t = HOME_T[currentLang] || HOME_T.uk;
         let hid = homeHidden();
         if (hid.length >= HOME_MODES.length) hid = [];   // всё скрыть нельзя
@@ -6902,6 +7851,8 @@
     function resumeOn() { try { return localStorage.getItem('sr.resume') === '1'; } catch (e) { return false; } }
     function resumeSetChanged(cb) { try { localStorage.setItem('sr.resume', cb.checked ? '1' : '0'); } catch (e) {} }
     function resumeRemember(name) {
+        // «Какой сегодня день» не запоминается: при запуске откроется последний режим тренировки (если запуск с последнего режима включён)
+        if (name === 'day') { try { const l = localStorage.getItem('sr.last'); if (l && l !== 'day' && HOME_MODES.includes(l)) localStorage.setItem('sr.lastScr', l); } catch (e) {} return; }
         if (name !== 'select' && !HOME_MODES.includes(name)) return;
         try { if (localStorage.getItem('sr.lastScr') !== name) localStorage.setItem('sr.lastScr', name); } catch (e) {}
     }
@@ -6931,6 +7882,7 @@
         try { rdStopAll(); } catch (e) {}
         try { nmStop(); } catch (e) {}
         try { fpStop(); } catch (e) {}
+        try { dayStop(); } catch (e) {}
         screenName = name;
         resumeRemember(name);
         Object.keys(SCREEN_IDS).forEach(k => {
@@ -6952,7 +7904,7 @@
     // приложение делает один шаг назад и, если ещё есть куда возвращаться, кладёт запись снова.
     // На стартовом экране без окон записи нет, и «Назад» закрывает приложение.
     let navSkip = false;
-    const NAV_OVERLAYS = ['brwOverlay', 'dictOverlay', 'helpOverlay', 'statsOverlay', 'settingsOverlay'];
+    const NAV_OVERLAYS = ['dayPop', 'brwOverlay', 'dictOverlay', 'helpOverlay', 'statsOverlay', 'settingsOverlay'];
     function overlayOpen(id) { const e = document.getElementById(id); return !!(e && !e.classList.contains('hidden')); }
     function navDepth() { return screenName !== 'select' || NAV_OVERLAYS.some(overlayOpen); }
     let navWaitTouch = false;
@@ -6975,6 +7927,7 @@
     }
     function appBack() {
         if (TOUR.active || TOUR.offer) { tourEnd(); return; }
+        if (overlayOpen('dayPop')) { dayPopClose(); return; }
         if (overlayOpen('brwOverlay')) { brwClose(); return; }
         if (overlayOpen('dictOverlay')) { closeDict(); return; }
         if (overlayOpen('helpOverlay')) { closeHelp(); return; }
@@ -7006,7 +7959,8 @@
     });
 
     function startMode(m, opt) {
-        try { localStorage.setItem('sr.last', m); } catch (e) {}
+        // «📅 Какой сегодня день» — на каждый день и всегда первый: «последним режимом» не считается (решение пользователя)
+        if (m !== 'day') { try { localStorage.setItem('sr.last', m); } catch (e) {} }
         setTimeout(() => { try { tourMaybeOffer(m); } catch (e) {} }, 0);
         warmupSpeechSynthesis();
         modeLang = currentLang;
@@ -7027,6 +7981,9 @@
         } else if (m === 'fph') {
             showScreen('fph');
             fpOpen();
+        } else if (m === 'day') {
+            showScreen('day');
+            dayOpen();
         } else if (m === 'abc') {
             showScreen('abc');
             abcOpen();
@@ -7430,7 +8387,7 @@
         box.innerHTML = h;
     }
     // Номер версии приложения (совпадает с номером в sw.js) — виден внизу настроек
-    const APP_VERSION = 93;
+    const APP_VERSION = 94;
     function syncSettGroups() {
         let ver = document.getElementById('appVer');
         if (!ver) { ver = document.createElement('div'); ver.id = 'appVer'; ver.className = 'app-ver'; document.getElementById('settingsPanel').appendChild(ver); }
@@ -7444,6 +8401,8 @@
         nmSettRender();
         document.getElementById('sgt_fph').textContent = fpT().title;
         fpSettRender();
+        document.getElementById('sgt_day').textContent = dayT().title;
+        daySettRender();
         ihSyncSettings();
         const lt = LB_T[currentLang] || LB_T.uk;
         [['labelBuildLetters', lt.label], ['optBuildWord', lt.word], ['optBuildExtra', lt.extra], ['optBuildAbc', lt.abc]].forEach(([id, v]) => { const e = document.getElementById(id); if (e) e.textContent = v; });
@@ -7509,7 +8468,7 @@
     function refreshModeTexts() {
         const t = mt();
         // смена языка во время тренировки: слова другого языка, поэтому возврат к выбору режима
-        if ((screenName === 'listen' || screenName === 'quiz' || screenName === 'abc' || screenName === 'phr' || screenName === 'hear' || screenName === 'ser' || screenName === 'wr' || screenName === 'read' || screenName === 'num' || screenName === 'fph') && modeLang !== currentLang) {
+        if ((screenName === 'listen' || screenName === 'quiz' || screenName === 'abc' || screenName === 'phr' || screenName === 'hear' || screenName === 'ser' || screenName === 'wr' || screenName === 'read' || screenName === 'num' || screenName === 'fph' || screenName === 'day') && modeLang !== currentLang) {
             quiz.active = false;
             showScreen('select');
         }
@@ -7526,6 +8485,7 @@
         document.getElementById('modeNumDesc').innerText = nmT().desc;
         document.getElementById('modeFphTitle').innerText = fpT().title;
         document.getElementById('modeFphDesc').innerText = fpT().desc;
+        dayHomeSync();
         document.getElementById('modeWrTitle').innerText = wT().title;
         document.getElementById('modeWrDesc').innerText = wT().desc;
         document.getElementById('modeQuizDesc').innerText = t.quizDesc;
@@ -10914,6 +11874,7 @@ function fillFromHeard(){
 
 <h3>Режимы тренировки</h3>
 <ul>
+<li><b>📅 Какой сегодня день</b> — для тех, кому трудно удерживать в памяти день недели и число. Первый на стартовом экране и выделен рамкой: там же крупно написано, какой сегодня день (это можно выключить в настройках). Он не считается «последним режимом»: «▶ Продолжить» и запуск с последнего режима его не касаются — он для каждого дня. В режиме — карточка «Сегодня»: день недели, число, месяц, год, утро/день/вечер/ночь, время года, часы и ваши события на сегодня и завтра; «🔊 Послушать» читает её вслух, ниже календарь месяца (сегодня в рамке, события отмечены точкой). «▶ Вопросы» — какой сегодня день недели, какое число, месяц, год, время суток и года, что было вчера и будет завтра, о ваших событиях. Ответ — выбрать из вариантов, голосом или «да / нет» (в настройках). Подсказки ступенями, чтобы было меньше ошибок: сначала ответ показан и его нужно повторить, потом подсказкой служит календарь или первые буквы, потом — без подсказки; ошибка возвращает к первой ступени. Ошибка не ругается: приложение спокойно говорит «Правильно так: …», показывает календарь, а голосом просит повторить; через пару вопросов спросит то же снова. «📝 Мои события» — добавьте, что важно помнить: «Сын приедет» в определённый день, «Врач» каждую неделю, день рождения каждый год, «Таблетки» каждый день в 8:00. Они видны на карточке и в календаре, о них приложение спрашивает: «Когда — сын приедет?», «Что у нас сегодня?», «Сколько дней осталось до…?». По желанию вопрос «Какой сегодня день?» иногда сам появится в других режимах — после верного ответа всё реже (5, 10, 20 минут…), после ошибки — скоро снова.</li>
 <li><b>🧩 Полный тренажёр</b> — все блоки на одном экране: выбор слова на слух, проверка произношения, сбор из букв. Если распознавание не засчитало верно сказанное слово, нажмите «✔ Я сказал(а) верно».</li>
 <li><b>🔢 Перечисления</b> — тренировка называния рядов по порядку: дни недели, месяцы, времена года, части суток, цвета радуги, числа 1–10, 1–20 и десятки до 100. Можно добавить своё перечисление (например, имена родных). Направление, задание и показ названий собраны в сворачиваемый блок «⚙️» над заданием: в свёрнутом виде в нём видно, что выбрано (▶ — свёрнут, ▼ — раскрыт). Выберите ряд, нажмите «Говорить» и назовите всё по порядку, затем «Закончил(а)» (или просто помолчите). Приложение покажет и голосом скажет, что верно, что пропущено и что лишнее; нажатие на слово озвучивает его. Ряд можно сначала послушать (слова подсвечиваются; повторное нажатие «⏹ Остановить» прерывает озвучку), назвать вперёд или назад и выбрать задание «Продолжить»: даются первые слова, остальное называете сами. Если распознавание ошиблось, нажмите «Я сказал(а) верно». Числа, которые браузер записал цифрами, распознаются как слова. В ⚙️ настройках выбираются направление (только вперёд, вперёд и назад, только назад), показ ряда на экране, способ проверки и голосовая оценка. Проверка «По одному слову»: текущее слово подсвечено, слова пронумерованы; нажмите «🎤 Назвать следующее слово» и скажите одно слово. Если названия скрыты, ряд открывается по ходу: названные слова видны, следующее — «▢ ?», остальное не показано. Верное отмечается ✅, и рамка переходит дальше (если отмеченное слово не поместилось на экране, приложение коротко говорит «Да»); ошибка — ❌ с пояснением, что услышано (если названо другое слово ряда — его номер или «это слово идёт позже / уже было») и голосом «Нет. Нужно: …» (при скрытых названиях — «Нет. Ещё раз»), тогда можно «Ещё раз», «Я сказал(а) верно» или «Пропустить». В итоге — сколько слов названо с первой попытки. Названия «После ошибок» открываются после первой ошибки и остаются видны до нового задания; повторный выбор «После ошибок» или кнопка «🙈 Скрыть ряд» снова их скрывают. Результаты хранятся только на устройстве, записи голоса не сохраняются. Направление: вперёд, назад или «⇄ туда и обратно» (сначала вперёд, сразу назад). Названия на экране можно сделать видимыми, показывать только после ошибок или скрыть совсем — так задание постепенно усложняется.</li>
 <li><b>👂 Тренировка слуха</b> — одно слово в два шага: 1) послушать и повторить вслух (слово звучит само, можно послушать ещё раз или по слогам), 2) собрать из букв. Набор букв выбирается в настройках (группа «Слова»): только буквы слова, буквы слова и 1–3 лишние, похожие по звучанию (д/т, з/с, ш/щ…), или вся азбука (самый трудный уровень: слоги до сборки не подсказываются); это же действует в «Полном тренажёре». Когда слово собрано, приложение коротко говорит «Верно!» и произносит слово или «Не совсем. Замените красные буквы.» (если включена голосовая оценка). Если слово собрано неверно, неверные буквы становятся красными: нажмите на такую букву, чтобы вернуть её, и поставьте на её место другую. В конце итог: исходное слово (с картинкой, если она есть), что вы сказали и что собрали с первого раза, с подсветкой различий. Если всё получилось с первого раза, звучит «Отлично! Всё с первого раза.». Затем — следующее слово или ещё раз это же. Если включена настройка «Обязательно проговаривать слово», к сборке из букв можно перейти только после верного произношения (или трёх попыток). Если распознавание ошиблось, а слово сказано верно, нажмите «Я сказал(а) верно».</li>
@@ -10950,12 +11911,12 @@ function fillFromHeard(){
 </ul>
 
 <h3>📊 Статистика</h3>
-<p>Вкладки: «Все», «🧩 Полный тренажёр», «🔢 Перечисления», «👂 Тренировка слуха», «📖 Читаю вслух», «🔟 Числа на слух», «💬 Фразы на слух», «✍️ Письмо». Для каждого режима видно, сколько было попыток и сколько верно сегодня и по дням за последние 7 дней занятий, а также трудные слова и частые путаницы (что было услышано, выбрано, сказано или написано вместо нужного слова). Для перечислений — результаты по каждому ряду и направлению. Вкладка «Все» собирает все режимы, включая «Тест на слух». «Я сказал(а) верно» исправляет последнюю ошибку и не добавляет лишнюю попытку. Слова с ошибками предлагаются чаще. Данные хранятся только на этом устройстве; их можно скачать в виде CSV или сбросить (на вкладке режима — только этот режим). Статистика по режимам ведётся с версии 53, более ранние ответы есть только на вкладке «Все».</p>
+<p>Вкладки: «Все», «📅 Какой сегодня день», «🧩 Полный тренажёр», «🔢 Перечисления», «👂 Тренировка слуха», «📖 Читаю вслух», «🔟 Числа на слух», «💬 Фразы на слух», «✍️ Письмо». Для каждого режима видно, сколько было попыток и сколько верно сегодня и по дням за последние 7 дней занятий, а также трудные слова и частые путаницы (что было услышано, выбрано, сказано или написано вместо нужного слова). Для перечислений — результаты по каждому ряду и направлению. Вкладка «Все» собирает все режимы, включая «Тест на слух». «Я сказал(а) верно» исправляет последнюю ошибку и не добавляет лишнюю попытку. Слова с ошибками предлагаются чаще. Данные хранятся только на этом устройстве; их можно скачать в виде CSV или сбросить (на вкладке режима — только этот режим). Статистика по режимам ведётся с версии 53, более ранние ответы есть только на вкладке «Все».</p>
 <p><b>🔍 Непринятые ответы</b> — внизу окна статистики свёрнутый журнал последних 20 ответов, которые приложение не засчитало (во всех режимах с проверкой речи): что нужно было сказать и что именно услышало распознавание. Голос не хранится, только этот текст. Если человек сказал верно, а ответ не засчитан, нажмите «✔ Я сказал(а) верно» (такие записи отмечены), затем «📋 Скопировать для разработчика» и пришлите текст — по нему можно точно поправить проверку. «🗑 Очистить журнал» удаляет записи.</p>
 
 <h3>⚙️ Настройки</h3>
 <ul>
-<li><b>Группы</b> — настройки разделены на группы: основные, 👆 управление и нажатия, слова (🧩 👂 ✍️ 📝), 🔤 Азбука и 🎤 подсказка, 🗣 Мои фразы, 🔢 Перечисления, 📖 Читаю вслух, 🔟 Числа на слух, 💬 Фразы на слух, 💾 данные, ℹ️ о приложении. Открыта одна группа; если открыть настройки из режима, сразу раскрывается его группа.</li>
+<li><b>Группы</b> — настройки разделены на группы: основные, 👆 управление и нажатия, 📅 какой сегодня день, слова (🧩 👂 ✍️ 📝), 🔤 Азбука и 🎤 подсказка, 🗣 Мои фразы, 🔢 Перечисления, 📖 Читаю вслух, 🔟 Числа на слух, 💬 Фразы на слух, 💾 данные, ℹ️ о приложении. Открыта одна группа; если открыть настройки из режима, сразу раскрывается его группа.</li>
 <li><b>Голосом говорить, правильно ли сказано</b> — одна настройка для всех режимов. После ошибки приложение называет правильное слово.</li>
 <li><b>Язык и тема</b> — русский, украинский, английский; светлая и тёмная тема.</li>
 <li><b>Количество вариантов</b> — 2, 3 или 4.</li>
@@ -10969,6 +11930,7 @@ function fillFromHeard(){
 <li><b>Таймер «Игра / Отдых»</b> — после времени игры включается пауза для отдыха; длительность задаётся в минутах. Время игры идёт только внутри режимов тренировки; на стартовом экране таймер не показывается, а пока открыты настройки, справка или статистика, он стоит (в шапке значок ⏸). В «Азбуке» и «Подсказке по сказанному» перерыв не прерывает человека: он начнётся после того, как фраза озвучена, или при выходе из режима (в шапке ☕). Оставшееся время видно в шапке во всех режимах, включая «Полный тренажёр»; нажатие на него ставит паузу. Таймер не сбрасывается, если страница перезагрузилась или приложение перезапустилось: время игры и перерыв продолжаются. Если приложение было закрыто дольше перерыва, это считается отдыхом — время игры начинается заново.</li>
 <li><b>💡 Подсказка, если долго нет действия</b> — в настройках, группа «Слова»: выключено (по умолчанию), 15, 20 или 30 секунд. Работает в «Полном тренажёре», «Тренировке слуха», «Читаю вслух», «Числах на слух», «Письме» и «Перечислениях». В «Читаю вслух» до попытки слово не звучит: подсказка — снова подсветить слоги, на ступени «на слух» — показать слово. Если человек ничего не делает выбранное время, подсказка идёт ступенями: 1) мягко пульсирует кнопка, которую нужно нажать, сверху короткая строка; 2) приложение говорит, что сделать, и ещё раз произносит слово (если включена «Подсказка голосом»); 3) сильная подсказка: бледнеет неверный вариант, подсвечивается следующая нужная буква, звучит первый слог следующего слова в ряду. Дальше ничего не повторяется. Отсчёт начинается заново после любого нажатия на кнопку, букву или вариант; касание пустого места (чтобы экран не погас) и прокрутка его не сбрасывают. Пока говорит приложение или идёт запись, время не считается. Ответ после сильной подсказки не засчитывается как верный с первого раза. В «Тесте на слух» подсказок нет. Пока подсказка включена, экран в этих режимах не гаснет (на стартовом экране и в других режимах — как обычно).</li>
 <li><b>👆 Управление и нажатия</b> — «Вибрация при нажатии» и «Звук при нажатии кнопок» (выключен, тихий, громкий) подтверждают, что нажатие принято: короткая вибрация и низкий щелчок, который легче расслышать при снижении слуха; пока включён микрофон, щелчка нет. «Не гасить экран, пока приложение открыто» — экран не гаснет, пока приложение на экране (свернули — гаснет как обычно), расходует больше заряда. Всё по умолчанию выключено.</li>
+<li><b>📅 Настройки «Какой сегодня день»</b> — отдельная группа: как отвечать (выбрать из вариантов, голосом, «да / нет», по очереди), сколько вариантов (2–4), о чём спрашивать (день недели, число, месяц, год, утро/день/вечер/ночь, время года, вчера/завтра/следующий месяц, время по часам, мои события), подсказки ступенями, произносить вопросы, темп речи, произносить карточку «Сегодня» при открытии, кнопка «Повторить день недели» на карточке, показывать сегодняшний день на стартовом экране, вопросов в занятии (5, 10, без конца), вопрос с ошибкой — снова через пару вопросов, вопрос в других режимах (не задавать, изредка — от 5 минут, чаще — от 2 минут), сразу следующий вопрос после верного ответа, микрофон включается сам.</li>
 <li><b>📖 Настройки «Читаю вслух»</b> — отдельная группа: сколько верных попыток подряд нужно для перехода на следующую ступень (1–3), темп подсветки слогов, с какой ступени начинать слово, включать ли ступень «на слух» и картинку на ней, возвращать ли к чтению после ошибки на слух, звучит ли образец и после верной попытки, длительность записи «Послушать себя» и звучит ли после неё «Как правильно», за сколько разных дней слово считается освоенным.</li>
 <li><b>🔟 Настройки «Числа на слух»</b> — отдельная группа: какие числа (от 0 до 20, 11–19, десятки, трудные пары 11/13, 13/30, 12/20…, до 100, до 1000 или свой диапазон «от — до»), как отвечать (голосом, выбрать из 2–4 кнопок, набрать цифрами), как показывать число после ошибки (цифрами и словом, только цифрами, только словом), сколько раз прочитать вслух и сколько раз потом повторить на слух (1–3), сравнивать ли «было» и «послышалось», числа во фразах (нет / иногда / только во фразах), темп речи, сколько чисел в занятии (10, 20, без конца), чаще давать числа с ошибками, сразу переходить к следующему числу после верного ответа. Ещё две настройки: число звучит только после нажатия «▶ Послушать число» (человек сам решает, когда готов слушать) и микрофон включается сам каждый раз, когда нужно сказать или прочитать число (и после объяснения ошибки).</li>
 <li><b>💬 Настройки «Фразы на слух»</b> — отдельная группа: задание (повторить голосом, выбрать из написанных вариантов, ответить «да / нет»), сколько вариантов для выбора (2–4), какие фразы (общие и свои, только общие, только свои), тема, длина фраз, показывать ли тему перед фразой, говорить ли записанным голосом, паузы между словами при «Медленно», сколько раз прочитать вслух и повторить на слух после ошибки (1–3), сравнивать ли «было» и «послышалось», темп речи, фраз в занятии (10, 20, без конца), чаще давать фразы с ошибками, сразу следующая фраза после верного ответа, фраза звучит только после нажатия «▶ Послушать фразу», микрофон включается сам.</li>
@@ -11010,6 +11972,7 @@ function fillFromHeard(){
 
 <h3>Режими тренування</h3>
 <ul>
+<li><b>📅 Який сьогодні день</b> — для тих, кому важко втримати в пам’яті день тижня й число. Перший на стартовому екрані й виділений рамкою: там же великим написано, який сьогодні день (це можна вимкнути в налаштуваннях). Він не вважається «останнім режимом»: «▶ Продовжити» й запуск з останнього режиму його не стосуються — він для кожного дня. У режимі — картка «Сьогодні»: день тижня, число, місяць, рік, ранок/день/вечір/ніч, пора року, годинник і ваші події на сьогодні й завтра; «🔊 Послухати» читає її вголос, нижче календар місяця (сьогодні в рамці, події позначено крапкою). «▶ Питання» — який сьогодні день тижня, яке число, місяць, рік, час доби й пора року, що було вчора й буде завтра, про ваші події. Відповідь — вибрати з варіантів, голосом або «так / ні» (у налаштуваннях). Підказки сходинками, щоб було менше помилок: спершу відповідь показано і її треба повторити, потім підказкою є календар або перші літери, потім — без підказки; помилка повертає на першу сходинку. Помилка не сварить: застосунок спокійно каже «Правильно так: …», показує календар, а голосом просить повторити; через кілька питань спитає те саме знову. «📝 Мої події» — додайте, що важливо пам’ятати: «Син приїде» певного дня, «Лікар» щотижня, день народження щороку, «Таблетки» щодня о 8:00. Вони видні на картці й у календарі, про них застосунок питає: «Коли — син приїде?», «Що в нас сьогодні?», «Скільки днів залишилося до…?». За бажанням питання «Який сьогодні день?» іноді саме з’явиться в інших режимах — після правильної відповіді дедалі рідше (5, 10, 20 хвилин…), після помилки — скоро знову.</li>
 <li><b>🧩 Повний тренажер</b> — усі блоки на одному екрані: вибір слова на слух, перевірка вимови, збирання з літер. Якщо розпізнавання не зарахувало правильно сказане слово, натисніть «✔ Я сказав(ла) правильно».</li>
 <li><b>🔢 Перелічення</b> — тренування називання рядів по порядку: дні тижня, місяці, пори року, частини доби, кольори веселки, числа 1–10, 1–20 і десятки до 100. Можна додати своє перелічення (наприклад, імена рідних). Напрямок, завдання й показ назв зібрано в згортуваний блок «⚙️» над завданням: у згорнутому вигляді в ньому видно, що вибрано (▶ — згорнуто, ▼ — розгорнуто). Оберіть ряд, натисніть «Говорити» й назвіть усе по порядку, потім «Закінчив(ла)» (або просто помовчіть). Застосунок покаже й голосом скаже, що правильно, що пропущено й що зайве; натискання на слово озвучує його. Ряд можна спершу послухати (слова підсвічуються; повторне натискання «⏹ Зупинити» перериває озвучення), назвати вперед чи назад і обрати завдання «Продовжити»: дають перші слова, решту називаєте самі. Якщо розпізнавання помилилося, натисніть «Я сказав(ла) правильно». Числа, які браузер записав цифрами, розпізнаються як слова. У ⚙️ налаштуваннях обираються напрямок (лише вперед, вперед і назад, лише назад), показ ряду на екрані, спосіб перевірки й голосова оцінка. Перевірка «По одному слову»: поточне слово підсвічено, слова пронумеровано; натисніть «🎤 Назвати наступне слово» і скажіть одне слово. Якщо назви приховано, ряд відкривається по ходу: названі слова видно, наступне — «▢ ?», решту не показано. Правильне позначається ✅, і рамка переходить далі (якщо позначене слово не вмістилося на екрані, застосунок коротко каже «Так»); помилка — ❌ з поясненням, що почуто (якщо назвали інше слово ряду — його номер або «це слово йде пізніше / вже було») і голосом «Ні. Треба: …» (якщо назви приховано — «Ні. Ще раз»), тоді можна «Ще раз», «Я сказав(ла) правильно» або «Пропустити». У підсумку — скільки слів названо з першої спроби. Назви «Після помилок» відкриваються після першої помилки й лишаються видимими до нового завдання; повторний вибір «Після помилок» або кнопка «🙈 Сховати ряд» знову їх ховають. Результати зберігаються лише на пристрої, записи голосу не зберігаються. Напрямок: уперед, назад або «⇄ туди й назад» (спершу уперед, одразу назад). Назви на екрані можна зробити видимими, показувати лише після помилок або приховати зовсім — так завдання поступово ускладнюється.</li>
 <li><b>👂 Тренування слуху</b> — одне слово у два кроки: 1) послухати й повторити вголос (слово звучить саме, можна послухати ще раз або по складах), 2) зібрати з літер. Набір літер обирається в налаштуваннях (група «Слова»): лише літери слова, літери слова й 1–3 зайві, схожі за звучанням (д/т, з/с, ш/щ…), або вся абетка (найважчий рівень: склади до збирання не підказуються); це ж діє в «Повному тренажері». Коли слово зібрано, застосунок коротко каже «Правильно!» і вимовляє слово або «Не зовсім. Замініть червоні літери.» (якщо ввімкнено голосову оцінку). Якщо слово зібрано неправильно, неправильні літери стають червоними: натисніть на таку літеру, щоб повернути її, і поставте на її місце іншу. Наприкінці підсумок: вихідне слово (з картинкою, якщо вона є), що ви сказали і що зібрали з першого разу, з підсвічуванням відмінностей. Якщо все вдалося з першого разу, звучить «Чудово! Усе з першого разу.». Потім — наступне слово або ще раз це саме. Якщо ввімкнено налаштування «Обов’язково промовляти слово», до збирання з літер можна перейти лише після правильної вимови (або трьох спроб). Якщо розпізнавання помилилося, а слово сказано правильно, натисніть «Я сказав(ла) правильно».</li>
@@ -11046,12 +12009,12 @@ function fillFromHeard(){
 </ul>
 
 <h3>📊 Статистика</h3>
-<p>Вкладки: «Усі», «🧩 Повний тренажер», «🔢 Перелічення», «👂 Тренування слуху», «📖 Читаю вголос», «🔟 Числа на слух», «💬 Фрази на слух», «✍️ Письмо». Для кожного режиму видно, скільки було спроб і скільки правильно сьогодні та по днях за останні 7 днів занять, а також важкі слова й часті плутанини (що було почуто, обрано, сказано чи написано замість потрібного слова). Для перелічень — результати за кожним рядом і напрямком. Вкладка «Усі» збирає всі режими, зокрема «Тест на слух». «Я сказав(ла) правильно» виправляє останню помилку й не додає зайвої спроби. Слова з помилками пропонуються частіше. Дані зберігаються лише на цьому пристрої; їх можна завантажити як CSV або скинути (на вкладці режиму — лише цей режим). Статистика за режимами ведеться з версії 53, раніші відповіді є лише на вкладці «Усі».</p>
+<p>Вкладки: «Усі», «📅 Який сьогодні день», «🧩 Повний тренажер», «🔢 Перелічення», «👂 Тренування слуху», «📖 Читаю вголос», «🔟 Числа на слух», «💬 Фрази на слух», «✍️ Письмо». Для кожного режиму видно, скільки було спроб і скільки правильно сьогодні та по днях за останні 7 днів занять, а також важкі слова й часті плутанини (що було почуто, обрано, сказано чи написано замість потрібного слова). Для перелічень — результати за кожним рядом і напрямком. Вкладка «Усі» збирає всі режими, зокрема «Тест на слух». «Я сказав(ла) правильно» виправляє останню помилку й не додає зайвої спроби. Слова з помилками пропонуються частіше. Дані зберігаються лише на цьому пристрої; їх можна завантажити як CSV або скинути (на вкладці режиму — лише цей режим). Статистика за режимами ведеться з версії 53, раніші відповіді є лише на вкладці «Усі».</p>
 <p><b>🔍 Неприйняті відповіді</b> — унизу вікна статистики згорнутий журнал останніх 20 відповідей, які застосунок не зарахував (в усіх режимах із перевіркою мовлення): що потрібно було сказати й що саме почуло розпізнавання. Голос не зберігається, лише цей текст. Якщо людина сказала правильно, а відповідь не зараховано, натисніть «✔ Я сказав(ла) правильно» (такі записи позначено), потім «📋 Скопіювати для розробника» й надішліть текст — за ним можна точно виправити перевірку. «🗑 Очистити журнал» видаляє записи.</p>
 
 <h3>⚙️ Налаштування</h3>
 <ul>
-<li><b>Групи</b> — налаштування поділено на групи: основні, 👆 керування й натискання, слова (🧩 👂 ✍️ 📝), 🔤 Абетка й 🎤 підказка, 🗣 Мої фрази, 🔢 Перелічення, 📖 Читаю вголос, 🔟 Числа на слух, 💬 Фрази на слух, 💾 дані, ℹ️ про застосунок. Відкрита одна група; якщо відкрити налаштування з режиму, одразу розкривається його група.</li>
+<li><b>Групи</b> — налаштування поділено на групи: основні, 👆 керування й натискання, 📅 який сьогодні день, слова (🧩 👂 ✍️ 📝), 🔤 Абетка й 🎤 підказка, 🗣 Мої фрази, 🔢 Перелічення, 📖 Читаю вголос, 🔟 Числа на слух, 💬 Фрази на слух, 💾 дані, ℹ️ про застосунок. Відкрита одна група; якщо відкрити налаштування з режиму, одразу розкривається його група.</li>
 <li><b>Голосом казати, чи правильно сказано</b> — одне налаштування для всіх режимів. Після помилки застосунок називає правильне слово.</li>
 <li><b>Мова і тема</b> — російська, українська, англійська; світла й темна тема.</li>
 <li><b>Кількість варіантів</b> — 2, 3 або 4.</li>
@@ -11065,6 +12028,7 @@ function fillFromHeard(){
 <li><b>Таймер «Гра / Відпочинок»</b> — після часу гри вмикається пауза для відпочинку; тривалість задається в хвилинах. Час гри йде лише всередині режимів тренування; на стартовому екрані таймер не показується, а поки відкрито налаштування, довідку чи статистику, він стоїть (у шапці значок ⏸). В «Абетці» й «Підказці за сказаним» перерва не перериває людину: вона почнеться після того, як фразу озвучено, або при виході з режиму (у шапці ☕). Залишок часу видно в шапці в усіх режимах, зокрема в «Повному тренажері»; натискання на нього ставить паузу. Таймер не скидається, якщо сторінка перезавантажилася або застосунок перезапустився: час гри й перерва тривають далі. Якщо застосунок був закритий довше за перерву, це вважається відпочинком — час гри починається заново.</li>
 <li><b>💡 Підказка, якщо довго немає дії</b> — у налаштуваннях, група «Слова»: вимкнено (за замовчуванням), 15, 20 або 30 секунд. Працює в «Повному тренажері», «Тренуванні слуху», «Читаю вголос», «Числах на слух», «Письмі» та «Переліченнях». У «Читаю вголос» до спроби слово не звучить: підказка — знову підсвітити склади, на сходинці «на слух» — показати слово. Якщо людина нічого не робить обраний час, підказка йде сходинками: 1) м’яко пульсує кнопка, яку треба натиснути, згори короткий рядок; 2) застосунок каже, що зробити, і ще раз вимовляє слово (якщо ввімкнено «Підказка голосом»); 3) сильна підказка: блідне неправильний варіант, підсвічується наступна потрібна літера, звучить перший склад наступного слова в ряду. Далі нічого не повторюється. Відлік починається заново після будь-якого натискання на кнопку, літеру чи варіант; дотик до порожнього місця (щоб екран не згас) і прокручування його не скидають. Поки говорить застосунок або йде запис, час не рахується. Відповідь після сильної підказки не зараховується як правильна з першого разу. У «Тесті на слух» підказок немає. Поки підказку ввімкнено, екран у цих режимах не гасне (на стартовому екрані й в інших режимах — як зазвичай).</li>
 <li><b>👆 Керування й натискання</b> — «Вібрація під час натискання» і «Звук під час натискання кнопок» (вимкнено, тихий, гучний) підтверджують, що натискання прийнято: коротка вібрація й низьке клацання, яке легше почути при зниженому слуху; поки ввімкнено мікрофон, клацання немає. «Не гасити екран, поки застосунок відкритий» — екран не гасне, поки застосунок на екрані (згорнули — гасне як зазвичай), витрачає більше заряду. Усе типово вимкнено.</li>
+<li><b>📅 Налаштування «Який сьогодні день»</b> — окрема група: як відповідати (вибрати з варіантів, голосом, «так / ні», по черзі), скільки варіантів (2–4), про що питати (день тижня, число, місяць, рік, ранок/день/вечір/ніч, пора року, учора/завтра/наступний місяць, час за годинником, мої події), підказки сходинками, вимовляти питання, темп мовлення, вимовляти картку «Сьогодні» під час відкриття, кнопка «Повторити день тижня» на картці, показувати сьогоднішній день на стартовому екрані, питань у занятті (5, 10, без кінця), питання з помилкою — знову через кілька питань, питання в інших режимах (не ставити, зрідка — від 5 хвилин, частіше — від 2 хвилин), одразу наступне питання після правильної відповіді, мікрофон вмикається сам.</li>
 <li><b>📖 Налаштування «Читаю вголос»</b> — окрема група: скільки правильних спроб поспіль потрібно для переходу на наступну сходинку (1–3), темп підсвічування складів, з якої сходинки починати слово, чи вмикати сходинку «на слух» і картинку на ній, чи повертати до читання після помилки на слух, чи звучить зразок і після правильної спроби, тривалість запису «Послухати себе» і чи звучить після нього «Як правильно», за скільки різних днів слово вважається засвоєним.</li>
 <li><b>🔟 Налаштування «Числа на слух»</b> — окрема група: які числа (від 0 до 20, 11–19, десятки, важкі пари 11/13, 13/30, 12/20…, до 100, до 1000 або свій діапазон «від — до»), як відповідати (голосом, вибрати з 2–4 кнопок, набрати цифрами), як показувати число після помилки (цифрами й словом, лише цифрами, лише словом), скільки разів прочитати вголос і скільки разів потім повторити на слух (1–3), чи порівнювати «було» і «почулося», числа у фразах (ні / іноді / лише у фразах), темп мовлення, скільки чисел у занятті (10, 20, без кінця), частіше давати числа з помилками, одразу переходити до наступного числа після правильної відповіді. Ще два налаштування: число звучить лише після натискання «▶ Послухати число» (людина сама вирішує, коли готова слухати) і мікрофон вмикається сам щоразу, коли треба сказати або прочитати число (і після пояснення помилки).</li>
 <li><b>💬 Налаштування «Фрази на слух»</b> — окрема група: завдання (повторити голосом, вибрати з написаних варіантів, відповісти «так / ні»), скільки варіантів для вибору (2–4), які фрази (загальні й свої, лише загальні, лише свої), тема, довжина фраз, чи показувати тему перед фразою, чи говорити записаним голосом, паузи між словами при «Повільно», скільки разів прочитати вголос і повторити на слух після помилки (1–3), чи порівнювати «було» і «почулося», темп мовлення, фраз у занятті (10, 20, без кінця), частіше давати фрази з помилками, одразу наступна фраза після правильної відповіді, фраза звучить лише після натискання «▶ Послухати фразу», мікрофон вмикається сам.</li>
@@ -11106,6 +12070,7 @@ function fillFromHeard(){
 
 <h3>Training modes</h3>
 <ul>
+<li><b>📅 What day is it today</b> — for people who find it hard to keep the day of the week and the date in mind. It is first on the start screen and framed: today is written there in big letters (can be turned off in the settings). It does not count as the “last mode”: “▶ Continue” and starting with the last mode ignore it — it is for every day. Inside — the “Today” card: day of the week, date, month, year, morning/afternoon/evening/night, season, the clock and your events for today and tomorrow; “🔊 Listen” reads it aloud, below is the month calendar (today framed, events marked with a dot). “▶ Questions” — what day of the week it is, the date, month, year, time of day and season, what was yesterday and will be tomorrow, about your events. Answer by choosing an option, by voice or “yes / no” (in the settings). Step-by-step hints so there are fewer mistakes: first the answer is shown and has to be repeated, then the calendar or the first letters serve as a hint, then no hint; a mistake goes back to the first step. A mistake is never scolded: the app calmly says “The right answer: …”, shows the calendar and with voice answers asks to repeat; a couple of questions later it asks the same again. “📝 My events” — add what is important to remember: “Son is coming” on a certain day, “Doctor” every week, a birthday every year, “Pills” every day at 8:00. They are shown on the card and in the calendar, and the app asks about them: “When is it — son is coming?”, “What do we have today?”, “How many days are left until…?”. Optionally the question “What day is it?” now and then appears in other modes — after a correct answer less and less often (5, 10, 20 minutes…), after a mistake soon again.</li>
 <li><b>🧩 Full trainer</b> — all blocks on one screen: choose the word by ear, pronunciation check, assembling from letters. If recognition did not accept a correctly said word, tap “✔ I said it correctly”.</li>
 <li><b>🔢 Sequences</b> — practice saying series in order: days of the week, months, seasons, parts of the day, colours of the rainbow, numbers 1–10, 1–20 and tens up to 100. You can add your own sequence (for example the names of relatives). Direction, task and word display are in the collapsible “⚙️” block above the task; when collapsed it shows what is selected (▶ collapsed, ▼ open). Choose a series, tap “Speak” and say it all in order, then “Finished” (or just stay silent). The app shows and says by voice what was right, missing or extra; tapping a word speaks it. You can first listen to the series (words are highlighted; tapping “⏹ Stop” ends it), say it forwards or backwards, and choose the “Continue” task: the first words are given and you say the rest. If recognition was wrong, tap “I said it correctly”. Numbers the browser wrote as digits are recognised as words. ⚙️ Settings choose the direction (forwards only, forwards and backwards, backwards only), showing the series on the screen, the checking method and the spoken verdict. With “One word at a time” checking, the current word is highlighted and the words are numbered; tap “🎤 Say the next word” and say one word. If the words are hidden, the series opens as you go: words already said are shown, the next one is “▢ ?”, the rest is not shown. A right word gets ✅ and the frame moves on (if that word is off the screen, the app briefly says “Yes”); a mistake gets ❌ with what was heard (if another word of the series was said — its number or “this word comes later / came earlier”) and by voice “No. It is: …” (“No. Try again” if the words are hidden), then choose “Again”, “I said it correctly” or “Skip”. The summary shows how many words were right first time. Words set to “After errors” open after the first mistake and stay visible until a new task; choosing “After errors” again or “🙈 Hide the series” hides them again. Results are kept only on the device; voice recordings are not saved. Direction: forwards, backwards or “⇄ there and back” (forwards, then straight back). The words on screen can be always shown, shown only after mistakes, or hidden — so the task can be made harder step by step.</li>
 <li><b>👂 Listening practice</b> — one word in two steps: 1) listen and repeat aloud (the word plays by itself; you can listen again or by syllables), 2) assemble it from letters. The letter set is chosen in Settings (the “Words” group): only the word's letters, the word's letters plus 1–3 extra similar-sounding ones (d/t, s/z, f/v…), or the whole alphabet (the hardest level: no syllable hint before the word is assembled); the same applies in the Full trainer. When the word is complete, the app briefly says “Correct!” and the word, or “Not quite. Replace the red letters.” (if the spoken verdict is on). If the word is assembled wrongly, the wrong letters turn red: tap such a letter to return it and put another one in its place. At the end you get a summary: the original word (with a picture if there is one), what you said and what you assembled the first time, with differences highlighted. If everything was right the first time, you hear “Great! All right the first time.” Then the next word or this word again. If “Require saying the word aloud” is on, you can go to letter assembly only after a correct pronunciation (or three attempts). If recognition was wrong but the word was said correctly, tap “I said it correctly”.</li>
@@ -11142,12 +12107,12 @@ function fillFromHeard(){
 </ul>
 
 <h3>📊 Statistics</h3>
-<p>Tabs: “All”, “🧩 Full trainer”, “🔢 Sequences”, “👂 Listening practice”, “📖 Reading aloud”, “🔟 Numbers by ear”, “💬 Phrases by ear”, “✍️ Writing”. For each mode you see how many tries there were and how many were correct today and by day for the last 7 days of practice, plus difficult words and frequent confusions (what was heard, chosen, said or written instead of the target word). For sequences, the results for each series and direction. The “All” tab combines all modes, including the hearing test. “I said it correctly” fixes the last mistake and does not add an extra try. Words with mistakes are offered more often. Data stays on this device only; you can download it as CSV or reset it (on a mode tab, only that mode). Statistics by mode are kept from version 53 on; earlier answers are only in the “All” tab.</p>
+<p>Tabs: “All”, “📅 What day is it today”, “🧩 Full trainer”, “🔢 Sequences”, “👂 Listening practice”, “📖 Reading aloud”, “🔟 Numbers by ear”, “💬 Phrases by ear”, “✍️ Writing”. For each mode you see how many tries there were and how many were correct today and by day for the last 7 days of practice, plus difficult words and frequent confusions (what was heard, chosen, said or written instead of the target word). For sequences, the results for each series and direction. The “All” tab combines all modes, including the hearing test. “I said it correctly” fixes the last mistake and does not add an extra try. Words with mistakes are offered more often. Data stays on this device only; you can download it as CSV or reset it (on a mode tab, only that mode). Statistics by mode are kept from version 53 on; earlier answers are only in the “All” tab.</p>
 <p><b>🔍 Rejected answers</b> — at the bottom of the statistics window there is a collapsed log of the last 20 answers the app did not accept (in all modes that check speech): what had to be said and what exactly speech recognition heard. The voice is not stored, only this text. If the person said it correctly but the answer was not accepted, tap “✔ I said it correctly” (such entries are marked), then “📋 Copy for the developer” and send the text — it shows exactly what to fix in the check. “🗑 Clear the log” deletes the entries.</p>
 
 <h3>⚙️ Settings</h3>
 <ul>
-<li><b>Groups</b> — settings are split into groups: general, 👆 control and taps, words (🧩 👂 ✍️ 📝), 🔤 ABC and 🎤 suggestions, 🗣 My phrases, 🔢 Sequences, 📖 Reading aloud, 🔟 Numbers by ear, 💬 Phrases by ear, 💾 data, ℹ️ about the app. One group is open; when Settings are opened from a mode, that mode's group opens.</li>
+<li><b>Groups</b> — settings are split into groups: general, 👆 control and taps, 📅 what day is it today, words (🧩 👂 ✍️ 📝), 🔤 ABC and 🎤 suggestions, 🗣 My phrases, 🔢 Sequences, 📖 Reading aloud, 🔟 Numbers by ear, 💬 Phrases by ear, 💾 data, ℹ️ about the app. One group is open; when Settings are opened from a mode, that mode's group opens.</li>
 <li><b>Say aloud whether it was said correctly</b> — one setting for all modes. After a mistake the app says the right word.</li>
 <li><b>Language and theme</b> — Russian, Ukrainian, English; light and dark theme.</li>
 <li><b>Number of options</b> — 2, 3 or 4.</li>
@@ -11161,6 +12126,7 @@ function fillFromHeard(){
 <li><b>Play / Rest timer</b> — after the play time a rest break starts; durations are set in minutes. Play time runs only inside training modes; on the start screen the timer is hidden, and while Settings, Help or Statistics are open the timer stands still (⏸ in the header). In ABC and “Suggestions from what was said” the break does not interrupt the person: it starts after a phrase has been spoken or when leaving the mode (☕ in the header). The time left is shown in the header in every mode; tapping it pauses the timer. The timer is not reset if the page reloads or the app restarts: play time and the break continue. If the app was closed for longer than the break, that counts as rest and play time starts again.</li>
 <li><b>💡 Hint when nothing happens for a while</b> — in Settings, the “Words” group: off (default), 15, 20 or 30 seconds. Works in the Full trainer, Listening practice, Reading aloud, Numbers by ear, Writing and Sequences. In Reading aloud the word is not played before a try: the hint highlights the syllables again, and on the “by ear” step shows the word. If the person does nothing for the chosen time, the hint comes in steps: 1) the button to press pulses gently and a short line appears at the top; 2) the app says what to do and says the word again (if “Spoken hint” is on); 3) a strong hint: a wrong option fades, the next needed letter is highlighted, the first syllable of the next word in a series is heard. Nothing repeats after that. The count restarts after any tap on a button, letter or option; touching an empty spot (to keep the screen on) or scrolling does not reset it. While the app speaks or records, time does not count. An answer after a strong hint is not counted as right the first time. The Hearing test has no hints. While the hint is on, the screen stays on in these modes (on the start screen and in other modes it behaves as usual).</li>
 <li><b>👆 Control and taps</b> — “Vibrate on tap” and “Sound on button taps” (off, quiet, loud) confirm that a tap was accepted: a short vibration and a low click that is easier to hear with hearing loss; there is no click while the microphone is on. “Keep the screen on while the app is open” — the screen stays on while the app is on the screen (minimised — it turns off as usual), uses more battery. Everything is off by default.</li>
+<li><b>📅 “What day is it today” settings</b> — a separate group: how to answer (choose from options, by voice, “yes / no”, in turn), number of options (2–4), what to ask about (day of the week, date, month, year, morning/afternoon/evening/night, season, yesterday/tomorrow/next month, clock time, my events), step-by-step hints, read the questions aloud, speech speed, read the “Today” card aloud when opened, “Repeat the day” button on the card, show today on the start screen, questions per session (5, 10, no limit), ask a missed question again a couple of questions later, the question in other modes (do not ask, now and then — from 5 minutes, more often — from 2 minutes), next question at once after a correct answer, the microphone turns on by itself.</li>
 <li><b>📖 Reading aloud settings</b> — a separate group: how many correct tries in a row move to the next step (1–3), the syllable highlight speed, which step a word starts with, whether to use the “by ear” step and a picture on it, whether a mistake by ear goes back to reading, whether the model also plays after a correct try, the “Hear myself” recording length and whether “How it should sound” plays after it, and on how many different days a word must be done to count as learned.</li>
 <li><b>🔟 Numbers by ear settings</b> — a separate group: which numbers (0–20, 11–19, tens, hard pairs 13/30, 14/40, 11/12…, up to 100, up to 1000 or your own “from — to” range), how to answer (by voice, choose from 2–4 buttons, type the digits), how to show the number after a mistake (digits and word, digits only, word only), how many times to read aloud and then repeat by ear (1–3), whether to compare “it was” and “you heard”, numbers in phrases (no / sometimes / only in phrases), speech speed, numbers per session (10, 20, no limit), give numbers with past mistakes more often, go to the next number at once after a correct answer. Two more settings: the number is played only after tapping “▶ Hear the number” (the person decides when they are ready) and the microphone turns on by itself whenever the number has to be said or read (also after a mistake is explained).</li>
 <li><b>💬 Phrases by ear settings</b> — a separate group: the task (repeat by voice, choose from written options, answer “yes / no”), how many options to choose from (2–4), which phrases (common and own, common only, own only), topic, phrase length, whether to show the topic before the phrase, whether to use your recorded voice, pauses between words with “Slowly”, how many times to read aloud and repeat by ear after a mistake (1–3), whether to compare “it was” and “you heard”, speech speed, phrases per session (10, 20, no limit), give phrases with mistakes more often, next phrase at once after a correct answer, play the phrase only after tapping “▶ Hear the phrase”, turn the microphone on by itself.</li>
@@ -11202,10 +12168,10 @@ function fillFromHeard(){
     // остальные разделы — один пункт с заголовком <h3>. Порядок пунктов одинаков во всех языках;
     // HELP_KEYS — их ключи в том же порядке (если число не совпало, справка по режиму показывает всё).
     const HELP_KEYS = [
-        'm_full', 'm_ser', 'm_listen', 'm_read', 'm_num', 'm_fph', 'm_wr', 'm_quiz', 'm_abc', 'm_hear', 'm_phr', 'nav', 'tour',
+        'm_day', 'm_full', 'm_ser', 'm_listen', 'm_read', 'm_num', 'm_fph', 'm_wr', 'm_quiz', 'm_abc', 'm_hear', 'm_phr', 'nav', 'tour',
         'listen', 'syll', 'hint', 'choose', 'build', 'next', 'counters',
         'pron', 'stats',
-        's_groups', 's_verdict', 's_lang', 's_options', 's_voice', 's_gentle', 's_emoji', 's_autospeak', 's_blocks', 's_strict', 's_require', 's_timer', 's_idlehint', 's_touch', 's_read', 's_num', 's_fph', 's_about', 's_start', 's_abcset', 's_mywords', 's_data', 's_fb',
+        's_groups', 's_verdict', 's_lang', 's_options', 's_voice', 's_gentle', 's_emoji', 's_autospeak', 's_blocks', 's_strict', 's_require', 's_timer', 's_idlehint', 's_touch', 's_day', 's_read', 's_num', 's_fph', 's_about', 's_start', 's_abcset', 's_mywords', 's_data', 's_fb',
         'dict', 'offline', 'browser'
     ];
     const HELP_MODE = {
@@ -11215,6 +12181,7 @@ function fillFromHeard(){
         read:   ['m_read', 's_read', 's_strict', 's_verdict', 's_idlehint', 'stats'],
         num:    ['m_num', 's_num', 's_verdict', 's_idlehint', 'stats'],
         fph:    ['m_fph', 's_fph', 's_verdict', 's_idlehint', 'stats'],
+        day:    ['m_day', 's_day', 's_verdict', 's_idlehint', 'stats'],
         wr:     ['m_wr', 's_idlehint', 'stats'],
         quiz:   ['m_quiz', 'pron', 's_strict', 'stats'],
         abc:    ['m_abc', 's_abcset', 's_mywords'],

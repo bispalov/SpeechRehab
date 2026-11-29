@@ -61,6 +61,11 @@ SCENES = [
  ('fph_yn', "fpSetChange('task','yesno'); fpNext(); fpStop(); fpRender()"),
  ('fph_list', "fp.view='list'; fpRender(); localStorage.removeItem('sr.fph.set')"),
  ('sett_fph', "goHome(); openSettings(); settShow('fph')"),
+ ('day_card', "goHome(); closeSettings(); localStorage.setItem('sr.day.ev', JSON.stringify([{t:'Сын приедет в гости',k:'week',d:String(new Date().getDay()),tm:'18:30'}])); startMode('day')"),
+ ('day_q', "dayStartQs(); dayStop(); dd.cur.id='yest'; dd.cur.q=dayMakeQ('yest'); dd.cur.method='choice'; dd.cur.lv=1; dayRender()"),
+ ('day_rep', "dd.cur.id='date'; dd.cur.q=dayMakeQ('date'); dd.cur.method='voice'; dd.cur.phase='rep'; dd.cur.cueOn=true; dd.cur.res={ok:false, heard:'двадцать', viaVoice:true}; dayRender()"),
+ ('day_ev', "dd.view='ev'; dayRender(); localStorage.removeItem('sr.day.ev')"),
+ ('sett_day', "goHome(); openSettings(); settShow('day')"),
  ('sett_read', "goHome(); openSettings(); settShow('read')"),
  ('stats_read', "closeSettings(); openStats(); statsTab='read'; renderStatsPanel()"),
  ('stats_close', "closeStats()"),
@@ -88,7 +93,7 @@ with sync_playwright() as p:
             if res:
                 tot += len(res)
                 print(f'[{lang} {zoom}] {name}:'); [print('   ', r) for r in res]
-            if name in ('wr1','abc','serdo','phrdo','settings','select','readlist','read1res','read2long','read4bad','readrec','sett_read','num_read','num_choice','num_keys','sett_num','fph_read','fph_yn','sett_fph'): pg.screenshot(path=os.path.join(shots_dir(), f'z_{lang}_{zoom}_{name}.png'))
+            if name in ('wr1','abc','serdo','phrdo','settings','select','readlist','read1res','read2long','read4bad','readrec','sett_read','num_read','num_choice','num_keys','sett_num','fph_read','fph_yn','sett_fph','day_q','day_rep','sett_day'): pg.screenshot(path=os.path.join(shots_dir(), f'z_{lang}_{zoom}_{name}.png'))
         print(f'== {lang} zoom {zoom}: {tot} issues')
         pg.close()
     b.close()

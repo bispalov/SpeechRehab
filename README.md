@@ -19,6 +19,7 @@
 
 ### 🧭 Режими тренування
 
+- **📅 Який сьогодні день** — для тих, кому важко пам’ятати день тижня й число (проблеми з пам’яттю після інсульту). Перший на стартовому екрані й виділений: там великим написано, який сьогодні день; «останнім режимом» не вважається. Картка «Сьогодні» (день тижня, число, місяць, рік, час доби, пора року, події на сьогодні й завтра, читається вголос) і календар місяця. Питання про день тижня, число, місяць, рік, учора/завтра і власні події — вибором, голосом або «так / ні», з підказками сходинками (спершу відповідь показано, потім календар або перші літери, потім без підказки), спокійно, без «Неправильно!»; питання з помилкою повертається через кілька питань. «Мої події»: приїзди, лікар, дні народження, щоденні справи. За бажанням коротке питання «Який сьогодні день?» з’являється в інших режимах через зростаючі проміжки (5, 10, 20 хвилин…).
 - **🧩 Повний тренажер** — усі блоки: вибір слова на слух, перевірка вимови, складання зі складів і літер, підказки. Якщо ввімкнено «Обов’язково промовляти слово», можна ввімкнути й «Самому вмикати мікрофон»: після вибору й складання слова застосунок сам прокручує до «🎤 Проговорити і перевірити себе» і вмикає мікрофон.
 - **🔢 Перелічення** — називання рядів по порядку, уперед і назад: дні тижня, місяці, пори року, частини доби, кольори веселки, числа 1–10, 1–20, десятки до 100 та власні ряди. Завдання «Весь ряд» і «Продовжити»; застосунок показує й голосом каже, що правильно, що пропущено й що зайве. Напрямок (уперед, назад або «туди й назад» одразу), рівень показу слів (завжди / після помилок / приховано — для поступового ускладнення), спосіб перевірки (після всього ряду або по одному слову: «Говорити» натискається перед кожним словом, слово одразу позначається ✅ або ❌) і голосова оцінка налаштовуються.
 - **👂 Тренування на слух** — одне слово у два кроки: послухати й повторити вголос, скласти з літер (неправильні літери підсвічуються червоним і виправляються на місці); підсумок із картинкою наприкінці.
@@ -48,7 +49,7 @@
 - **Покрокові підказки** — 💡 перший склад → слово по складах → підсвічена відповідь.
 - **🐢 Озвучення по складах** — слово вимовляється повільно, склад за складом, а потім цілком.
 - **Автоозвучення** нового слова (за бажанням) з повільною швидкістю мовлення за замовчуванням.
-- **Статистика прогресу** — за режимами («Повний тренажер», «Перелічення», «Тренування слуху», «Читаю вголос», «Числа на слух», «Фрази на слух», «Письмо» та всі разом): спроби й правильні відповіді сьогодні й по днях, важкі слова, часті плутанини, результати за рядами; експорт у CSV.
+- **Статистика прогресу** — за режимами («Який сьогодні день», «Повний тренажер», «Перелічення», «Тренування слуху», «Читаю вголос», «Числа на слух», «Фрази на слух», «Письмо» та всі разом): спроби й правильні відповіді сьогодні й по днях, важкі слова, часті плутанини, результати за рядами; експорт у CSV.
 - **Світла / темна тема**, адаптивний вигляд для телефонів і планшетів.
 - **Зручна навігація** — системна кнопка «Назад» на Android повертає на крок назад, а не закриває застосунок; налаштування згруповано за режимами; залишок часу таймера видно в шапці.
 - **Голосова оцінка** — одне налаштування для всіх режимів; після помилки звучить правильне слово. У «Тесті на слух» можна дозволити один повтор слова.
@@ -164,6 +165,7 @@ The app runs entirely in the browser — no installation, no backend, no account
 
 ### 🧭 Training modes
 
+- **📅 What day is it today** — for people who find it hard to remember the day of the week and the date (memory problems after a stroke). It is first on the start screen and highlighted: today is written there in big letters; it does not count as the “last mode”. The “Today” card (day, date, month, year, time of day, season, events for today and tomorrow, read aloud) and the month calendar. Questions about the day, date, month, year, yesterday/tomorrow and your own events — by choosing, by voice or “yes / no”, with step-by-step hints (first the answer is shown, then the calendar or first letters, then no hint), calmly, without “Wrong!”; a missed question comes back a couple of questions later. “My events”: visits, the doctor, birthdays, daily routines. Optionally a short “What day is it?” question appears in other modes at growing intervals (5, 10, 20 minutes…).
 - **🧩 Full trainer** — all blocks: choose the word by ear, pronunciation check, assembling from syllables and letters, hints. With “Require saying the word aloud” on, “Turn the microphone on by itself” can be enabled too: after the word is chosen and built, the app scrolls to “🎤 Pronounce and check yourself” and turns the microphone on.
 - **🔢 Sequences** — saying series in order, forwards and backwards: days of the week, months, seasons, parts of the day, colours of the rainbow, numbers 1–10, 1–20, tens up to 100, and your own series. Tasks “Whole series” and “Continue”; the app shows and says by voice what was right, missing or extra. Direction (forwards, backwards or “there and back” in one go), the level of word display (always / after mistakes / hidden — to make the task harder gradually), the checking method (after the whole series, or one word at a time: tap “Speak” before each word and it is marked ✅ or ❌ right away) and the spoken verdict are configurable.
 - **👂 Listening practice** — one word in two steps: listen and repeat aloud, assemble from letters (wrong letters turn red and are fixed in place); a summary with a picture at the end.
@@ -193,7 +195,7 @@ The app runs entirely in the browser — no installation, no backend, no account
 - **Step-by-step hints** — 💡 first syllable → the word by syllables → the highlighted answer.
 - **🐢 Speak by syllables** — the word is spoken slowly, syllable by syllable, then as a whole.
 - **Auto-speak** the new word (optional) with a slow speech speed by default.
-- **Progress stats** — by mode (Full trainer, Sequences, Listening practice, Reading aloud, Numbers by ear, Phrases by ear, Writing, and all together): tries and correct answers today and by day, difficult words, frequent confusions, results by series; CSV export.
+- **Progress stats** — by mode (What day is it today, Full trainer, Sequences, Listening practice, Reading aloud, Numbers by ear, Phrases by ear, Writing, and all together): tries and correct answers today and by day, difficult words, frequent confusions, results by series; CSV export.
 - **Light / dark theme**, responsive layout for phones and tablets.
 - **Easy navigation** — the Android “Back” button goes one step back instead of closing the app; settings are grouped by mode; the timer's time left is shown in the header.
 - **Spoken verdict** — one setting for all modes; after a mistake the right word is spoken. The hearing test can allow one replay of each word.
