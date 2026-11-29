@@ -1079,7 +1079,10 @@
         /* 📅 Какой сегодня день — выделенная карточка на стартовом экране и экран режима (тёмная тема: без светлых плашек) */
         .mode-card.day-home { border: 3px solid #ffb300; background: linear-gradient(135deg, rgba(255, 179, 0, 0.16), rgba(255, 179, 0, 0.04)); padding: 16px; margin-bottom: 6px; }
         .mode-card.day-home .mode-title { font-size: 1.3em; }
-        .mode-card.day-home.day-live .mode-desc { opacity: 1; display: flex; flex-direction: column; gap: 2px; }
+        /* v95: название режима отделено от сегодняшней даты — заголовок с чертой, дата в своей табличке */
+        .mode-card.day-home.day-live .mode-title { font-size: 1.1em; padding-bottom: 8px; border-bottom: 2px solid rgba(255, 179, 0, 0.6); }
+        .mode-card.day-home.day-live .mode-desc { opacity: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px;
+            margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: var(--card-bg); border: 2px solid rgba(255, 179, 0, 0.55); }
         .day-home-wd { font-size: clamp(24px, 7.5vw, 34px); font-weight: 800; line-height: 1.15; white-space: nowrap; overflow-wrap: normal; }
         .day-home-date { font-size: clamp(18px, 5.2vw, 22px); font-weight: 700; }
         .day-home-ev { font-size: 17px; font-weight: 700; }
@@ -8387,7 +8390,7 @@
         box.innerHTML = h;
     }
     // Номер версии приложения (совпадает с номером в sw.js) — виден внизу настроек
-    const APP_VERSION = 94;
+    const APP_VERSION = 95;
     function syncSettGroups() {
         let ver = document.getElementById('appVer');
         if (!ver) { ver = document.createElement('div'); ver.id = 'appVer'; ver.className = 'app-ver'; document.getElementById('settingsPanel').appendChild(ver); }
