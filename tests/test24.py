@@ -275,7 +275,7 @@ with sync_playwright() as p:
     ev("openSettings(); settShow('day')"); pg.wait_for_timeout(150)
     groups = ev("[...document.querySelectorAll('#settingsPanel .sg')].map(g=>g.dataset.g)")
     ok(groups.index('day') == groups.index('touch') + 1, 'settings group after «Control and taps»: ' + str(groups[:4]))
-    ok(ev("document.querySelectorAll('#daySettBox select').length") == 5 and ev("document.querySelectorAll('#daySettBox input[type=checkbox]').length") == 17, 'settings: 5 lists, 17 checkboxes')
+    ok(ev("document.querySelectorAll('#daySettBox select').length") == 5 and ev("document.querySelectorAll('#daySettBox input[type=checkbox]').length") == 18, 'settings: 5 lists, 18 checkboxes')
     ev("closeSettings(); localStorage.setItem('sr.day.set', JSON.stringify({q:{wday:0,date:0,month:0,year:0,part:0,season:0,rel:0,time:0,ev:0}}))")
     ok(ev("daySet().q.wday") == 1 and ev("dayCandidates()") == ['wday'], 'nothing chosen: still asks the day of the week')
     ok(ev("HELP_KEYS.length") == 50 and ev("HELP_KEYS[0]") == 'm_day' and ev("HELP_KEYS.includes('s_day')"), 'help keys')
