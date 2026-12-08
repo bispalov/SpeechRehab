@@ -85,7 +85,7 @@ with sync_playwright() as p:
     fresh(st={'sess': 0})
     # ===== стартовый экран и настройки
     order = ev("[...document.querySelectorAll('#modeSelect .mode-card[data-m]')].map(c=>c.dataset.m)")
-    ok(order.index('fph') == order.index('num') + 1, 'card after Numbers by ear: ' + str(order))
+    ok(order.index('fph') == order.index('teen') + 1, 'card after Teens (after Numbers by ear): ' + str(order))
     ok(ev("document.getElementById('modeFphTitle').textContent") == '💬 Фразы на слух', 'title ru')
     ok(ev("HOME_MODES.includes('fph') && STAT_TABS.includes('fph') && SETT_FOR.fph === 'fph'"), 'registered: home, stats tab, settings group')
     ev("openSettings(); settShow('fph')"); pg.wait_for_timeout(150)
@@ -234,7 +234,7 @@ with sync_playwright() as p:
     # ===== статистика, справка, обучение
     ev("goHome(); openStats ? openStats() : 0"); pg.wait_for_timeout(200)
     ok(ev("statTabName('fph')") == '💬 Фразы на слух', 'stats tab name')
-    ok(ev("HELP_KEYS.length") == 50 and ev("helpParse('ru').items.length") == 50 and ev("helpParse('uk').items.length") == 50 and ev("helpParse('en').items.length") == 50, 'help: 50 items in every language')
+    ok(ev("HELP_KEYS.length") == 52 and ev("helpParse('ru').items.length") == 52 and ev("helpParse('uk').items.length") == 52 and ev("helpParse('en').items.length") == 52, 'help: 52 items in every language')
     ok(ev("TOUR_STEPS.fph.length") == 4 and ev("['ru','uk','en'].every(l => [1,2,3,4].every(i => TOUR_T[l]['fph'+i]))"), 'tutorial: 4 steps in 3 languages')
     # ===== язык
     ev("closeStats && closeStats(); localStorage.setItem('app_lang','uk')"); pg.reload(); pg.wait_for_timeout(500)

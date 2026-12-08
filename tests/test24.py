@@ -278,9 +278,9 @@ with sync_playwright() as p:
     ok(ev("document.querySelectorAll('#daySettBox select').length") == 5 and ev("document.querySelectorAll('#daySettBox input[type=checkbox]').length") == 18, 'settings: 5 lists, 18 checkboxes')
     ev("closeSettings(); localStorage.setItem('sr.day.set', JSON.stringify({q:{wday:0,date:0,month:0,year:0,part:0,season:0,rel:0,time:0,ev:0}}))")
     ok(ev("daySet().q.wday") == 1 and ev("dayCandidates()") == ['wday'], 'nothing chosen: still asks the day of the week')
-    ok(ev("HELP_KEYS.length") == 50 and ev("HELP_KEYS[0]") == 'm_day' and ev("HELP_KEYS.includes('s_day')"), 'help keys')
+    ok(ev("HELP_KEYS.length") == 52 and ev("HELP_KEYS[0]") == 'm_day' and ev("HELP_KEYS.includes('s_day')"), 'help keys')
     for L in ('ru', 'uk', 'en'):
-        ok(ev(f"helpParse('{L}').items.length") == 50, f'{L}: 50 help items')
+        ok(ev(f"helpParse('{L}').items.length") == 52, f'{L}: 52 help items')
         ok(ev(f"helpParse('{L}').items[0].title").startswith('📅'), f'{L}: first help item is the day mode')
         ok(ev(f"[1,2,3,4].every(i => TOUR_T['{L}']['day'+i])"), f'{L}: tutorial texts')
     ok(ev("TOUR_STEPS.day.length") == 4 and ev("STAT_TABS[1]") == 'day' and ev("statTabName('day')") == '📅 Какой сегодня день', 'tutorial, stats tab')

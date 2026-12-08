@@ -11,7 +11,7 @@ def ok(cond, name):
     print(('PASS ' if cond else 'FAIL ') + name)
     if not cond: fails.append(name)
 
-MODES = ['full', 'ser', 'listen', 'read', 'num', 'fph', 'wr', 'quiz', 'abc', 'hear', 'phr']
+MODES = ['full', 'ser', 'listen', 'read', 'num', 'teen', 'fph', 'wr', 'quiz', 'abc', 'hear', 'phr']
 with sync_playwright() as p:
     b = p.chromium.launch()
     def page(W=360, H=640, lang='ru', st=None, extra=''):
