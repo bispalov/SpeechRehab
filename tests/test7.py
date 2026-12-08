@@ -105,7 +105,7 @@ with sync_playwright() as p:
     ev("__srQueue.push('hold'); document.querySelector('#serScreen .ph-say').click()"); pg.wait_for_timeout(100)
     ok(ev(BTN) == '⏺ Слушаю…' and 'rec' in ev("document.querySelector('#serScreen .ph-say').className"), 'step: red listening button')
     ok(ev("[...document.querySelectorAll('#serScreen .ser-seg button')].every(b=>b.disabled)"), 'step: segments disabled while listening')
-    ok(ev("modeRec.maxAlternatives") == 3 and ev("modeRec.interimResults") is False, 'step: 3 alternatives, no interim')
+    ok(ev("modeRec.maxAlternatives") == 3 and ev("modeRec.interimResults") is True, 'step: 3 alternatives, interim kept as fallback (v97)')
     ev("stopModeRec(); ser.listening=false; serRender(true)")
     say(['понедельник'])
     r = ev(ROW)

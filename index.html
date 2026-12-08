@@ -3469,6 +3469,7 @@
             const a = (Array.isArray(alts) ? alts : [alts]).map(mlCut).filter(Boolean).slice(0, 6);
             const e = { t: Date.now(), m: mode, l: currentLang, w: mlCut(target), wn: mlNorm(target), a, n: a.map(mlNorm),
                         s: isChecked('strictSpeech') ? 1 : 0, err: opt.err ? String(opt.err) : '', fix: 0 };
+            if (opt.how && opt.how !== 'final') e.how = String(opt.how);   // не окончательный результат: interim / nomatch
             if (opt.syl) e.syl = mlCut(opt.syl);
             const L = mlLoad(); L.push(e); mlSave(L);
         } catch (e) {}
@@ -3524,6 +3525,7 @@
             lines.push((i + 1) + ') ' + mlTime(e.t) + ' · ' + e.m + ' · ' + e.l + (e.s ? ' · strict' : '') + (e.fix ? ' · SAID-CORRECTLY' : ''));
             lines.push('   target: ' + e.w + (e.syl ? ' [' + e.syl + ']' : '') + (e.wn && e.wn !== e.w ? ' → ' + e.wn : ''));
             if (e.err) lines.push('   error: ' + e.err);
+            if (e.how) lines.push('   via: ' + e.how);
             else {
                 lines.push('   heard:  ' + (e.a.length ? e.a.join(' | ') : '(nothing)'));
                 lines.push('   norm:   ' + (e.n || []).join(' | '));
@@ -4397,7 +4399,7 @@
             stepOf: 'Шаг {i} из 2', s1: 'Послушайте и повторите слово', s2: 'Соберите слово из букв', sayRep: '🎤 Повторить', summary: 'Итог',
             listen: '🔊 Послушать', slow: '🐢 По слогам', next: 'Далее ➔',
             say: '🎤 Проговорить', again: '🎤 Ещё раз', listening: '⏺ Слушаю…',
-            heardLbl: 'Вы сказали:', noSpeech: 'Не расслышал. Попробуйте ещё раз.',
+            heardLbl: 'Вы сказали:', noSpeech: 'Не расслышал. Попробуйте ещё раз.', noResult: 'Не удалось разобрать слово. Скажите его ещё раз — чуть громче и протяжнее.',
             noRecSupport: 'Распознавание речи здесь недоступно. Можно перейти дальше.',
             noMic: 'Нет доступа к микрофону. Разрешите его в настройках браузера.', needNet: 'Для распознавания речи нужен интернет.', recFail: 'Не удалось распознать. Попробуйте ещё раз.',
             errPrefix: 'Ошибка распознавания: ',
@@ -4428,7 +4430,7 @@
             stepOf: 'Крок {i} з 2', s1: 'Послухайте й повторіть слово', s2: 'Зберіть слово з літер', sayRep: '🎤 Повторити', summary: 'Підсумок',
             listen: '🔊 Послухати', slow: '🐢 По складах', next: 'Далі ➔',
             say: '🎤 Промовити', again: '🎤 Ще раз', listening: '⏺ Слухаю…',
-            heardLbl: 'Ви сказали:', noSpeech: 'Не розчув. Спробуйте ще раз.',
+            heardLbl: 'Ви сказали:', noSpeech: 'Не розчув. Спробуйте ще раз.', noResult: 'Не вдалося розібрати слово. Скажіть його ще раз — трохи голосніше й протяжніше.',
             noRecSupport: 'Розпізнавання мовлення тут недоступне. Можна перейти далі.',
             noMic: 'Немає доступу до мікрофона. Дозвольте його в налаштуваннях браузера.', needNet: 'Для розпізнавання мовлення потрібен інтернет.', recFail: 'Не вдалося розпізнати. Спробуйте ще раз.',
             errPrefix: 'Помилка розпізнавання: ',
@@ -4459,7 +4461,7 @@
             stepOf: 'Step {i} of 2', s1: 'Listen and repeat the word', s2: 'Assemble the word from letters', sayRep: '🎤 Repeat', summary: 'Summary',
             listen: '🔊 Listen', slow: '🐢 By syllables', next: 'Next ➔',
             say: '🎤 Say it', again: '🎤 Again', listening: '⏺ Listening…',
-            heardLbl: 'You said:', noSpeech: 'Could not hear you. Try again.',
+            heardLbl: 'You said:', noSpeech: 'Could not hear you. Try again.', noResult: 'The word could not be made out. Say it once more — a little louder and longer.',
             noRecSupport: 'Speech recognition is not available here. You can continue.',
             noMic: 'No access to the microphone. Allow it in the browser settings.', needNet: 'Speech recognition needs the internet.', recFail: 'Could not recognise that. Please try again.',
             errPrefix: 'Recognition error: ',
@@ -8508,7 +8510,7 @@
         box.innerHTML = h;
     }
     // Номер версии приложения (совпадает с номером в sw.js) — виден внизу настроек
-    const APP_VERSION = 96;
+    const APP_VERSION = 97;
     function syncSettGroups() {
         let ver = document.getElementById('appVer');
         if (!ver) { ver = document.createElement('div'); ver.id = 'appVer'; ver.className = 'app-ver'; document.getElementById('settingsPanel').appendChild(ver); }
@@ -8634,6 +8636,37 @@
     }
 
     // Одно распознавание речи. onDone({transcript, alts}) или onDone({error}).
+    // v97 (жалоба пользователя 2026-12-08: «сто» в 🧩 — никакой реакции, будто не слышит; у двух человек): Chrome на Android
+    // на коротких словах иногда не присылает окончательный результат — только промежуточный, событие nomatch или просто
+    // конец распознавания. Раньше 🧩 в этом случае молчал. Теперь: окончательный результат → как раньше; нет его —
+    // берём варианты из nomatch или последний промежуточный текст; совсем ничего — сообщение «Не разобрал…» и запись в журнал.
+    function srWire(r, onFinal, onNone) {
+        const st = { done: false, interim: '' };
+        r.interimResults = true;
+        const fin = (alts, how) => { if (st.done) return; st.done = true; onFinal(alts, how); };
+        const altsOf = res => Array.from(res || []).map(a => String((a && a.transcript) || '').trim().toLowerCase()).filter(Boolean);
+        r.onresult = e => {
+            for (let i = e.resultIndex || 0; i < e.results.length; i++) {
+                const res = e.results[i], alts = altsOf(res);
+                if (res.isFinal !== false) { if (alts.length) { fin(alts, 'final'); return; } }
+                else if (alts[0]) st.interim = alts[0];
+            }
+        };
+        r.onnomatch = e => {
+            let alts = []; try { alts = altsOf(e && e.results && e.results[0]); } catch (x) {}
+            if (alts.length) fin(alts, 'nomatch'); else if (st.interim) fin([st.interim], 'interim');
+        };
+        return {
+            reset() { st.done = false; st.interim = ''; },
+            stopped() { st.done = true; },                    // ошибка или отмена — своё сообщение уже есть
+            end() {                                            // из onend: true — ничего не распознано
+                if (st.done) return false;
+                if (st.interim) { fin([st.interim], 'interim'); return false; }
+                st.done = true; onNone(); return true;
+            }
+        };
+    }
+
     function recognizeOnce(onStart, onDone) {
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SR) { onDone({ error: 'unsupported' }); return; }
@@ -8643,19 +8676,15 @@
         const r = new SR();
         modeRec = r;
         r.lang = currentLang === 'uk' ? 'uk-UA' : (currentLang === 'ru' ? 'ru-RU' : 'en-US');
-        r.interimResults = false;
         r.continuous = false;
         r.maxAlternatives = 3;
         let finished = false;
         const finish = res => { if (finished) return; finished = true; if (modeRec === r) modeRec = null; onDone(res); };
         r._cancel = () => finish({ error: 'aborted' });
         r.onstart = () => { if (onStart) onStart(); };
-        r.onresult = e => {
-            const alts = Array.from(e.results[0] || []).map(a => a.transcript.trim().toLowerCase());
-            finish({ transcript: alts[0] || '', alts });
-        };
-        r.onerror = e => { if (e.error !== 'aborted') finish({ error: e.error }); };
-        r.onend = () => { if (!r._aborted) finish({ error: 'no-speech' }); };
+        const w = srWire(r, (alts, how) => finish({ transcript: alts[0] || '', alts, how }), () => finish({ error: 'no-result' }));
+        r.onerror = e => { w.stopped(); if (e.error !== 'aborted') finish({ error: e.error }); };
+        r.onend = () => { if (!r._aborted) w.end(); };
         try { r.start(); } catch (e) { finish({ error: 'start' }); }
     }
 
@@ -8672,6 +8701,7 @@
         const t = mt();
         if (code === 'aborted') return '';
         if (code === 'no-speech') return t.noSpeech;
+        if (code === 'no-result') return t.noResult;
         if (code === 'unsupported') return t.noRecSupport;
         if (code === 'not-allowed' || code === 'service-not-allowed' || code === 'audio-capture') return t.noMic;
         if (code === 'network' || code === 'language-not-supported') return t.needNet;
@@ -10630,16 +10660,21 @@
         const r = new SRc();
         modeRec = r;
         r.lang = currentLang === 'uk' ? 'uk-UA' : (currentLang === 'ru' ? 'ru-RU' : 'en-US');
-        r.interimResults = false; r.continuous = false; r.maxAlternatives = 3;
-        let alts = [], err = null;
+        r.interimResults = true; r.continuous = false; r.maxAlternatives = 3;
+        let alts = [], err = null, interim = '';
+        // окончательные варианты; промежуточный текст — запасной, если окончательного не будет (короткие слова, v97)
         r.onresult = e => {
-            for (let i = 0; i < e.results.length; i++) { const x = e.results[i]; if (!x) continue; for (let j = 0; j < x.length; j++) if (x[j] && x[j].transcript) alts.push(x[j].transcript.trim()); }
+            for (let i = 0; i < e.results.length; i++) { const x = e.results[i]; if (!x) continue;
+                if (x.isFinal === false) { if (x[0] && x[0].transcript) interim = x[0].transcript.trim(); continue; }
+                for (let j = 0; j < x.length; j++) if (x[j] && x[j].transcript) alts.push(x[j].transcript.trim()); }
         };
+        r.onnomatch = e => { try { const x = e.results && e.results[0]; if (x) for (let j = 0; j < x.length; j++) if (x[j] && x[j].transcript) alts.push(x[j].transcript.trim()); } catch (q) {} };
         r.onerror = e => { if (e.error !== 'no-speech' && e.error !== 'aborted') err = e.error; };
         r.onend = () => {
             if (modeRec === r) modeRec = null;
             if (r._aborted || screenName !== 'ser' || !ser.listening) { ser.listening = false; return; }
             ser.listening = false;
+            if (!alts.filter(Boolean).length && interim && !err) alts = [interim];
             serStepResult(alts.filter(Boolean), err);
         };
         ser.listening = true; ser.msg = '';
@@ -12034,7 +12069,7 @@ function fillFromHeard(){
 
 <h3>📊 Статистика</h3>
 <p>Вкладки: «Все», «📅 Какой сегодня день», «🧩 Полный тренажёр», «🔢 Перечисления», «👂 Тренировка слуха», «📖 Читаю вслух», «🔟 Числа на слух», «💬 Фразы на слух», «✍️ Письмо». Для каждого режима видно, сколько было попыток и сколько верно сегодня и по дням за последние 7 дней занятий, а также трудные слова и частые путаницы (что было услышано, выбрано, сказано или написано вместо нужного слова). Для перечислений — результаты по каждому ряду и направлению. Вкладка «Все» собирает все режимы, включая «Тест на слух». «Я сказал(а) верно» исправляет последнюю ошибку и не добавляет лишнюю попытку. Слова с ошибками предлагаются чаще. Данные хранятся только на этом устройстве; их можно скачать в виде CSV или сбросить (на вкладке режима — только этот режим). Статистика по режимам ведётся с версии 53, более ранние ответы есть только на вкладке «Все».</p>
-<p><b>🔍 Непринятые ответы</b> — внизу окна статистики свёрнутый журнал последних 20 ответов, которые приложение не засчитало (во всех режимах с проверкой речи): что нужно было сказать и что именно услышало распознавание. Голос не хранится, только этот текст. Если человек сказал верно, а ответ не засчитан, нажмите «✔ Я сказал(а) верно» (такие записи отмечены), затем «📋 Скопировать для разработчика» и пришлите текст — по нему можно точно поправить проверку. «🗑 Очистить журнал» удаляет записи.</p>
+<p><b>🔍 Непринятые ответы</b> — внизу окна статистики свёрнутый журнал последних 20 ответов, которые приложение не засчитало (во всех режимах с проверкой речи): что нужно было сказать и что именно услышало распознавание. Голос не хранится, только этот текст. Если человек сказал верно, а ответ не засчитан, нажмите «✔ Я сказал(а) верно» (такие записи отмечены), затем «📋 Скопировать для разработчика» и пришлите текст — по нему можно точно поправить проверку. «🗑 Очистить журнал» удаляет записи. Если распознавание не вернуло ни одного слова (бывает с короткими словами, например «сто»), появится «Не удалось разобрать слово» — скажите слово ещё раз чуть громче и протяжнее; такой случай тоже попадает в журнал.</p>
 
 <h3>⚙️ Настройки</h3>
 <ul>
@@ -12132,7 +12167,7 @@ function fillFromHeard(){
 
 <h3>📊 Статистика</h3>
 <p>Вкладки: «Усі», «📅 Який сьогодні день», «🧩 Повний тренажер», «🔢 Перелічення», «👂 Тренування слуху», «📖 Читаю вголос», «🔟 Числа на слух», «💬 Фрази на слух», «✍️ Письмо». Для кожного режиму видно, скільки було спроб і скільки правильно сьогодні та по днях за останні 7 днів занять, а також важкі слова й часті плутанини (що було почуто, обрано, сказано чи написано замість потрібного слова). Для перелічень — результати за кожним рядом і напрямком. Вкладка «Усі» збирає всі режими, зокрема «Тест на слух». «Я сказав(ла) правильно» виправляє останню помилку й не додає зайвої спроби. Слова з помилками пропонуються частіше. Дані зберігаються лише на цьому пристрої; їх можна завантажити як CSV або скинути (на вкладці режиму — лише цей режим). Статистика за режимами ведеться з версії 53, раніші відповіді є лише на вкладці «Усі».</p>
-<p><b>🔍 Неприйняті відповіді</b> — унизу вікна статистики згорнутий журнал останніх 20 відповідей, які застосунок не зарахував (в усіх режимах із перевіркою мовлення): що потрібно було сказати й що саме почуло розпізнавання. Голос не зберігається, лише цей текст. Якщо людина сказала правильно, а відповідь не зараховано, натисніть «✔ Я сказав(ла) правильно» (такі записи позначено), потім «📋 Скопіювати для розробника» й надішліть текст — за ним можна точно виправити перевірку. «🗑 Очистити журнал» видаляє записи.</p>
+<p><b>🔍 Неприйняті відповіді</b> — унизу вікна статистики згорнутий журнал останніх 20 відповідей, які застосунок не зарахував (в усіх режимах із перевіркою мовлення): що потрібно було сказати й що саме почуло розпізнавання. Голос не зберігається, лише цей текст. Якщо людина сказала правильно, а відповідь не зараховано, натисніть «✔ Я сказав(ла) правильно» (такі записи позначено), потім «📋 Скопіювати для розробника» й надішліть текст — за ним можна точно виправити перевірку. «🗑 Очистити журнал» видаляє записи. Якщо розпізнавання не повернуло жодного слова (буває з короткими словами, наприклад «сто»), з’явиться «Не вдалося розібрати слово» — скажіть слово ще раз трохи голосніше й протяжніше; такий випадок теж потрапляє до журналу.</p>
 
 <h3>⚙️ Налаштування</h3>
 <ul>
@@ -12230,7 +12265,7 @@ function fillFromHeard(){
 
 <h3>📊 Statistics</h3>
 <p>Tabs: “All”, “📅 What day is it today”, “🧩 Full trainer”, “🔢 Sequences”, “👂 Listening practice”, “📖 Reading aloud”, “🔟 Numbers by ear”, “💬 Phrases by ear”, “✍️ Writing”. For each mode you see how many tries there were and how many were correct today and by day for the last 7 days of practice, plus difficult words and frequent confusions (what was heard, chosen, said or written instead of the target word). For sequences, the results for each series and direction. The “All” tab combines all modes, including the hearing test. “I said it correctly” fixes the last mistake and does not add an extra try. Words with mistakes are offered more often. Data stays on this device only; you can download it as CSV or reset it (on a mode tab, only that mode). Statistics by mode are kept from version 53 on; earlier answers are only in the “All” tab.</p>
-<p><b>🔍 Rejected answers</b> — at the bottom of the statistics window there is a collapsed log of the last 20 answers the app did not accept (in all modes that check speech): what had to be said and what exactly speech recognition heard. The voice is not stored, only this text. If the person said it correctly but the answer was not accepted, tap “✔ I said it correctly” (such entries are marked), then “📋 Copy for the developer” and send the text — it shows exactly what to fix in the check. “🗑 Clear the log” deletes the entries.</p>
+<p><b>🔍 Rejected answers</b> — at the bottom of the statistics window there is a collapsed log of the last 20 answers the app did not accept (in all modes that check speech): what had to be said and what exactly speech recognition heard. The voice is not stored, only this text. If the person said it correctly but the answer was not accepted, tap “✔ I said it correctly” (such entries are marked), then “📋 Copy for the developer” and send the text — it shows exactly what to fix in the check. “🗑 Clear the log” deletes the entries. If speech recognition returned no word at all (this happens with short words), “The word could not be made out” appears — say the word once more, a little louder and longer; such a case also goes into the log.</p>
 
 <h3>⚙️ Settings</h3>
 <ul>
@@ -12577,8 +12612,8 @@ function fillFromHeard(){
 
         recognition = new SpeechRecognition();
         recognition.continuous = false;
-        recognition.interimResults = false;
         recognition.maxAlternatives = 3;
+        fullWire = srWire(recognition, (alts, how) => fullOnResult(alts, how), fullOnNone);
 
         recognition.onstart = () => {
             isRecording = true;
@@ -12589,14 +12624,15 @@ function fillFromHeard(){
 
         recognition.onend = () => {
             isRecording = false;
+            try { fullWire.end(); } catch (e) {}
             flushSpeechFeedback();
             const btn = document.getElementById('recordBtn');
             btn.classList.remove('recording');
             btn.innerText = i18n[currentLang].recordBtnStart;
         };
 
-        recognition.onresult = (event) => {
-            const alts = Array.from(event.results[0] || []).map(a => a.transcript.trim().toLowerCase());
+        // результат пришёл (окончательный, из nomatch или промежуточный — how)
+        function fullOnResult(alts, how) {
             const targetClean = targetWordClean.toLowerCase();
             const box = document.getElementById('speechResultBox');
             const t = i18n[currentLang];
@@ -12617,16 +12653,25 @@ function fillFromHeard(){
                 const soft = isChecked('gentleMode');
                 box.className = 'speech-result-box ' + (soft ? 'info' : 'incorrect');
                 box.innerText = t.speechYouSaid + `"${transcript}". ` + (soft ? t.retryMsg : t.speechIncorrect);
-                mlAdd('full', targetClean, alts, { syl: targetWordSyllables });
+                mlAdd('full', targetClean, alts, { syl: targetWordSyllables, how });
                 box.insertAdjacentHTML('beforeend', buildDiffHtml(targetClean, transcript));
                 box.insertAdjacentHTML('beforeend', '<div style="margin-top:8px"><button class="assist-btn full-countok" onclick="fullCountOk()">' + escHtml(mt().countOk) + '</button></div>');
                 box.insertAdjacentHTML('beforeend', '<div style="margin-top:8px"><button class="assist-btn rd-bridge" onclick="rdBridge(targetWordClean, \'full\')">' + escHtml(rdT().bridge) + '</button></div>');
                 showOwnPanel();
                 speakSpeechFeedback(false, transcript, targetClean);
             }
-        };
+        }
+        // распознавание закончилось без единого слова (ни окончательного, ни промежуточного) — раньше 🧩 молчал
+        function fullOnNone() {
+            mlAdd('full', targetWordClean.toLowerCase(), [], { err: 'no-result', syl: targetWordSyllables });
+            const eb = document.getElementById('speechResultBox');
+            eb.className = 'speech-result-box info';
+            eb.innerText = recErrorText('no-result');
+            registerSpeechAttempt(false);
+        }
 
         recognition.onerror = (event) => {
+            try { fullWire.stopped(); } catch (e) {}
             console.warn("Speech recognition error:", event.error);
             if (event.error !== 'aborted') {
                 mlAdd('full', targetWordClean.toLowerCase(), [], { err: event.error, syl: targetWordSyllables });
@@ -12703,6 +12748,7 @@ function fillFromHeard(){
         scrollToNextButton();
     }
 
+    let fullWire = null;
     function toggleRecording() {
         if (!recognition) {
             initSpeechRecognition();
@@ -12721,6 +12767,7 @@ function fillFromHeard(){
             pendingSpeechFeedback = null;
             feedbackToken++;
             try { stopModeRec(); window.speechSynthesis.cancel(); } catch (e) {}
+            try { fullWire.reset(); } catch (e) {}
             recognition.start();
         }
     }
