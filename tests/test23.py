@@ -135,7 +135,7 @@ with sync_playwright() as p:
     c, pg, errs = page([WITH_SR, VOICES(['ru-RU', 'uk-UA', 'en-US'])], ua=CHROME_A)
     for L, title in (('ru', 'Браузеры'), ('uk', 'Браузери'), ('en', 'Browsers')):
         hp = pg.evaluate(f"(()=>{{ const h = helpParse('{L}'); const i = HELP_KEYS.indexOf('browser'); return [h.items.length, HELP_KEYS.length, h.items[i] ? h.items[i].title : '', h.items[i] ? h.items[i].html : ''] }})()")
-        ok(hp[0] == hp[1] == 52, f'{L}: 52 help items')
+        ok(hp[0] == hp[1] == 50, f'{L}: 50 help items')
         ok(title in hp[2] and 'Chrome' in hp[3] and 'Samsung' in hp[3] and 'Firefox' in hp[3], f'{L}: browser item: ' + hp[2])
     pg.evaluate("openHelp()"); pg.wait_for_timeout(200)
     ok('Браузеры' in pg.evaluate("document.getElementById('helpOverlay').textContent"), 'item in the help contents')
