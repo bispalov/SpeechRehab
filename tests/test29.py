@@ -1,4 +1,4 @@
-# v100: окно не масштабируется двумя пальцами и двойным касанием (viewport user-scalable=no + html { touch-action: pan-x pan-y }),
+# v100–v101: окно не масштабируется двумя пальцами и двойным касанием (viewport user-scalable=no + html { touch-action: pan-x pan-y }),
 # прокрутка остаётся; проверка настоящими жестами через CDP (Input.synthesizePinchGesture / synthesizeScrollGesture / synthesizeTapGesture).
 import threading, http.server, functools, json, sys, os
 from playwright.sync_api import sync_playwright
@@ -76,8 +76,14 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     # контроль: без ограничения тот же щипок увеличивает — значит, проверка ниже настоящая
     src = open(os.path.join(ROOT, 'SpeechRehab', 'index.html'), encoding='utf-8').read()
-    ctl = src.replace(', maximum-scale=1, user-scalable=no', '').replace('html { touch-action: pan-x pan-y; }', '')
-    ok(ctl != src, 'control copy built')
+    # v101: контрольная копия без всех трёх защит (viewport, touch-action, отмена жеста в JS)
+    JS = src[src.index("    ['gesturestart', 'gesturechange']"):src.index("    addEventListener('wheel', e => { if (e.ctrlKey")]
+    ctl = (src.replace(', maximum-scale=1, user-scalable=no', '').replace('html { touch-action: pan-x pan-y; }', '')
+              .replace('.nozoom, .nozoom * { touch-action: pan-x pan-y; }', '').replace(' class="nozoom"', '').replace(JS, ''))
+    ok(ctl != src and 'nozoom' not in ctl.split('</style>')[0][-3000:] and "'gesturestart'" not in ctl, 'control copy without all protections built')
+    # копия без ограничения в viewport — как Chrome «Принудительное масштабирование»
+    forced = src.replace(', maximum-scale=1, user-scalable=no', '')
+    open(os.path.join(ROOT, 'SpeechRehab', 'zoomforced.html'), 'w', encoding='utf-8').write(forced)
     open(os.path.join(ROOT, 'SpeechRehab', 'zoomctl.html'), 'w', encoding='utf-8').write(ctl)
     ctx, pg, errs, cdp = page(b, URL.replace('index.html', 'zoomctl.html'))
     pinch(pg, cdp)
@@ -120,7 +126,52 @@ with sync_playwright() as p:
     ok(ev("screenName") == 'num', 'a tap still opens a mode (%s)' % ev("screenName"))
     pinch(pg, cdp, 180, 400)
     ok(abs(scale(pg) - 1) < 0.01, 'inside a mode pinch does not zoom either')
+    # v101: touch-action на всех кнопках (у кнопок раньше был manipulation — он разрешает щипок)
+    ev("goHome()"); pg.wait_for_timeout(200)
+    ok(ev("document.documentElement.classList.contains('nozoom')"), '<html class="nozoom">')
+    bad = ev("""(() => { const out = []; document.querySelectorAll('button, .mode-card, input, select, .letter-tile, a').forEach(e => {
+        const t = getComputedStyle(e).touchAction; if (t !== 'pan-x pan-y' && t !== 'pan-y' && t !== 'none') out.push((e.id || e.className || e.tagName) + ':' + t); }); return out; })()""")
+    ok(not bad, 'no control allows pinch (touch-action): ' + str(bad[:5]))
+    ev("startMode('hear')"); pg.wait_for_timeout(400)
+    for sel in ['.app-header .hb', '#hearScreen button', '.app-header .day-chip']:
+        t = ev(f"(() => {{ const e = document.querySelector({sel!r}); return e ? getComputedStyle(e).touchAction : 'n/a'; }})()")
+        ok(t == 'pan-x pan-y', f'{sel}: {t} (was manipulation)')
+    ev("goHome()"); pg.wait_for_timeout(200)
+    # отмена жеста в JS
+    r = ev("""(() => { const el = document.body;
+        const mk = n => { const ts = []; for (let i = 0; i < n; i++) ts.push(new Touch({ identifier: i, target: el, clientX: 100 + 40 * i, clientY: 200 })); return ts; };
+        const two = new TouchEvent('touchmove', { touches: mk(2), cancelable: true, bubbles: true }); el.dispatchEvent(two);
+        const one = new TouchEvent('touchmove', { touches: mk(1), cancelable: true, bubbles: true }); el.dispatchEvent(one);
+        const g = new Event('gesturestart', { cancelable: true, bubbles: true }); el.dispatchEvent(g);
+        const gc = new Event('gesturechange', { cancelable: true, bubbles: true }); el.dispatchEvent(gc);
+        const wc = new WheelEvent('wheel', { ctrlKey: true, deltaY: -100, cancelable: true, bubbles: true }); el.dispatchEvent(wc);
+        const w = new WheelEvent('wheel', { deltaY: 100, cancelable: true, bubbles: true }); el.dispatchEvent(w);
+        return [two.defaultPrevented, one.defaultPrevented, g.defaultPrevented, gc.defaultPrevented, wc.defaultPrevented, w.defaultPrevented]; })()""")
+    ok(r[0] and not r[1], 'touchmove with two fingers is cancelled, with one finger it is not')
+    ok(r[2] and r[3], 'gesturestart / gesturechange are cancelled')
+    ok(r[4] and not r[5], 'Ctrl + wheel is cancelled, ordinary wheel is not')
+    # щипок внутри области с прокруткой (окно настроек)
+    ev("openSettings()"); pg.wait_for_timeout(300)
+    box = ev("""(() => { const e = [...document.querySelectorAll('*')].find(e => { const s = getComputedStyle(e); return /(auto|scroll)/.test(s.overflowY) && e.scrollHeight > e.clientHeight + 50 && e.offsetParent; });
+       const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()""")
+    pinch(pg, cdp, box[0], box[1])
+    ok(abs(scale(pg) - 1) < 0.01, 'pinch inside the scrolling settings window does not zoom')
+    ev("closeSettings()")
     ok(not errs, 'no page errors: ' + str(errs[:3]))
+    ctx.close()
+
+    # «Принудительное масштабирование»: viewport без ограничения — touch-action и JS всё равно держат
+    ctx, pg, errs, cdp = page(b, URL.replace('index.html', 'zoomforced.html'))
+    ok('user-scalable=no' not in pg.evaluate("document.querySelector('meta[name=viewport]').content"), 'forced-zoom copy: viewport without the restriction')
+    pinch(pg, cdp)
+    ok(abs(scale(pg) - 1) < 0.01, 'forced-zoom copy: pinch still does not zoom (%.2f)' % scale(pg))
+    ev2 = pg.evaluate; ev2("startMode('full')"); pg.wait_for_timeout(300)
+    pinch(pg, cdp, 180, 400)
+    ok(abs(scale(pg) - 1) < 0.01, 'forced-zoom copy: not inside a mode either')
+    pg.evaluate("goHome(); scrollTo(0,0)"); pg.wait_for_timeout(200)
+    drag(pg, cdp, 180, 520, -350)
+    ok(pg.evaluate("scrollY") > 150, 'forced-zoom copy: finger scroll still works')
+    ok(not errs, 'forced-zoom copy: no page errors')
     b.close()
 
 print('\n%d/%d' % (n - len(fails), n))

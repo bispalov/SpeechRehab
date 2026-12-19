@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk" data-theme="dark">
+<html lang="uk" data-theme="dark" class="nozoom">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
@@ -115,7 +115,7 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            touch-action: manipulation;
+            touch-action: pan-x pan-y;
         }
         .app-header .hb:hover { background: #ffffff3d; }
         .app-header .hb:focus-visible { outline: 4px solid #f2b705; outline-offset: 2px; }
@@ -893,7 +893,7 @@
         .abc-word.ph-gone { opacity: 0.3; }
         #hearScreen { --ink: var(--text-color); --bg: var(--card-bg); --border: var(--input-border); --navy: #16384F; --accent: #2563EB; text-align: left; font-weight: 600; }
         [data-theme="dark"] #hearScreen { --navy: #1E3A8A; --accent: #3B82F6; }
-        #hearScreen button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; }
+        #hearScreen button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: pan-x pan-y; }
         #hearScreen .ans { color: #fff; font-weight: 800; border: 0; }
         #hearScreen .ans.yes { background: #1F7A4D; } #hearScreen .ans.neu { background: var(--navy); }
         #hearScreen .note { opacity: 0.75; font-size: 15px; margin: 6px 0; }
@@ -1052,8 +1052,11 @@
         @keyframes nmCue { 0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); } 50% { box-shadow: 0 0 0 8px rgba(250, 204, 21, 0.8); } }
         #numScreen .nm-cue { animation: nmCue 0.9s ease-in-out 3; }
         #recordBtn.nm-cue { animation: nmCue 0.9s ease-in-out 3; }
-        /* v100: окно не увеличивается двумя пальцами и двойным касанием (просьба пользователя 2026-12-18, как SeeSay v21); прокрутка остаётся */
+        /* v100–v101: окно не увеличивается двумя пальцами и двойным касанием (просьба пользователя 2026-12-18); прокрутка остаётся.
+           v101: на всех элементах, а не только на html — у кнопок manipulation разрешал щипок, внутри областей с прокруткой
+           ограничение предков не действует (в MyVoice v15 на телефоне пользователя экран всё равно масштабировался) */
         html { touch-action: pan-x pan-y; }
+        .nozoom, .nozoom * { touch-action: pan-x pan-y; }
         #nmSetSteps { border: 2px solid var(--input-border); border-radius: 12px; padding: 8px; }
         #nmSetSteps .nm-st-now { font-weight: 700; font-size: 18px; overflow-wrap: anywhere; }
         #nmSetSteps .nm-st-btns { flex-wrap: wrap; margin-top: 8px; }
@@ -1202,7 +1205,7 @@
         .app-header-in.hdr2 { flex-wrap: wrap; row-gap: 4px; }
         .app-header-in.hdr2 .app-title { flex: 1 0 100%; padding: 2px 4px 0; box-sizing: border-box; }
         /* v96: сегодняшний день в шапке внутри режимов — значок рядом с названием; в двухстрочной шапке он в строке названия */
-        .app-header .day-chip { flex: 0 0 auto; width: auto; height: 44px; margin: 0; padding: 0 10px; border: 2px solid #ffb300; border-radius: 12px; background: #00000040; color: #ffffff; font-size: 17px; font-weight: 800; white-space: nowrap; cursor: pointer; touch-action: manipulation; }
+        .app-header .day-chip { flex: 0 0 auto; width: auto; height: 44px; margin: 0; padding: 0 10px; border: 2px solid #ffb300; border-radius: 12px; background: #00000040; color: #ffffff; font-size: 17px; font-weight: 800; white-space: nowrap; cursor: pointer; touch-action: pan-x pan-y; }
         .app-header .hbreak { display: none; }
         .app-header-in.hdr2.has-chip .app-title { flex: 1 1 0; min-width: 0; }
         .app-header-in.hdr2.has-chip .hbreak { display: block; flex: 0 0 100%; height: 0; }
@@ -1809,6 +1812,11 @@
 <script src="dict-uk.js"></script>
 <script src="dict-ru.js"></script>
 <script>
+    // v101: отмена самого жеста масштабирования — третий слой защиты (как SeeColor и MyVoice v16): помогает и там,
+    // где Chrome «Принудительное масштабирование» отменяет user-scalable=no
+    ['gesturestart', 'gesturechange'].forEach(ev => document.addEventListener(ev, e => { if (e.cancelable) e.preventDefault(); }, { passive: false }));
+    document.addEventListener('touchmove', e => { if (e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
+    addEventListener('wheel', e => { if (e.ctrlKey && e.cancelable) e.preventDefault(); }, { passive: false });
     function getDefaultLanguage() {
         const savedLang = localStorage.getItem('app_lang');
         if (savedLang && ['uk', 'ru', 'en'].includes(savedLang)) {
@@ -8581,7 +8589,7 @@
         box.innerHTML = h;
     }
     // Номер версии приложения (совпадает с номером в sw.js) — виден внизу настроек
-    const APP_VERSION = 100;
+    const APP_VERSION = 101;
     function syncSettGroups() {
         let ver = document.getElementById('appVer');
         if (!ver) { ver = document.createElement('div'); ver.id = 'appVer'; ver.className = 'app-ver'; document.getElementById('settingsPanel').appendChild(ver); }
@@ -11748,13 +11756,16 @@ function wordBtn(label,add,sayIt){
 function dragChip(c,cw,onTap){
   // Удержание (около полсекунды) «берёт» слово, затем его можно перетащить; короткое нажатие убирает слово
   let sx=0,sy=0,armed=false,drag=false,id=null,moved=false,t=null;
+  // v101 (из Govorim v83): перестановка узла снимает захват указателя, и pointerup уходит соседнему слову —
+  // поэтому конец жеста ловится на окне (capture), а захват ставится заново после каждой перестановки
+  const endW=e=>{if(id!=null&&e.pointerId!==id)return;if(e.type==='pointercancel'){end();moved=false}else end()};
   c.style.touchAction='pan-y';c.style.userSelect='none';c.style.webkitTouchCallout='none';   // пока слово не «взято» удержанием, вертикальный жест прокручивает блок
   c.addEventListener('touchmove',e=>{if(armed&&e.cancelable)e.preventDefault()},{passive:false});   // взятое слово тянется, а не прокручивает
   c.addEventListener('contextmenu',e=>e.preventDefault());
   c.addEventListener('pointerdown',e=>{
     sx=e.clientX;sy=e.clientY;armed=false;drag=false;moved=false;id=e.pointerId;
     clearTimeout(t);
-    t=setTimeout(()=>{armed=true;moved=true;c.classList.add('drag');try{c.setPointerCapture(id)}catch(_){}try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}},450);
+    t=setTimeout(()=>{armed=true;moved=true;c.classList.add('drag');try{c.setPointerCapture(id)}catch(_){}addEventListener('pointerup',endW,true);addEventListener('pointercancel',endW,true);try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}},450);
   });
   c.addEventListener('pointermove',e=>{
     if(id==null)return;
@@ -11767,10 +11778,13 @@ function dragChip(c,cw,onTap){
       const after=!!(c.compareDocumentPosition(o)&Node.DOCUMENT_POSITION_FOLLOWING),mid=r.left+r.width/2;
       if(after&&e.clientX>=mid)cw.insertBefore(c,o.nextSibling);
       else if(!after&&e.clientX<=mid)cw.insertBefore(c,o);
+      else break;
+      try{c.setPointerCapture(id)}catch(_){}
       break;
     }
   });
   const end=()=>{
+    removeEventListener('pointerup',endW,true);removeEventListener('pointercancel',endW,true);
     clearTimeout(t);
     if(armed){
       armed=false;c.classList.remove('drag');
