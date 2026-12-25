@@ -1,0 +1,48 @@
+# Чернетка релізу: коли в main нова версія (APP_VERSION в index.html), створюється чернетка релізу vN
+# з текстом із CHANGELOG.md (розділ «## vN»; якщо його немає — заголовки комітів від попереднього релізу).
+# Користувачі чернетки не бачать. Автор відкриває Releases і натискає «Publish release» —
+# тоді android.yml збирає й підписує APK, і застосунок пропонує оновлення.
+name: Release draft
+on:
+  push:
+    branches: [main]
+    paths: [index.html, CHANGELOG.md, .github/workflows/release-draft.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: release-draft
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Чернетка релізу
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          V=$(grep -oE 'const APP_VERSION *= *[0-9]+' index.html | head -1 | grep -oE '[0-9]+$')
+          TAG="v$V"
+          echo "Версія: $TAG"
+          gh api "repos/$R/releases?per_page=100" > rel.json
+          PUB=$(jq -r --arg t "$TAG" '[.[]|select(.tag_name==$t and (.draft|not))]|length' rel.json)
+          if [ "$PUB" != "0" ]; then echo "::notice::$TAG уже опубліковано — нічого не робимо"; exit 0; fi
+          # текст: розділ «## vN» з CHANGELOG.md, інакше — заголовки комітів від попереднього опублікованого релізу
+          awk -v t="## $TAG" '$0==t{f=1;next} /^## /{f=0} f' CHANGELOG.md 2>/dev/null | sed '/./,$!d' > notes.md || true
+          if [ ! -s notes.md ]; then
+            PREV=$(jq -r '[.[]|select(.draft|not)][0].tag_name // empty' rel.json)
+            if [ -n "$PREV" ] && git rev-parse -q --verify "refs/tags/$PREV" >/dev/null; then RANGE="$PREV..HEAD"; else RANGE="-20"; fi
+            git log $RANGE --no-merges --format='- %s' > notes.md
+          fi
+          cat notes.md
+          ID=$(jq -r --arg t "$TAG" '[.[]|select(.tag_name==$t and .draft)][0].id // empty' rel.json)
+          if [ -n "$ID" ]; then
+            gh api -X PATCH "repos/$R/releases/$ID" -F body=@notes.md -f target_commitish=main >/dev/null
+            echo "::notice::Чернетку $TAG оновлено"
+          else
+            gh api -X POST "repos/$R/releases" -f tag_name="$TAG" -f target_commitish=main -f name="SpeechRehab v.$V" -F draft=true -F body=@notes.md >/dev/null
+            echo "::notice::Створено чернетку $TAG — відкрийте Releases і натисніть «Publish release»"
+          fi

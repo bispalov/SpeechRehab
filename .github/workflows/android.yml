@@ -1,0 +1,123 @@
+# Android-версія «Знову слова» (APK).
+#  • Push у main (зміни застосунку) — пробна збірка: перевіряє, що APK збирається (файл — в «Artifacts» запуску).
+#  • Новий реліз vN — підписаний SpeechRehab-vN.apk додається до релізу; застосунок на телефоні знайде його й запропонує оновитися.
+# Підпис: секрет репозиторію SIGN_PASSWORD (Settings → Secrets and variables → Actions). Під час першого релізу
+# збірка сама створює ключ app/android/release.p12 (зашифрований цим паролем) і зберігає його в репозиторії.
+# Пароль не змінюйте й не губіть: без того самого ключа Android не встановить оновлення поверх.
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'accents.js', 'dict-en.js', 'dict-ru.js', 'dict-uk.js', 'extra-dict.json', 'lex/**', 'app/**', '.github/workflows/android.yml']
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'release' && 'main' || github.ref }}
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Номер версії
+        id: ver
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [ "${{ github.event_name }}" = "release" ]; then
+            N="$(printf '%s' "$TAG" | grep -oE '[0-9]+$' || true)"
+          else
+            N="$(grep -oE 'const APP_VERSION *= *[0-9]+' index.html | head -1 | grep -oE '[0-9]+$')"
+          fi
+          [ -n "$N" ] || { echo "::error::Не вдалося визначити номер версії (тег релізу має бути vN, наприклад v102)"; exit 1; }
+          echo "n=$N" >> "$GITHUB_OUTPUT"
+          echo "Версія: $N"
+
+      - name: Ключ підпису
+        if: github.event_name == 'release'
+        env:
+          SIGN_PASSWORD: ${{ secrets.SIGN_PASSWORD }}
+        run: |
+          if [ -z "$SIGN_PASSWORD" ]; then
+            echo "::error::Немає секрету SIGN_PASSWORD. Додайте його: Settings → Secrets and variables → Actions → New repository secret (назва SIGN_PASSWORD, значення — ваш пароль, щонайменше 12 символів). Потім Actions → цей запуск → Re-run."
+            exit 1
+          fi
+          if [ ! -f app/android/release.p12 ]; then
+            echo "Ключа ще немає — створюю app/android/release.p12"
+            keytool -genkeypair -v -storetype PKCS12 -keystore app/android/release.p12 -alias speechrehab \
+              -keyalg RSA -keysize 4096 -validity 36500 -storepass "$SIGN_PASSWORD" -keypass "$SIGN_PASSWORD" \
+              -dname "CN=SpeechRehab, O=bispalov, C=UA"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add app/android/release.p12
+            git commit -m "Ключ підпису APK (зашифрований паролем SIGN_PASSWORD)"
+            git push origin HEAD:main
+          fi
+          keytool -list -keystore app/android/release.p12 -storepass "$SIGN_PASSWORD" >/dev/null \
+            || { echo "::error::Пароль SIGN_PASSWORD не підходить до ключа app/android/release.p12"; exit 1; }
+
+      - name: Файли застосунку → Android
+        working-directory: app
+        run: |
+          npm ci --no-audit --no-fund
+          node build-www.js
+          npx cap sync android
+
+      - name: Збірка APK
+        working-directory: app/android
+        env:
+          SIGN_PASSWORD: ${{ secrets.SIGN_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          TASK=assembleDebug; [ "${{ github.event_name }}" = "release" ] && TASK=assembleRelease
+          set -o pipefail
+          ./gradlew --no-daemon -PappVersion=${{ steps.ver.outputs.n }} $TASK 2>&1 | tee build.log || {
+            grep -E "error:|e: |What went wrong|FAILURE|Could not|> " build.log | head -40 | while IFS= read -r l; do echo "::error::$l"; done
+            exit 1; }
+          if [ "$TASK" = assembleRelease ]; then F=app/build/outputs/apk/release/app-release.apk; else F=app/build/outputs/apk/debug/app-debug.apk; fi
+          [ -f "$F" ] || { echo "::error::APK не знайдено"; ls -R app/build/outputs || true; exit 1; }
+          cp "$F" "$GITHUB_WORKSPACE/SpeechRehab-v${{ steps.ver.outputs.n }}.apk"
+          ls -l "$GITHUB_WORKSPACE"/*.apk
+
+      - name: Перевірка підпису
+        if: github.event_name == 'release'
+        run: |
+          AS=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$AS" verify --print-certs "SpeechRehab-v${{ steps.ver.outputs.n }}.apk" | head -5
+
+      - name: APK → реліз
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # ще й копія з постійною назвою: пряме посилання …/releases/latest/download/SpeechRehab.apk завжди дає останню версію
+        run: |
+          cp "SpeechRehab-v${{ steps.ver.outputs.n }}.apk" SpeechRehab.apk
+          gh release upload "${{ github.event.release.tag_name }}" "SpeechRehab-v${{ steps.ver.outputs.n }}.apk" SpeechRehab.apk --clobber --repo "${{ github.repository }}"
+
+      - name: APK пробної збірки
+        if: github.event_name != 'release'
+        uses: actions/upload-artifact@v4
+        with:
+          name: SpeechRehab-v${{ steps.ver.outputs.n }}-debug
+          path: SpeechRehab-v*.apk
+          retention-days: 14

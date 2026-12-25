@@ -1,0 +1,8 @@
+{
+  "appId": "io.github.bispalov.speechrehab",
+  "appName": "Знову слова",
+  "webDir": "www",
+  "plugins": {
+    "SystemBars": { "insetsHandling": "native", "initialViewportFitValueHint": "cover", "style": "DARK" }
+  }
+}

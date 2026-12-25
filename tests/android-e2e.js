@@ -1,0 +1,42 @@
+// Перевірка APK у справжньому Android WebView (емулятор у GitHub Actions) через Chrome DevTools Protocol, без Playwright.
+// Рядки « OK » / « FAIL » / « INFO » workflow показує в анотаціях запуску; є FAIL — запуск червоний.
+const { execSync } = require('child_process');
+const T0 = Date.now(); let fails = 0;
+const log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0) + 's', ...a);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function cdp() {
+  let t; for (let k = 0; k < 20 && !t; k++) { try { t = (await (await fetch('http://localhost:9222/json')).json()).find(x => x.type === 'page' && /localhost/.test(x.url)) } catch (_) {} if (!t) await sleep(1500) }
+  if (!t) throw new Error('no page');
+  const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no });
+  let id = 0; const wait = new Map();
+  ws.onmessage = ev => { const m = JSON.parse(ev.data); if (m.id && wait.has(m.id)) { wait.get(m.id)(m); wait.delete(m.id) }
+    else if (m.method === 'Runtime.exceptionThrown') { fails++; log(' FAIL PAGEERROR', JSON.stringify(m.params.exceptionDetails).slice(0, 400)) } };
+  const send = (method, params) => new Promise(ok => { const k = ++id; wait.set(k, ok); ws.send(JSON.stringify({ id: k, method, params })) });
+  await send('Runtime.enable', {});
+  return async (code, ms) => { const r = await Promise.race([send('Runtime.evaluate', { expression: code, awaitPromise: true, returnByValue: true, userGesture: true }), sleep(ms || 20000).then(() => { throw new Error('TIMEOUT') })]);
+    const x = r.result && r.result.exceptionDetails; if (x) throw new Error((x.exception && x.exception.description) || x.text); return r.result && r.result.result && r.result.result.value };
+}
+const adb = c => execSync('adb shell ' + c).toString();
+(async () => {
+  const ev = await cdp();
+  const step = async (name, code, ok, ms) => { try { const v = await ev(code, ms); const g = !ok || ok(v); if (!g) fails++; log(!ok ? ' INFO ' : g ? ' OK ' : ' FAIL ', name, JSON.stringify(v).slice(0, 420)); return v } catch (e) { fails++; log(' FAIL ', name, e.message.slice(0, 300)) } };
+  await ev(`(()=>{const d=${JSON.stringify({"app_lang": "uk", "sr.tour.offer": "0"})};for(const k in d)localStorage.setItem(k,d[k]);setTimeout(()=>location.reload(),50);return 1})()`); await sleep(5000);
+  await step('env', `({ver:typeof APP_VERSION!=='undefined'&&APP_VERSION,native:!!window.NATIVE,iab:!!document.querySelector('#iab'),text:document.body.innerText.length,ua:navigator.userAgent})`, v => v.native && !v.iab && v.text > 20);
+  await step('getInfo', `NATIVE.plugin.getInfo()`, v => v.versionCode > 0);
+  await step('voices', `speechSynthesis.getVoices().slice(0,5).map(v=>v.name+'|'+v.lang)`);
+  await step('files (fetch lex)', `fetch('lex/uk.txt').then(r=>r.text()).then(t=>t.length)`, v => v > 1000);
+  await step('clipboard', `navigator.clipboard.writeText('перевірка').then(()=>navigator.clipboard.readText())`, v => v === 'перевірка');
+  await step('saveFile', `NATIVE.plugin.saveFile({name:'e2e.json',mime:'application/json',data:btoa('{}')})`, v => /Download/.test(v.path));
+  await step('wakeLock', `navigator.wakeLock.request('screen').then(l=>l.release().then(()=>l.released))`, v => v === true);
+  // розпізнавання: мікрофон емулятора мовчить, тож важливо, що модуль відповідає подіями, а не зависає
+  await step('speech one phrase', `new Promise(ok=>{const E=[],r=new webkitSpeechRecognition();r.lang='en-US';r.interimResults=true;for(const k of ['start','end','error','nomatch','result'])r['on'+k]=e=>{E.push(k+(e.error?':'+e.error:''));if(k==='end')ok(E)};r.start();setTimeout(()=>{E.push('stop()');r.stop()},9000);setTimeout(()=>ok(E.concat('NO END')),20000)})`, v => v.includes('end'), 25000);
+  await step('speech abort', `new Promise(ok=>{const E=[],r=new webkitSpeechRecognition();r.continuous=true;for(const k of ['start','end','error'])r['on'+k]=e=>{E.push(k+(e.error?':'+e.error:''));if(k==='end')ok(E)};r.start();setTimeout(()=>r.abort(),1500);setTimeout(()=>ok(E.concat('NO END')),6000)})`, v => v[v.length - 1] === 'end');
+  await step('update check', `NATIVE.updCheck(true).then(()=>new Promise(r=>setTimeout(()=>r((document.querySelector('#apkMsg,#apkUpd')||{}).textContent||''),300)))`, null, 30000);
+  await step('update dialog closes', `(NATIVE.back(),document.querySelector('#apkUpd')===null)`, v => v);
+
+  await step('open settings', "(()=>{openSettings();return overlayOpen('settingsOverlay')})()", v => v === true); adb('input keyevent 4'); await sleep(1500);
+  await step('Back closes settings, app stays', "[overlayOpen('settingsOverlay'),document.visibilityState]", v => v[0] === false && v[1] === 'visible');
+  adb('input keyevent 4'); await sleep(2500);
+  await step('Back on home minimizes', `document.visibilityState`, v => v === 'hidden');
+  log('DONE fails=' + fails); process.exit(fails ? 1 : 0);
+})().catch(e => { log(' FAIL FATAL', e.message); process.exit(1) });

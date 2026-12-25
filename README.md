@@ -63,6 +63,17 @@
 - **👆 Керування й натискання** — у налаштуваннях: вібрація й низьке клацання під час натискання кнопок (тихе або гучне; поки ввімкнено мікрофон, клацання немає) і «Не гасити екран, поки застосунок відкритий». Усе типово вимкнено. Масштаб вікна двома пальцями й подвійним дотиком вимкнено (екран випадково не збільшується); більший текст — системним розміром шрифту.
 - **Підказка для вбудованого браузера** — якщо посилання відкрито всередині Facebook, Instagram, Messenger тощо, згори з’являється жовта плашка: там застосунок не бачить ваших даних, тож його варто відкрити в Chrome (кнопка «Відкрити в Chrome» на Android або «Копіювати посилання»).
 
+### 📱 Застосунок для Android (APK)
+
+<img src="apk-qr.png" width="180" alt="QR-код посилання на APK">
+
+**Завантажити останню версію: https://github.com/bispalov/SpeechRehab/releases/latest/download/SpeechRehab.apk** (або наведіть камеру на QR-код). Відкрийте завантажений файл → дозвольте встановлення з браузера → «Встановити». Далі нові версії застосунок знаходить сам і пропонує встановити (⚙️ → «ℹ️ Про застосунок» → «🔄 Перевірити оновлення»). Потрібен Android 8 або новіший.
+
+- Вимову у вправах перевіряє розпізнавання самого Android. Якщо коротке слово Android почув лише «наполовину», воно не губиться; поки людина не почала говорити, коротка тиша слухання не обриває. Щоб розпізнавання працювало без інтернету, завантажте мовний пакет у налаштуваннях голосового введення Google.
+- Дані APK і сайту — окремі: щоб перенести їх, збережіть копію даних у налаштуваннях на сайті й відкрийте її в APK.
+- На Xiaomi/HyperOS: Налаштування → Програми → «Знову слова» → Економія заряду → «Немає обмежень».
+- Для розробника: `app/` — Android (Capacitor 9), `app/native.js` — міст до Android, `CHANGELOG.md` — тексти релізів, `.github/workflows/` — збірка APK і чернетки релізів, `tests/test_native.py` — перевірка мосту. Новий розділ `## vN` у `CHANGELOG.md` і нова `APP_VERSION` у main → чернетка релізу `vN` → «Publish release» → APK.
+
 ### 🚀 Як почати
 
 1. Завантажте або клонуйте цей репозиторій.
@@ -209,6 +220,10 @@ The app runs entirely in the browser — no installation, no backend, no account
 - **Data backup** — in Settings (the “💾 Data” group) all settings, your own words and phrases, voice recordings and statistics can be saved to one file and loaded on another phone or after reinstalling.
 - **👆 Control and taps** — in Settings: vibration and a low click on button taps (quiet or loud; no click while the microphone is on) and “Keep the screen on while the app is open”. Everything is off by default. Two-finger and double-tap zoom is turned off (the screen is not enlarged by accident); for larger text use the system font size.
 - **In-app browser hint** — if the link is opened inside Facebook, Instagram, Messenger, etc., a yellow bar appears at the top: the app cannot see your data there, so it is better to open it in Chrome (“Open in Chrome” on Android, or “Copy link”).
+
+### 📱 Android app (APK)
+
+**Download the latest version: https://github.com/bispalov/SpeechRehab/releases/latest/download/SpeechRehab.apk** (QR code: [apk-qr.png](apk-qr.png)). Open the file → allow installing from the browser → “Install”. The app finds new versions itself (⚙️ → “ℹ️ About the app”). Pronunciation is checked with Android’s own speech recognition. Short words heard only as interim results are kept, and a short silence before the first word does not stop listening. The APK and the website keep separate data: save a data backup on the website and load it in the APK.
 
 ### 🚀 Getting started
 

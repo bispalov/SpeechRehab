@@ -8582,14 +8582,15 @@
         if (gh) {
             h += '<p>' + escHtml(t.author) + ': ' + link('https://github.com/' + gh, '@' + gh) + '</p>' +
                  '<p>' + escHtml(t.code) + ': ' + link('https://github.com/' + gh + '/' + APP_REPO, 'github.com/' + gh + '/' + APP_REPO) + '</p>';
-            if (APP_AUTHOR_GH && !/\.github\.io$/i.test(location.hostname || '')) h += '<p class="bk-note">' + escHtml(t.mirror) + '</p>';
+            if (APP_AUTHOR_GH && !window.NATIVE && !/\.github\.io$/i.test(location.hostname || '')) h += '<p class="bk-note">' + escHtml(t.mirror) + '</p>';
         }
         h += '<p class="bk-note">' + escHtml(t.lic) + '</p>';
         h += '<p class="about-brw" id="aboutBrw">' + escHtml(brwSummary()) + '</p>';
         box.innerHTML = h;
+        if (window.NATIVE) NATIVE.about(box);   // лише в APK: версія й «Перевірити оновлення» (app/native.js)
     }
     // Номер версии приложения (совпадает с номером в sw.js) — виден внизу настроек
-    const APP_VERSION = 101;
+    const APP_VERSION = 102;
     function syncSettGroups() {
         let ver = document.getElementById('appVer');
         if (!ver) { ver = document.createElement('div'); ver.id = 'appVer'; ver.className = 'app-ver'; document.getElementById('settingsPanel').appendChild(ver); }
