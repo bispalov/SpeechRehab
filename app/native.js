@@ -30,13 +30,17 @@
      Android слухає одну фразу й зупиняється після паузи, тому тут:
      • continuous=true — після кожної фрази або тиші слухання само починається знову, доки не викликано stop()/abort();
      • continuous=false — якщо людина ще не почала говорити, тиша не обриває слухання (PATIENCE мс, приблизно як у Chrome);
-     • якщо Android не дав остаточного результату, а проміжний був, — сказане не губиться: проміжний стає остаточним. */
-  const PATIENCE = 8000;
+     • якщо Android не дав остаточного результату, а проміжний був, — сказане не губиться: проміжний стає остаточним;
+     • continuous=true і від служби HANG мс жодної події (зависла або прийняла мовлення за фон) — тихо запускаємо її знову;
+     • tvMode=true («режим для телевізора», Android 13+, вмикає сам застосунок) — звук безперервно записує модуль, один сеанс віддає
+       багато фраз (подія seg). Не вийшло — повертаємось до звичайного способу до наступного запуску застосунку. */
+  const PATIENCE = 8000, HANG = 9000, TV_HANG = 20000, TV_DEAF = 120, TV_LOUD = 18;   // по 0,5 с звуку без тексту: TV_DEAF — від самого початку жодного слова, TV_LOUD — новий сеанс
+  let tvBad = false;
   let srSeq = 0, srCur = null, noSrvShown = false;
   const NET = { 1: 1, 2: 1, 4: 1, 11: 1 }, BUSY = { 5: 1, 8: 1, 10: 1 };
   class SR extends EventTarget {
     constructor() {
-      super(); this.lang = ''; this.continuous = false; this.interimResults = false; this.maxAlternatives = 1; this.processLocally = false;
+      super(); this.lang = ''; this.continuous = false; this.interimResults = false; this.maxAlternatives = 1; this.processLocally = false; this.tvMode = false;
       for (const k of ['start', 'end', 'result', 'nomatch', 'error', 'audiostart', 'audioend', 'soundstart', 'soundend', 'speechstart', 'speechend']) this['on' + k] = null;
       this._on = false;
     }
@@ -48,7 +52,7 @@
     start() {
       if (this._on) throw new DOMException("Failed to execute 'start' on 'SpeechRecognition': recognition has already started.", 'InvalidStateError');
       if (srCur) srCur._end('aborted');
-      this._on = true; this._fin = []; this._im = null; this._stopping = false; this._started = false; this._begun = false; this._tries = 0; this._t0 = Date.now(); this._tm = null; this._sid = 0;
+      this._on = true; this._fin = []; this._im = null; this._stopping = false; this._started = false; this._begun = false; this._tries = 0; this._t0 = Date.now(); this._tm = null; this._sid = 0; this._tv = false; this._tvText = false; this._loud = 0; this._deaf = 0;
       srCur = this; this._open(false);
     }
     stop() {
@@ -58,15 +62,30 @@
       clearTimeout(this._tm); this._tm = later(() => { this._commit(); this._end() }, 2500);   // Android не відповів — віддаємо, що є
     }
     abort() { if (this._on) this._end('aborted') }
+    _watch() {
+      clearTimeout(this._wd); if (!this.continuous) return;
+      this._wd = later(() => this._hang(), this._tv ? TV_HANG : HANG);
+    }
+    _hang() {   // новий номер — пізні події старого сеансу відкидаються
+      if (!this._on || !this._live || this._stopping) return; this._live = false; this._sid = ++srSeq; this._none();
+    }
     _open(restart) {
       if (!this._on) return;
-      clearTimeout(this._tm); const id = this._sid = ++srSeq; this._live = true;
-      SC.srStart({ id, lang: this.lang || document.documentElement.lang || 'uk-UA', max: Math.max(1, this.maxAlternatives | 0), series: !!this.continuous, restart: !!restart, offline: !!this.processLocally || navigator.onLine === false })
+      clearTimeout(this._tm); const id = this._sid = ++srSeq; this._live = true; this._deaf = 0; this._tv = !!(this.tvMode && this.continuous && !tvBad && window.NATIVE.tv);
+      SC.srStart({ id, lang: this.lang || document.documentElement.lang || 'uk-UA', max: Math.max(1, this.maxAlternatives | 0), series: !!this.continuous, tv: this._tv, restart: !!restart, offline: !!this.processLocally || navigator.onLine === false })
+        .then(() => { if (id === this._sid && this._on && this._live) this._watch() })   // після запуску: вікно дозволу на мікрофон не підганяємо
         .catch(e => {
           if (id !== this._sid || !this._on) return; const c = e && e.code;
+          if (c === 'tv') { this._tvOff(); return }
           if (c === 'no-service' && !noSrvShown) { noSrvShown = true; say(T('noSr'), 9000) }
           this._end(c === 'not-allowed' ? 'not-allowed' : 'service-not-allowed');
         });
+    }
+    _tvOff() { tvBad = true; this._tv = false; this._commit(); say(T('tvOff'), 9000); if (this._stopping) this._end(); else this._again(150) }
+    _level(v) {
+      if (!this._tv || !this._live || this._stopping || v <= 30) return;
+      if (!this._tvText && ++this._loud > TV_DEAF) { this._tvOff(); return }
+      if (++this._deaf > TV_LOUD) this._hang();   // звук є, а тексту немає ~9 с — служба прийняла мовлення за фон
     }
     _again(ms) { this._live = false; clearTimeout(this._tm); this._tm = later(() => this._open(true), ms || 60) }
     _list(texts, conf, fin) {
@@ -83,7 +102,7 @@
       this._fin.push(t.length ? this._list(t, conf, true) : this._list(im, null, true)); this._result(this._fin.length - 1); return true;
     }
     _ev(e) {
-      if (!this._on) return; const texts = e.texts || [];
+      if (!this._on) return; const texts = e.texts || []; this._watch(); if (this._tv && String(texts[0] || '').trim()) { this._tvText = true; this._deaf = 0 }
       switch (e.type) {
         case 'ready': if (!this._started) { this._started = true; this._fire('start'); this._fire('audiostart') } break;
         case 'begin': if (!this._begun) { this._begun = true; this._fire('soundstart'); this._fire('speechstart') } break;
@@ -91,6 +110,8 @@
           if (!String(texts[0] || '').trim()) break; this._tries = 0; this._begun = true;
           if (this._im && this._im[0] === texts[0]) break; this._im = texts.slice();
           if (this.interimResults) this._result(this._fin.length, this._list(texts, null, false)); break;
+        case 'seg': this._tries = 0; this._commit(texts, e.conf); break;   // фраза готова, сеанс триває
+        case 'tvbad': this._live = false; if (this._tvText) this._none(); else this._tvOff(); break;
         case 'final': this._live = false; this._tries = 0; if (!this._commit(texts, e.conf)) { this._none(); break } this._next(); break;
         case 'error': this._live = false; this._err(e.code | 0); break;
       }
@@ -104,8 +125,9 @@
       if (this._begun) { this._fire('nomatch', { results: [], resultIndex: 0 }); this._end() } else this._end('no-speech');
     }
     _err(c) {
-      if (c === 6 || c === 7) { this._none(); return }        // тиша / не розібрав
+      if (c === 6 || c === 7) { this._tries = 0; this._none(); return }   // тиша / не розібрав: служба працює — попередні збої не рахуємо
       if (c === 9) { this._end('not-allowed'); return }
+      if (this._tv && (c === 3 || c === 12 || c === 13 || (!NET[c] && this._tries >= 2))) { this._tvOff(); return }   // служба не приймає наш звук
       if (c === 3) { this._commit(); this._end('audio-capture'); return }
       if (c === 12 || c === 13) { this._end('language-not-supported'); return }
       const had = this._commit();                              // зв'язок обірвався посеред фрази — сказане не губиться
@@ -114,13 +136,14 @@
       this._end(NET[c] ? 'network' : BUSY[c] ? 'aborted' : 'service-not-allowed');
     }
     _end(err) {
-      if (!this._on) return; this._on = false; this._live = false; clearTimeout(this._tm);
+      if (!this._on) return; this._on = false; this._live = false; clearTimeout(this._tm); clearTimeout(this._wd);
       if (srCur === this) srCur = null; SC.srAbort({ id: this._sid }).catch(() => {});
       later(() => { if (err) this._fire('error', { error: err, message: '' }); if (this._started) this._fire('audioend'); this._fire('end') });
     }
   }
   SC.srAbort({ id: 0, reset: true }).catch(() => {});
   SC.addListener('sr', e => { if (srCur && e && e.id === srCur._sid) srCur._ev(e) });
+  SC.addListener('srLevel', e => { if (!srCur || !srCur._tv) return; srCur._level(e.v | 0); const f = window.NATIVE.onLevel; if (srCur && srCur._tv && f) f(e.v | 0) });
   // Застосунок сховали — мікрофон вимикаємо (вікно дозволу Android слухання не скасовує)
   document.addEventListener('visibilitychange', () => { if (document.hidden && srCur && srCur._started) srCur._end('aborted') });
   def(window, 'SpeechRecognition', SR); def(window, 'webkitSpeechRecognition', SR);
@@ -202,13 +225,13 @@
 
   // ================= оновлення, «Про застосунок», «Назад» =================
   const TX = {
-    uk: { noSr: 'У телефоні немає розпізнавання мовлення. Встановіть або увімкніть застосунок «Google» чи «Speech Services by Google».', saveErr: 'Не вдалося зберегти файл.', sysVoice: 'Голос телефону',
+    uk: { tvOff: 'Режим для телевізора на цьому телефоні не спрацював. Субтитри працюють звичайним способом.', noSr: 'У телефоні немає розпізнавання мовлення. Встановіть або увімкніть застосунок «Google» чи «Speech Services by Google».', saveErr: 'Не вдалося зберегти файл.', sysVoice: 'Голос телефону',
       app: 'Застосунок для Android, версія {n}. Нові версії він знаходить на GitHub і пропонує встановити.', check: '🔄 Перевірити оновлення', auto: 'Перевіряти оновлення під час запуску', checking: 'Перевіряю…', none: 'У вас найновіша версія ({n}).', building: 'Версія {n} ще збирається — спробуйте за кілька хвилин.', err: 'Не вдалося перевірити чи завантажити оновлення. Перевірте інтернет.',
       t: 'Оновлення', nw: 'Доступна версія {n} (у вас — {me}).', size: 'Розмір ≈{mb} МБ. Ваші налаштування й дані збережуться.', go: '⬇️ Оновити', later: 'Пізніше', skip: 'Пропустити цю версію', perm: 'Android просить один раз дозволити встановлення оновлень із цього застосунку. Натисніть кнопку, увімкніть «Дозволити з цього джерела» й поверніться назад.', permGo: '⚙️ Дозволити', dl: 'Завантаження…', ready: 'Завантажено. Натисніть «Встановити» у вікні Android.', again: '📦 Встановити', close: 'Закрити' },
-    ru: { noSr: 'В телефоне нет распознавания речи. Установите или включите приложение «Google» или «Speech Services by Google».', saveErr: 'Не удалось сохранить файл.', sysVoice: 'Голос телефона',
+    ru: { tvOff: 'Режим для телевизора на этом телефоне не сработал. Субтитры работают обычным способом.', noSr: 'В телефоне нет распознавания речи. Установите или включите приложение «Google» или «Speech Services by Google».', saveErr: 'Не удалось сохранить файл.', sysVoice: 'Голос телефона',
       app: 'Приложение для Android, версия {n}. Новые версии оно находит на GitHub и предлагает установить.', check: '🔄 Проверить обновления', auto: 'Проверять обновления при запуске', checking: 'Проверяю…', none: 'У вас самая новая версия ({n}).', building: 'Версия {n} ещё собирается — попробуйте через несколько минут.', err: 'Не удалось проверить или загрузить обновление. Проверьте интернет.',
       t: 'Обновление', nw: 'Доступна версия {n} (у вас — {me}).', size: 'Размер ≈{mb} МБ. Ваши настройки и данные сохранятся.', go: '⬇️ Обновить', later: 'Позже', skip: 'Пропустить эту версию', perm: 'Android просит один раз разрешить установку обновлений из этого приложения. Нажмите кнопку, включите «Разрешить из этого источника» и вернитесь назад.', permGo: '⚙️ Разрешить', dl: 'Загрузка…', ready: 'Загружено. Нажмите «Установить» в окне Android.', again: '📦 Установить', close: 'Закрыть' },
-    en: { noSr: 'This phone has no speech recognition. Install or turn on the “Google” app or “Speech Services by Google”.', saveErr: 'Could not save the file.', sysVoice: 'Phone voice',
+    en: { tvOff: 'TV mode did not work on this phone. Captions continue in the usual way.', noSr: 'This phone has no speech recognition. Install or turn on the “Google” app or “Speech Services by Google”.', saveErr: 'Could not save the file.', sysVoice: 'Phone voice',
       app: 'Android app, version {n}. It finds new versions on GitHub and offers to install them.', check: '🔄 Check for updates', auto: 'Check for updates at start', checking: 'Checking…', none: 'You have the latest version ({n}).', building: 'Version {n} is still being built — try again in a few minutes.', err: 'Could not check or download the update. Check the internet.',
       t: 'Update', nw: 'Version {n} is available (you have {me}).', size: 'Size ≈{mb} MB. Your settings and data are kept.', go: '⬇️ Update', later: 'Later', skip: 'Skip this version', perm: 'Android asks once to allow installing updates from this app. Tap the button, turn on “Allow from this source” and come back.', permGo: '⚙️ Allow', dl: 'Downloading…', ready: 'Downloaded. Tap “Install” in the Android window.', again: '📦 Install', close: 'Close' }
   };
@@ -271,6 +294,9 @@
 
   window.NATIVE = {
     plugin: SC, tts: TTS, updCheck,
+    tv: false,               // чи вміє телефон «режим для телевізора» (Android 13+)
+    onLevel: null,           // (0–100) рівень звуку в цьому режимі
+    tvRetry() { tvBad = false },
     // «Назад» телефону (MainActivity). true — застосунок сам щось закрив; false — згорнути
     back() { if (closeUpd()) return true; try { return !!CFG.back() } catch (e) { console.error(e); return false } },
     // блок у «ℹ️ Про застосунок» (index.html викликає його лише в APK)
@@ -282,6 +308,7 @@
       d.append(p, b, l); box.append(d);
     }
   };
+  SC.getInfo().then(i => { window.NATIVE.tv = !!i.tv }).catch(() => {});
   loadVoices(0);
   if (ls.get('updAuto', true)) later(() => updCheck(false), 8000);   // тихо, не частіше ніж раз на 12 годин
 })();

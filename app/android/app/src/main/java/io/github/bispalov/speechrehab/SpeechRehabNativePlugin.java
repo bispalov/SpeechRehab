@@ -72,6 +72,7 @@ public class SpeechRehabNativePlugin extends Plugin {
     private int srId = 0;             // сеанс, події якого зараз приймаються (0 — жоден); лише головний потік
     private int srCancelled = 0;      // сеанси з номером не більшим за цей уже скасовано (поки питали дозвіл)
     private boolean muted = false;
+    private boolean foreign = false;  // у телефоні грає чужа музика чи голос — гучність не чіпаємо
     private final Runnable unmute = this::unmuteNow;
 
     @PluginMethod
@@ -110,7 +111,8 @@ public class SpeechRehabNativePlugin extends Plugin {
                     i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 2500L);
                     i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 2500L);
                 }
-                if (restart) muteFor(1500);   // повторний запуск — без сигналу «слухаю»
+                if (restart) muteFor(3000);   // повторний запуск — без сигналу «слухаю»
+                else checkForeign();
                 srId = id;
                 sr = SpeechRecognizer.createSpeechRecognizer(getContext());
                 sr.setRecognitionListener(new Listener(id, series));
@@ -184,30 +186,40 @@ public class SpeechRehabNativePlugin extends Plugin {
     private class Listener implements RecognitionListener {
         private final int id;
         private final boolean series;
+        private boolean ended = false;    // фраза закінчилась: далі можливий сигнал самої служби
         private boolean done = false;     // після final/error Android інколи надсилає ще один error
 
         Listener(int id, boolean series) { this.id = id; this.series = series; }
 
         @Override public void onReadyForSpeech(Bundle p) {
             if (id == srId && muted) { ui.removeCallbacks(unmute); ui.postDelayed(unmute, 350); }
+            // Сигнал «слухаю» вже стих, сигналу кінця ще немає — видно, чи грає щось чуже
+            if (series) ui.postDelayed(() -> { if (id == srId && !ended) checkForeign(); }, 1200);
             srEmit(id, "ready", null, 0);
         }
         @Override public void onBeginningOfSpeech() { srEmit(id, "begin", null, 0); }
         @Override public void onRmsChanged(float v) {}
         @Override public void onBufferReceived(byte[] b) {}
         // Безперервне слухання: сигнал кінця фрази теж не потрібен — одразу буде новий запуск
-        @Override public void onEndOfSpeech() { if (series && id == srId) muteFor(2500); }
+        @Override public void onEndOfSpeech() { quietEnd(4000); }
         @Override public void onPartialResults(Bundle b) { if (!done) srEmit(id, "partial", b, 0); }
-        @Override public void onResults(Bundle b) { if (done) return; done = true; srEmit(id, "final", b, 0); }
-        @Override public void onError(int code) { if (done) return; done = true; srEmit(id, "error", null, code); }
+        @Override public void onResults(Bundle b) { if (done) return; done = true; ended = true; srEmit(id, "final", b, 0); }
+        @Override public void onError(int code) { if (done) return; done = true; quietEnd(1500); srEmit(id, "error", null, code); }
         @Override public void onEvent(int t, Bundle p) {}
+        private void quietEnd(long ms) { ended = true; if (series && id == srId) muteFor(ms); }
+    }
+
+    /** Лише коли сама служба мовчить: її власний сигнал isMusicActive() теж вважає музикою, і приглушення не вмикалось би. */
+    private void checkForeign() {
+        try { foreign = ((AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE)).isMusicActive(); }
+        catch (Exception ignored) { foreign = false; }
     }
 
     private void muteFor(long ms) {
         ui.removeCallbacks(unmute);
         if (!muted) try {
             AudioManager am = (AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE);
-            if (am.isStreamMute(AudioManager.STREAM_MUSIC) || am.isMusicActive()) return;   // чужу музику чи голос не чіпаємо
+            if (foreign || am.isStreamMute(AudioManager.STREAM_MUSIC)) return;   // чужу музику чи голос не чіпаємо
             am.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_MUTE, 0);
             muted = true;
         } catch (Exception ignored) {}   // «Не турбувати» може заборонити — тоді просто буде чути сигнал
