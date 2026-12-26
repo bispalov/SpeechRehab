@@ -81,7 +81,7 @@
           this._end(c === 'not-allowed' ? 'not-allowed' : 'service-not-allowed');
         });
     }
-    _tvOff() { tvBad = true; this._tv = false; this._commit(); say(T('tvOff'), 9000); if (this._stopping) this._end(); else this._again(150) }
+    _tvOff() { tvBad = true; this._tv = false; this._commit(); if (!CFG.tvQuiet) say(T('tvOff'), 9000); if (this._stopping) this._end(); else this._again(150) }
     _level(v) {
       if (!this._tv || !this._live || this._stopping || v <= 30) return;
       if (!this._tvText && ++this._loud > TV_DEAF) { this._tvOff(); return }
