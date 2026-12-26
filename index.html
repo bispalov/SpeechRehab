@@ -1299,13 +1299,37 @@
         .abc-words { grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(140px * var(--ts, 1))), 1fr)); }
         .abc-word { padding: 6px; }
         .abc-letters.abc-fnk { grid-template-columns: repeat(auto-fill, minmax(calc(64px * var(--ts, 1)), 1fr)); }
-        .checkbox-label > span { min-width: 0; overflow-wrap: break-word; }
+        .checkbox-label > span { min-width: 0; overflow-wrap: inherit; }
         .help-body { overflow-wrap: anywhere; }
         .checkbox-label { max-width: 100%; }
         .abc-kbt.wr-check { font-size: 17px; }
         @media (max-width: 300px) and (max-height: 620px) { .screen { gap: 7px; } .step-title { font-size: min(1em, 8.4vw); line-height: 1.2; } .step-progress { font-size: 0.8em; } .assist-btn, .record-btn { min-height: 46px; } #fphScreen .nm-show { padding: 6px; } #fphScreen .fp-topic { margin: 0; } }
         @media (max-width: 300px) { .abc-kbt, .abc-kbt.wr-check { font-size: 14px; } .rest-overlay { padding: 10px; } .rest-overlay-content { padding: 14px; } .audio-btn { width: 48px; } .opt-emoji { min-width: 32px; font-size: 26px; } .option-btn { padding: 8px 4px; } .option-row { gap: 5px; } .assist-btn { padding: 6px; } .help-body ul { padding-left: 16px; } }
         @media (prefers-reduced-motion: reduce) { .record-btn.recording, #hearScreen .rec { animation: none; } }
+
+        /* ===== v105: тёмная тема без светлых плашек — тёмный фон, светлый текст, смысл несут рамка и цвет букв ===== */
+        :root { color-scheme: light; }
+        [data-theme="dark"] { color-scheme: dark; }   /* системные галочки, списки, ползунки и полосы прокрутки тоже тёмные */
+        [data-theme="dark"] input[type="checkbox"], [data-theme="dark"] .checkbox-label input[type="checkbox"] { accent-color: #2563EB; border-radius: 4px; box-shadow: 0 0 0 2px #94A3B8; }   /* белая галочка на синем; пустой квадратик обведён */
+        .win .checkbox-label, .timer-inputs label { overflow-wrap: normal; }   /* длинное слово не рвётся: fitWords() делает буквы мельче */
+        .timer-inputs > div { min-width: 0; }
+        #playMinutes, #restMinutes { width: min(112px, 100%); box-sizing: border-box; min-height: 48px; padding: 4px 8px; font-size: calc(19px * var(--ts, 1)); background: var(--input-bg); color: var(--text-color); border: 2px solid var(--input-border); border-radius: 10px; }
+        [data-theme="dark"] .speech-result-box.correct, [data-theme="dark"] .feedback-msg.praise { background-color: #12281D; color: #9BE7BC; border: 2px solid #34A853; }
+        [data-theme="dark"] .speech-result-box.incorrect { background-color: #2E1719; color: #FFB4AB; border: 2px solid #D9534F; }
+        [data-theme="dark"] .speech-result-box.info, [data-theme="dark"] .feedback-msg.retry { background-color: #1E293B; color: #EEF2F5; border: 2px solid #64748B; }
+        [data-theme="dark"] .hint-box { background-color: #2B230C; color: #FFE27A; border: 2px solid #B8860B; }
+        [data-theme="dark"] .ih-note { background: #2B230C; color: #FFE27A; }
+        [data-theme="dark"] .iab-bar { background: #2B230C; color: #FFE27A; border-bottom-color: #B8860B; }
+        [data-theme="dark"] .iab-x { color: #FFE27A; }
+        [data-theme="dark"] .letter-tile.bad { background: #2E1719 !important; color: #FFB4AB !important; border-color: #EF5350 !important; }
+        [data-theme="dark"] mark.diff-bad { background: #4A3B00; color: #FFE27A; box-shadow: inset 0 -3px 0 #F2B705; }
+        [data-theme="dark"] .timer-display.resting { background-color: #2B230C; color: #FFE27A; }
+        [data-theme="dark"] .mode-cont { background: #2B230C; color: #FFE27A; box-shadow: inset 0 0 0 2px #F2B705; }
+        [data-theme="dark"] #hearScreen .showbox .hl { background: #4A3B00; color: #FFE27A; box-shadow: inset 0 -4px 0 #F2B705; }
+        [data-theme="dark"] #hearScreen .hbuild .ctl .newest { background: #1D4ED8; color: #fff; }
+        [data-theme="dark"] #hearScreen .chip.pick:not(.online), [data-theme="dark"] #hearScreen .hbuild .sum .newest, [data-theme="dark"] .abc-word.armed, [data-theme="dark"] #hearScreen .wd.armed { background: #1D4ED8; color: #fff; }
+        [data-theme="dark"] #readScreen .rd-word.sweep { background-image: linear-gradient(#5A4800, #5A4800); }
+        [data-theme="dark"] #readScreen .rd-syl.on { background: #4A3B00; color: #FFE27A; border-color: #F2B705; }
     </style>
 </head>
 <body>
@@ -2372,7 +2396,7 @@
     const kbFitSoon = () => queueMicrotask(kbFitAll);   // после того как панель встала на экран, до показа
     window.addEventListener('resize', kbFitAll);
     // Длинное слово на кнопке или в заголовке не рвётся и не вылезает: буквы мельче (не меньше 12), только потом перенос где придётся
-    const FIT_WORDS = '.option-btn, .speak-main-btn, .record-btn, .assist-btn, .primary-btn, .next-btn, .abc-word, .abc-fnw, .abc-kbt, .ph-chip, .mode-title, .win .help-head h2, .sg-t, .rest-overlay-content h2, .rest-overlay-content button, .fp-choice';
+    const FIT_WORDS = '.option-btn, .speak-main-btn, .record-btn, .assist-btn, .primary-btn, .next-btn, .abc-word, .abc-fnw, .abc-kbt, .ph-chip, .mode-title, .win .help-head h2, .sg-t, .rest-overlay-content h2, .rest-overlay-content button, .fp-choice, .win .checkbox-label, .timer-inputs label';
     function fitWords() {
         const over = e => e.scrollWidth > e.clientWidth + 1;
         const E = [...document.querySelectorAll(FIT_WORDS)].filter(e => e.clientWidth > 0);
@@ -8723,7 +8747,7 @@
         if (window.NATIVE) NATIVE.about(box);   // лише в APK: версія й «Перевірити оновлення» (app/native.js)
     }
     // Номер версии приложения (совпадает с номером в sw.js) — виден внизу настроек
-    const APP_VERSION = 104;
+    const APP_VERSION = 105;
     function syncSettGroups() {
         let ver = document.getElementById('appVer');
         if (!ver) { ver = document.createElement('div'); ver.id = 'appVer'; ver.className = 'app-ver'; document.getElementById('settingsPanel').appendChild(ver); }
