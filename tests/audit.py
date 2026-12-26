@@ -16,8 +16,9 @@ CHECK = r"""(() => {
     if (e.scrollWidth > e.clientWidth + 2 && !['SELECT','INPUT'].includes(e.tagName)) out.push('TEXT-OVERFLOW ' + e.className + ' «' + txt + '» ' + e.scrollWidth + '>' + e.clientWidth);
     if (r.right > vw + 1 || r.left < -1) out.push('OUT-OF-SCREEN ' + e.className + ' «' + txt + '» right=' + Math.round(r.right) + ' vw=' + vw);
   });
-  const ti = document.getElementById('appTitle'), tr = ti.getBoundingClientRect(), fs = parseFloat(getComputedStyle(ti).fontSize);
-  if (getComputedStyle(ti).visibility === 'hidden' || tr.width < 40 || fs < 14 || ti.scrollWidth > ti.clientWidth + 1) out.push('TITLE ' + Math.round(tr.width) + 'px font ' + fs);
+  // шапка (v104): кнопки в одну строку, день — в ней же или строкой ниже, ничего не выходит за край
+  const hb = [...document.querySelectorAll('.app-header .hb, .app-header .hb-timer')].filter(e => e.offsetParent), hr = hb.map(e => e.getBoundingClientRect()), box = document.querySelector('.app-header-in');
+  if (hb.length < 3 || hr.some(r => r.width < 36 || Math.abs(r.top - hr[0].top) > 4) || box.scrollWidth > box.clientWidth + 1) out.push('HEADER ' + hr.map(r => Math.round(r.width)).join(',') + ' ' + box.scrollWidth + '>' + box.clientWidth);
   if (document.documentElement.scrollWidth > vw + 1) out.push('PAGE-HSCROLL ' + document.documentElement.scrollWidth + '>' + vw);
   return [...new Set(out)];
 })()"""

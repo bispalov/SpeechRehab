@@ -54,8 +54,8 @@ with sync_playwright() as p:
     ev("startMode('num')"); pg.wait_for_timeout(300)
     ok(vis('#dayChip'), 'badge in a mode')
     hdr = ev("(()=>{const b=document.querySelector('.app-header-in'); return [b.classList.contains('chip-line'), b.classList.contains('hdr2'), document.querySelector('.app-header').offsetHeight, document.getElementById('dayChip').textContent]})()")
-    ok(hdr[0] and not hdr[1] and hdr[2] <= 86, '360 px: header stays one row, the day is a thin line under it: ' + str(hdr))
-    ok(hdr[3] == '📅 Воскресенье, 29 ноября · 🌅 утро', 'thin line text')
+    ok(not hdr[0] and hdr[2] <= 64, '360 px: header is one row, the day is a two-line button in it: ' + str(hdr))
+    ok(hdr[3] == 'Воскресенье29 ноября' and ev("document.getElementById('dayChip').getAttribute('aria-label')") == 'Воскресенье, 29 ноября · 🌅 утро', 'weekday and date in full, part of the day in the label')
     ev("__spoken.length = 0"); pg.click('#dayChip'); pg.wait_for_timeout(300)
     ok(vis('#dayToast') and 'Воскресенье' in ev("document.getElementById('dayToast').textContent") and 'Таблетки в 08:00' in ev("document.getElementById('dayToast').textContent"), 'tap: the day big, with today event')
     ok(any('Сегодня воскресенье, 29 ноября 2026 года' in x for x in ev("__spoken")), 'tap: the day said aloud: ' + str(ev("__spoken")))
@@ -71,7 +71,7 @@ with sync_playwright() as p:
     ev("goHome()"); pg.wait_for_timeout(200)
     ok(not vis('#dayToast'), 'big day closes when leaving the mode')
     ev("daySetChange('chip', 0); startMode('num')"); pg.wait_for_timeout(300)
-    ok(not vis('#dayChip') and ev("document.querySelector('.app-header').offsetHeight") <= 60, 'badge setting off: no badge, header one row again')
+    ok(not vis('#dayChip') and ev("document.querySelector('.app-header').offsetHeight") <= 64, 'badge setting off: no badge, header one row again')
     ev("daySetChange('chip', 1)"); pg.wait_for_timeout(200)
     ok(vis('#dayChip'), 'badge setting on again: badge back at once')
     ev("openSettings(); settShow('day')"); pg.wait_for_timeout(150)
@@ -93,10 +93,10 @@ with sync_playwright() as p:
             bad = []
             for m in MODES:
                 ev(f"startMode('{m}')"); pg.wait_for_timeout(150)
-                g = ev("""(()=>{ const b=document.querySelector('.app-header-in'), ch=document.getElementById('dayChip'), t=document.getElementById('appTitle');
-                    const r=ch.getBoundingClientRect(); return [b.scrollWidth<=b.clientWidth+1, r.right<=innerWidth+1 && r.left>=-1, ch.scrollWidth<=ch.clientWidth+2, parseFloat(getComputedStyle(t).fontSize), document.querySelector('.app-header').offsetHeight, getComputedStyle(ch).display] })()""")
+                g = ev("""(()=>{ const b=document.querySelector('.app-header-in'), ch=document.getElementById('dayChip');
+                    const r=ch.getBoundingClientRect(); return [b.scrollWidth<=b.clientWidth+1, r.right<=innerWidth+1 && r.left>=-1, ch.scrollWidth<=ch.clientWidth+2, parseFloat(getComputedStyle(ch).fontSize), document.querySelector('.app-header').offsetHeight, getComputedStyle(ch).display] })()""")
                 if not (g[0] and g[1] and g[2] and g[3] >= 14 and g[5] != 'none'): bad.append((m, g))
-                if g[4] > h0 + 30 or (h0 > 80 and g[4] > h0 + 6): bad.append((m, 'header +' + str(g[4] - h0)))
+                if g[4] > h0 + 36: bad.append((m, 'header +' + str(g[4] - h0)))
             ok(not bad, f'{lang} {W}x{H}: header with the day badge in every mode ' + str(bad[:3]))
             ev("startMode('full'); dayChipTap()"); pg.wait_for_timeout(200)
             t = ev("(()=>{const e=document.getElementById('dayToast'), w=e.querySelector('.t-wd'), r=e.getBoundingClientRect(); return [r.left>=-1 && r.right<=innerWidth+1, w.scrollWidth<=w.clientWidth+1, r.bottom<=innerHeight]})()")

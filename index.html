@@ -19,37 +19,23 @@
     <link rel="apple-touch-icon" href="icon-192.png">
     <style>
         :root {
-            --bg-color: #f0f4f8;
-            --card-bg: #ffffff;
-            --text-color: #333333;
-            --label-color: #555555;
-            --input-bg: #ffffff;
-            --input-border: #cccccc;
-            --word-box-bg: #e9ecef;
-            --option-btn-bg: #ffffff;
-            --option-btn-text: #007bff;
-            --option-btn-border: #007bff;
-            --option-btn-hover: #e7f1ff;
-            --shadow: rgba(0, 0, 0, 0.1);
+            /* Цвета — единые для пяти приложений, см. DESIGN.md */
+            --bg-color: #EEF2F5; --card-bg: #EEF2F5; --text-color: #14202B; --label-color: #14202B; --mute: #4B5866;
+            --input-bg: #FFFFFF; --input-border: #CBD5E1; --word-box-bg: #F6F8FA;
+            --option-btn-bg: #FFFFFF; --option-btn-text: #14202B; --option-btn-border: #2563EB; --option-btn-hover: #DCE8F8;
+            --shadow: rgba(0, 0, 0, 0.1); --navy: #16384F; --hi: #B07A00; --hit: #7A5200; --ok: #0E6B3A; --no: #9B1C13; --link: #1D4ED8;
         }
 
         [data-theme="dark"] {
-            --bg-color: #121212;
-            --card-bg: #1e1e1e;
-            --text-color: #e0e0e0;
-            --label-color: #aaaaaa;
-            --input-bg: #2d2d2d;
-            --input-border: #444444;
-            --word-box-bg: #2a2a2a;
-            --option-btn-bg: #2d2d2d;
-            --option-btn-text: #4da3ff;
-            --option-btn-border: #4da3ff;
-            --option-btn-hover: #384756;
-            --shadow: rgba(0, 0, 0, 0.5);
+            --bg-color: #12181F; --card-bg: #12181F; --text-color: #EEF2F5; --label-color: #EEF2F5; --mute: #A8B3BF;
+            --input-bg: #1E293B; --input-border: #334155; --word-box-bg: #16202C;
+            --option-btn-bg: #1E293B; --option-btn-text: #EEF2F5; --option-btn-border: #3B82F6; --option-btn-hover: #26354C;
+            --shadow: rgba(0, 0, 0, 0.5); --navy: #1E3A8A; --hi: #F2B705; --hit: #FFE27A; --ok: #9BE7BC; --no: #FFB4AB; --link: #8AB8FF;
         }
 
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         body {
-            font-family: Arial, sans-serif;
+            font: 600 calc(19px * var(--ts, 1))/1.3 system-ui, Roboto, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-color);
             margin: 0;
@@ -72,73 +58,11 @@
         }
         h1 {
             color: var(--text-color);
-            font-size: 18px;
+            font-size: calc(20px * var(--ts, 1));
             margin: 0;
             text-align: left;
             flex-grow: 1;
         }
-        /* Шапка в стиле «Говоримо разом»: синяя полоса на всю ширину карточки,
-           название сверху, ниже ряд крупных кнопок со значками (подписи — на широком экране) */
-        .app-header {
-            /* всегда на экране: остальное содержимое прокручивается под шапкой */
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            align-self: stretch;
-            margin: -15px -15px 15px;
-            padding: 6px 10px;
-            background: #1e3a8a;
-            color: #ffffff;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-            text-align: left;
-        }
-        /* компактная шапка: название слева, кнопки справа в одной строке */
-        .app-header-in { max-width: 600px; margin: 0 auto; display: flex; align-items: center; gap: 8px; }
-        .app-title {
-            flex: 1 1 auto;
-            min-width: 0;
-            margin: 0;
-            padding: 0 4px;
-            font-size: clamp(18px, 5.6vw, 24px);
-            white-space: nowrap;
-            overflow: hidden;
-            font-weight: 800;
-            line-height: 1.15;
-            text-align: left;
-            color: #ffffff;
-        }
-        .hrow { display: flex; gap: 6px; flex: 0 0 auto; }
-        .app-header .hb {
-            flex: 0 0 auto;
-            width: 46px;
-            height: 44px;
-            min-width: 0;
-            margin: 0;
-            padding: 0;
-            border: 0;
-            border-radius: 12px;
-            background: #ffffff26;
-            color: #ffffff;
-            font-size: 22px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            touch-action: pan-x pan-y;
-        }
-        .app-header .hb:hover { background: #ffffff3d; }
-        .app-header .hb:focus-visible { outline: 4px solid #f2b705; outline-offset: 2px; }
-        .app-header .lbl { display: none; }
-        .app-header .hb-timer { flex: 0 0 auto; height: 44px; margin: 0; padding: 0 8px; border: 0; border-radius: 12px; background: #ffffff26; color: #ffffff; font-size: 16px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: pointer; width: auto; }
-        .app-header .hb-timer.paused { background: #f2b70566; }   /* подписи — только в подсказке и aria-label */
-        @media (max-width: 400px) {
-            .app-header { padding: 6px 8px; }
-            .app-header-in { gap: 6px; }
-            .hrow { gap: 4px; }
-            .app-header .hb { width: 40px; height: 42px; font-size: 20px; border-radius: 10px; }
-            .app-header .hb-timer { height: 42px; padding: 0 6px; font-size: 14px; }
-        }
-
         .controls {
             margin-bottom: 15px;
             display: flex;
@@ -169,12 +93,12 @@
         label {
             font-weight: bold;
             color: var(--label-color);
-            font-size: 14px;
+            font-size: calc(17px * var(--ts, 1));
             margin-bottom: 4px;
         }
         select, input[type="range"], button {
             padding: 10px;
-            font-size: 16px;
+            font-size: calc(18px * var(--ts, 1));
             border-radius: 8px;
             border: 1px solid var(--input-border);
             background-color: var(--input-bg);
@@ -210,7 +134,7 @@
             border: none;
             cursor: pointer;
             font-weight: bold;
-            font-size: 18px;
+            font-size: calc(20px * var(--ts, 1));
             padding: 15px;
         }
         .speak-main-btn:hover {
@@ -222,7 +146,7 @@
             border: none;
             cursor: pointer;
             font-weight: bold;
-            font-size: 15px;
+            font-size: calc(17px * var(--ts, 1));
             padding: 10px;
         }
         .record-btn.recording {
@@ -238,7 +162,7 @@
             width: 100%;
             padding: 10px;
             border-radius: 6px;
-            font-size: 16px;
+            font-size: calc(18px * var(--ts, 1));
             font-weight: bold;
             box-sizing: border-box;
             margin-top: 5px;
@@ -270,7 +194,7 @@
             border-radius: 6px;
             background: var(--word-box-bg);
             color: var(--text-color);
-            font-size: 14px;
+            font-size: calc(17px * var(--ts, 1));
             margin-top: 5px;
         }
         .extra-panel.hidden { display: none; }
@@ -303,7 +227,7 @@
             border: 2px solid var(--option-btn-border);
             color: var(--option-btn-text);
             font-weight: bold;
-            font-size: 20px;
+            font-size: calc(21px * var(--ts, 1));
             cursor: pointer;
             transition: all 0.2s;
             padding: 12px;
@@ -358,7 +282,7 @@
             border-radius: 8px;
             padding: 10px;
             font-weight: bold;
-            font-size: 15px;
+            font-size: calc(17px * var(--ts, 1));
         }
         .stat-box.correct-stat {
             color: #28a745;
@@ -372,7 +296,7 @@
             gap: 8px;
             font-weight: bold;
             color: var(--label-color);
-            font-size: 14px;
+            font-size: calc(17px * var(--ts, 1));
             cursor: pointer;
         }
         .checkbox-label input[type="checkbox"] {
@@ -392,7 +316,7 @@
         }
         .timer-inputs label {
             margin-bottom: 2px;
-            font-size: 12px;
+            font-size: calc(14px * var(--ts, 1));
         }
         .timer-status-row {
             display: flex;
@@ -407,7 +331,7 @@
             background-color: var(--word-box-bg);
             font-weight: bold;
             text-align: center;
-            font-size: 15px;
+            font-size: calc(17px * var(--ts, 1));
             transition: background-color 0.3s, color 0.3s;
         }
         .timer-display.resting {
@@ -574,7 +498,7 @@
         .ih-next { outline: 4px solid #ffc107 !important; outline-offset: 2px; }
         .ih-dim { opacity: 0.3 !important; }
         .ih-note { position: fixed; left: 0; right: 0; margin: 0 auto; width: fit-content; z-index: 900; max-width: min(92vw, 520px); padding: 8px 14px; border-radius: 12px;
-                   background: #fff8e1; color: #1f2937; border: 2px solid #ffc107; box-shadow: 0 4px 14px rgba(0,0,0,0.18); font-size: 17px; font-weight: 700; text-align: center; pointer-events: none; }
+                   background: #fff8e1; color: #1f2937; border: 2px solid #ffc107; box-shadow: 0 4px 14px rgba(0,0,0,0.18); font-size: calc(18px * var(--ts, 1)); font-weight: 700; text-align: center; pointer-events: none; }
         .ih-note.hidden { display: none; }
         @media (prefers-reduced-motion: reduce) { .ih-pulse { animation: none; outline: 4px solid #ffc107; outline-offset: 2px; } }
 
@@ -719,7 +643,7 @@
             color: var(--text-color);
         }
         .rest-overlay-content p {
-            font-size: 18px;
+            font-size: calc(20px * var(--ts, 1));
             margin: 10px 0 20px 0;
         }
         .rest-overlay-content button {
@@ -776,7 +700,7 @@
             user-select: none;
         }
         .syllable-display {
-            font-size: 20px;
+            font-size: calc(21px * var(--ts, 1));
             font-weight: bold;
             color: #28a745;
             margin-top: 5px;
@@ -797,7 +721,7 @@
             border: none;
             cursor: pointer;
             font-weight: bold;
-            font-size: 15px;
+            font-size: calc(17px * var(--ts, 1));
             padding: 10px;
         }
         .assist-btn.hint { background-color: #fd7e14; }
@@ -806,7 +730,7 @@
             box-sizing: border-box;
             border-radius: 6px;
             padding: 10px;
-            font-size: 18px;
+            font-size: calc(20px * var(--ts, 1));
             font-weight: bold;
             display: none;
             word-break: break-word;
@@ -831,8 +755,8 @@
         .abc-built { background: var(--word-box-bg); border: 2px dashed var(--input-border); border-radius: 10px; padding: 8px 12px; text-align: left; }
         .abc-built-text { font-size: clamp(20px, 5.6vw, 26px); font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
         .abc-row { display: flex; gap: 8px; align-items: center; }
-        .abc-row .assist-btn { flex: 0 0 auto; width: auto; min-width: 64px; min-height: 52px; padding: 0 14px; font-size: 22px; border-radius: 10px; }
-        .abc-row .assist-btn.abc-say { flex: 1 1 auto; min-width: 0; font-size: 18px; }
+        .abc-row .assist-btn { flex: 0 0 auto; width: auto; min-width: 64px; min-height: 52px; padding: 0 14px; font-size: calc(23px * var(--ts, 1)); border-radius: 10px; }
+        .abc-row .assist-btn.abc-say { flex: 1 1 auto; min-width: 0; font-size: calc(20px * var(--ts, 1)); }
         .abc-row .assist-btn.abc-del { background-color: #6c757d; }
         .abc-line { justify-content: flex-start; }
         .abc-line .ph-chip { border-color: var(--option-btn-border); }
@@ -841,12 +765,12 @@
         .abc-fnbtn { display: flex; align-items: center; gap: 10px; text-align: left; padding: 6px 12px; }
         .abc-fnarr { flex: 0 0 auto; font-size: 20px; line-height: 1; }
         .abc-row .assist-btn.abc-clr { background-color: #6c757d; }
-        .wr-typed { min-height: 64px; padding: 10px 12px; border: 3px solid var(--option-btn-border); border-radius: 12px; background: var(--card-bg); color: var(--text-color); font-size: clamp(26px, 8vw, 34px); font-weight: 800; letter-spacing: 2px; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.25; }
+        .wr-typed { min-height: 64px; padding: 10px 12px; border: 3px solid var(--option-btn-border); border-radius: 12px; background: var(--option-btn-bg); color: var(--text-color); font-size: clamp(26px, 8vw, 34px); font-weight: 800; letter-spacing: 2px; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.25; }
         .wr-typed .wr-ok { color: #2e9e4f; }
         .wr-typed .wr-fixed { color: var(--text-color); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
         .wr-typed mark.wr-curfix { outline: 3px solid var(--option-btn-border); outline-offset: 2px; border-radius: 4px; animation: wrBlink 1.2s ease-in-out infinite; }
         @keyframes wrBlink { 50% { outline-color: transparent; } }
-        .wr-typed .wr-given { color: var(--option-btn-text); text-decoration: underline dotted; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+        .wr-typed .wr-given { color: var(--link); text-decoration: underline dotted; text-decoration-thickness: 3px; text-underline-offset: 6px; }
         .wr-gnote { text-align: left; font-size: 0.9em; opacity: 0.85; margin: 0 2px 4px; }
         .abc-kb .wr-typed { min-height: 52px; padding: 6px 10px; margin-bottom: 0; font-size: clamp(22px, 7vw, 30px); flex: 1 1 auto; min-width: 0; cursor: text; }
         .abc-kb.kb-small .abc-letters { grid-template-columns: repeat(auto-fill, minmax(28px, 1fr)); gap: 3px; }
@@ -861,11 +785,11 @@
         .wr-btext { flex: 1; min-width: 0; }
         .wr-btext .ser-hint { margin-bottom: 0; }
         .wr-kb .abc-letter { min-height: 44px; }
-        .abc-kbt.wr-check { flex: 1.4; background: #4a90e2; color: #fff; border-color: #4a90e2; font-size: 16px; }
+        .abc-kbt.wr-check { flex: 1.4; background: #4a90e2; color: #fff; border-color: #4a90e2; font-size: calc(18px * var(--ts, 1)); }
         .wr-typed .wr-cur { opacity: 0.5; font-weight: 400; }
         .wr-typed mark.diff-bad { padding: 0 3px; }
         .wr-word { font-size: clamp(24px, 7vw, 32px); font-weight: 800; margin-top: 6px; overflow-wrap: anywhere; }
-        .abc-letter.abc-fnw { font-size: 19px; font-weight: 700; }
+        .abc-letter.abc-fnw { font-size: calc(20px * var(--ts, 1)); font-weight: 700; }
         .abc-kbt.on { background: var(--option-btn-border); color: #fff; border-color: var(--option-btn-border); }
         .abc-word.armed { background: var(--option-btn-border); color: #fff; }
         .abc-prefix { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: left; font-size: clamp(30px, 9vw, 40px); font-weight: 800; }
@@ -873,14 +797,14 @@
         .abc-words { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
         .abc-word { width: 100%; min-height: 60px; padding: 6px 10px; border-radius: 12px; border: 3px solid var(--option-btn-border); background: var(--option-btn-bg); color: var(--text-color); font-size: clamp(20px, 6vw, 26px); font-weight: 700; cursor: pointer; overflow-wrap: anywhere; }
         .abc-word:hover, .abc-word:active { background: var(--option-btn-hover); }
-        .abc-online { width: 100%; min-height: 48px; border-radius: 10px; border: 2px solid var(--option-btn-border); background: var(--option-btn-bg); color: var(--option-btn-text); font-size: 16px; font-weight: bold; cursor: pointer; }
-        .ph-input { flex: 1; min-width: 0; min-height: 52px; box-sizing: border-box; font-size: 18px; padding: 0 12px; border-radius: 10px; border: 2px solid var(--input-border); background: var(--input-bg); color: var(--text-color); }
-        .abc-row .assist-btn.ph-add { font-size: 18px; }
+        .abc-online { width: 100%; min-height: 48px; border-radius: 10px; border: 2px solid var(--option-btn-border); background: var(--option-btn-bg); color: var(--option-btn-text); font-size: calc(18px * var(--ts, 1)); font-weight: bold; cursor: pointer; }
+        .ph-input { flex: 1; min-width: 0; min-height: 52px; box-sizing: border-box; font-size: calc(20px * var(--ts, 1)); padding: 0 12px; border-radius: 10px; border: 2px solid var(--input-border); background: var(--input-bg); color: var(--text-color); }
+        .abc-row .assist-btn.ph-add { font-size: calc(20px * var(--ts, 1)); }
         .ph-item { display: flex; gap: 8px; align-items: stretch; }
         .ph-open { flex: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 2px; min-height: 60px; padding: 8px 12px; border-radius: 12px; border: 3px solid var(--option-btn-border); background: var(--option-btn-bg); color: var(--text-color); cursor: pointer; }
-        .ph-open-t { font-size: clamp(18px, 5.2vw, 24px); font-weight: 700; overflow-wrap: anywhere; }
+        .ph-open-t { font-size: clamp(18px, calc(5.2vw * var(--ts, 1)), calc(24px * var(--ts, 1))); font-weight: 700; overflow-wrap: anywhere; }
         .ph-open-s { font-size: 0.85em; opacity: 0.7; }
-        .ph-item .ph-del { width: auto; min-width: 56px; padding: 0 12px; font-size: 22px; border-radius: 10px; background-color: #6c757d; }
+        .ph-item .ph-del { width: auto; min-width: 56px; padding: 0 12px; font-size: calc(23px * var(--ts, 1)); border-radius: 10px; background-color: #6c757d; }
         .ph-note { margin-top: 6px; }
         .ph-set { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; background: var(--word-box-bg); border-radius: 10px; }
         .ph-setrow { display: flex; gap: 10px; align-items: center; font-size: 0.95em; text-align: left; }
@@ -893,7 +817,7 @@
         .ph-score { text-align: center; font-weight: 700; font-size: 1.05em; }
         .ph-great { color: #2e9e4f; }
         .ph-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-        .ph-chip { width: auto; min-width: 56px; min-height: 52px; padding: 6px 14px; border-radius: 12px; border: 3px solid var(--input-border); background: var(--card-bg); color: var(--text-color); font-size: clamp(20px, 6vw, 26px); font-weight: 700; cursor: pointer; overflow-wrap: anywhere; }
+        .ph-chip { width: auto; min-width: 56px; min-height: 52px; padding: 6px 14px; border-radius: 12px; border: 3px solid var(--input-border); background: var(--option-btn-bg); color: var(--text-color); font-size: clamp(20px, 6vw, 26px); font-weight: 700; cursor: pointer; overflow-wrap: anywhere; }
         .ph-chip.ok, .ph-chip.fixed { border-color: #2e9e4f; background: rgba(46, 158, 79, 0.16); }
         .ph-chip.near { border-color: #e0a020; background: rgba(224, 160, 32, 0.2); }
         .ph-chip.bad, .ph-chip.miss { border-color: #d64545; background: rgba(214, 69, 69, 0.15); }
@@ -905,34 +829,34 @@
         #hearScreen button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: pan-x pan-y; }
         #hearScreen .ans { color: #fff; font-weight: 800; border: 0; }
         #hearScreen .ans.yes { background: #1F7A4D; } #hearScreen .ans.neu { background: var(--navy); }
-        #hearScreen .note { opacity: 0.75; font-size: 15px; margin: 6px 0; }
+        #hearScreen .note { opacity: 0.75; font-size: calc(17px * var(--ts, 1)); margin: 6px 0; }
         #hearScreen .rec { background: #B3261E !important; animation: hearPulse 1s infinite; }
         @keyframes hearPulse { 50% { opacity: 0.6; } }
         #hearScreen .hset { margin-top: 16px; padding: 10px 12px; border: 2px solid var(--border); border-radius: 12px; }
-        #hearScreen .hset label.chk { display: flex; align-items: flex-start; gap: 12px; font-weight: 600; margin: 10px 0; font-size: 15px; }
+        #hearScreen .hset label.chk { display: flex; align-items: flex-start; gap: 12px; font-weight: 600; margin: 10px 0; font-size: calc(17px * var(--ts, 1)); }
         #hearScreen .hset input[type=checkbox] { width: 24px; height: 24px; flex: none; margin-top: 1px; }
-        #hearScreen .hchips .chip { font-size: 18px; }
+        #hearScreen .hchips .chip { font-size: calc(20px * var(--ts, 1)); }
         #hearScreen .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:10px}
         #hearScreen .row{display:flex;gap:10px;width:100%;flex-wrap:wrap;justify-content:center}
-        #hearScreen .chip{min-height:52px;padding:0 16px;border-radius:26px;background:var(--card-bg);border:2px solid var(--navy);color:var(--ink);font-size:18px}
+        #hearScreen .chip{min-height:52px;padding:0 16px;border-radius:26px;background:var(--option-btn-bg);border:2px solid var(--navy);color:var(--ink);font-size: calc(20px * var(--ts, 1))}
         #hearScreen .chip.on{background:var(--navy);color:#fff}
         #hearScreen .ans{flex:1 1 130px;min-width:0;min-height:96px;border-radius:20px;font-size:clamp(22px,7vw,28px);color:#fff;font-weight:800}
         #hearScreen .yes{background:#1F7A4D}
         #hearScreen .no{background:#B3261E}
         #hearScreen .neu{background:var(--navy)}
-        #hearScreen .ans.sm{min-height:64px;font-size:clamp(18px,5.4vw,22px)}
-        #hearScreen .sug{width:100%;display:flex;gap:12px;align-items:center;text-align:left;min-height:68px;border-radius:16px;border:3px solid var(--accent);background:var(--card-bg);color:var(--ink);font-size:clamp(19px,5.6vw,24px);font-weight:700;padding:8px 12px;margin:8px 0;overflow-wrap:anywhere}
+        #hearScreen .ans.sm{min-height:64px;font-size: clamp(18px, calc(5.4vw * var(--ts, 1)), calc(22px * var(--ts, 1)))}
+        #hearScreen .sug{width:100%;display:flex;gap:12px;align-items:center;text-align:left;min-height:68px;border-radius:16px;border:3px solid var(--accent);background:var(--option-btn-bg);color:var(--ink);font-size: clamp(19px, calc(5.6vw * var(--ts, 1)), calc(24px * var(--ts, 1)));font-weight:700;padding:8px 12px;margin:8px 0;overflow-wrap:anywhere}
         #hearScreen .sug .em{font-size:32px;flex:none}
         #hearScreen #micGo, #hearScreen #micGo{background:#1F7A4D;color:#fff;width:100%;min-height:76px}
         #hearScreen #micGo.rec, #hearScreen #micGo.rec{background:#B3261E}
-        #hearScreen #hearBody label{display:block;margin:10px 0 4px;font-weight:700;font-size:17px}
+        #hearScreen #hearBody label{display:block;margin:10px 0 4px;font-weight:700;font-size: calc(18px * var(--ts, 1))}
         #hearScreen #hearBody label.chk{display:flex;align-items:flex-start;gap:12px;font-weight:600;margin:12px 0}
-        #hearScreen #hearBody input[type=text]{width:100%;font:inherit;font-size:18px;font-weight:500;padding:10px;border:2px solid var(--border);border-radius:10px;background:var(--card-bg);color:var(--ink)}
+        #hearScreen #hearBody input[type=text]{width:100%;font:inherit;font-size: calc(20px * var(--ts, 1));font-weight:500;padding:10px;border:2px solid var(--border);border-radius:10px;background:var(--card-bg);color:var(--ink)}
         #hearScreen #hearBody input[type=checkbox]{width:26px;height:26px;flex:none;margin-top:1px}
         #hearScreen .notebox{margin:2px 0 8px}
-        #hearScreen .notebox .note{margin:2px 4px;font-size:15px;font-weight:500;opacity:.85;line-height:1.35}
+        #hearScreen .notebox .note{margin:2px 4px;font-size: calc(17px * var(--ts, 1));font-weight:500;opacity:.85;line-height:1.35}
         #hearScreen .notebox .note.clamp{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-        #hearScreen .lnk{background:none;border:0;color:var(--accent);font-weight:700;font-size:17px;padding:4px 4px;min-height:44px;text-align:left;display:flex;align-items:center;gap:8px}
+        #hearScreen .lnk{background:none;border:0;color:var(--accent);font-weight:700;font-size: calc(18px * var(--ts, 1));padding:4px 4px;min-height:44px;text-align:left;display:flex;align-items:center;gap:8px}
         #hearScreen .lnk .arr{font-size:26px;line-height:1}
         #hearScreen .hbuild{position:sticky;top:0;z-index:2;background:var(--bg);border:3px solid var(--navy);border-radius:16px;padding:8px;margin:6px 8px 10px}
         #hearScreen .hbuild .chip{min-height:48px;margin:3px 4px 3px 0;font-weight:700}
@@ -969,13 +893,13 @@
         #hearScreen .hbuild .note{margin:6px 0 2px}
         #hearScreen .hwrap{display:flex;gap:6px;align-items:stretch;margin:4px 0}
         #hearScreen .hwrap .hrow{flex:1;margin:0}
-        #hearScreen .hdel{flex:0 0 52px;border-radius:12px;background:var(--card-bg);border:2px solid var(--border);color:var(--ink);font-size:20px}
-        #hearScreen .showbox{min-height:20vh;margin:10px 0;padding:16px;border:3px solid var(--accent);border-radius:18px;background:var(--card-bg);color:var(--ink);font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+        #hearScreen .hdel{flex:0 0 52px;border-radius:12px;background:var(--option-btn-bg);border:2px solid var(--border);color:var(--ink);font-size: calc(21px * var(--ts, 1))}
+        #hearScreen .showbox{min-height:20vh;margin:10px 0;padding:16px;border:3px solid var(--accent);border-radius:18px;background:var(--option-btn-bg);color:var(--ink);font-weight:700;line-height:1.3;overflow-wrap:anywhere}
         #hearScreen .showbox .interim{opacity:.55;font-style:italic;font-weight:600}
         #hearScreen .showbox .hl{background:#F2B705;color:#1B1B1B;border-radius:6px;padding:0 3px}
-        #hearScreen .hrow{width:100%;text-align:left;min-height:48px;padding:8px 12px;margin:4px 0;border-radius:12px;background:var(--card-bg);border:2px solid var(--border);color:var(--ink);font-size:18px;font-weight:600;overflow-wrap:anywhere}
-        #hearScreen .mini{min-height:44px;min-width:44px;padding:0 12px;border-radius:12px;background:var(--card-bg);border:2px solid var(--border);color:var(--ink);font-size:18px;font-weight:700}
-        #hearScreen .wd{min-height:64px;padding:6px 10px;border-radius:14px;background:var(--card-bg);border:3px solid var(--accent);color:var(--ink);font-size:clamp(20px,6vw,26px);font-weight:700;overflow-wrap:anywhere}
+        #hearScreen .hrow{width:100%;text-align:left;min-height:48px;padding:8px 12px;margin:4px 0;border-radius:12px;background:var(--option-btn-bg);border:2px solid var(--border);color:var(--ink);font-size: calc(20px * var(--ts, 1));font-weight:600;overflow-wrap:anywhere}
+        #hearScreen .mini{min-height:44px;min-width:44px;padding:0 12px;border-radius:12px;background:var(--option-btn-bg);border:2px solid var(--border);color:var(--ink);font-size: calc(20px * var(--ts, 1));font-weight:700}
+        #hearScreen .wd{min-height:64px;padding:6px 10px;border-radius:14px;background:var(--option-btn-bg);border:3px solid var(--accent);color:var(--ink);font-size:clamp(20px,6vw,26px);font-weight:700;overflow-wrap:anywhere}
         .ser-grid { display: flex; flex-direction: column; gap: 8px; }
         .ser-item { width: 100%; }
         .ser-seg { display: flex; gap: 8px; margin: 6px 0; }
@@ -985,7 +909,7 @@
         .ser-lbl { font-size: 0.85em; opacity: 0.8; flex: 0 0 auto; }
         .ser-optbtn { margin: 4px 0 6px; }
         .ser-opts { margin-bottom: 6px; }
-        .ser-hint { font-size: clamp(17px, 4.8vw, 20px); font-weight: 700; margin-bottom: 8px; }
+        .ser-hint { font-size: clamp(17px, calc(4.8vw * var(--ts, 1)), calc(20px * var(--ts, 1))); font-weight: 700; margin-bottom: 8px; }
         .ser-row { margin-top: 6px; }
         .primary-btn.rec { background: #B3261E; }
         .assist-btn.rec { background: #B3261E !important; opacity: 1; }
@@ -993,7 +917,7 @@
         .ser-left { align-self: center; padding: 0 6px; opacity: 0.8; font-size: 0.95em; }
         .abc-kb { position: sticky; bottom: 0; z-index: 3; background: var(--card-bg); border-top: 2px solid var(--input-border); padding: 8px 0 4px; margin-top: 4px; }
         .abc-kbh { display: flex; gap: 6px; margin-bottom: 6px; }
-        .abc-kbt { flex: 1; width: auto; min-width: 0; min-height: 40px; border-radius: 10px; background: var(--card-bg); border: 2px solid var(--input-border); color: var(--text-color); font-size: 15px; font-weight: 700; padding: 0 6px; cursor: pointer; }
+        .abc-kbt { flex: 1; width: auto; min-width: 0; min-height: 40px; border-radius: 10px; background: var(--option-btn-bg); border: 2px solid var(--input-border); color: var(--text-color); font-size: calc(17px * var(--ts, 1)); font-weight: 700; padding: 0 6px; cursor: pointer; }
         .abc-letters { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 4px; }
         .abc-letter { width: 100%; min-height: 46px; font-size: 22px; font-weight: 800; padding: 0; border-radius: 10px; border: 2px solid var(--option-btn-border); background: var(--option-btn-bg); color: var(--text-color); cursor: pointer; }
         body { overflow-anchor: none; }
@@ -1017,7 +941,7 @@
         /* 📖 Читаю вслух */
         #readScreen .rd-show { padding: 16px 8px; }
         #readScreen .rd-word { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; border-radius: 12px; }
-        #readScreen .rd-syl { width: auto; min-width: 52px; min-height: 64px; padding: 2px 10px; border-radius: 12px; border: 3px solid var(--input-border); background: var(--card-bg); color: var(--text-color); font-size: clamp(30px, 10vw, 52px); font-weight: 800; line-height: 1.1; cursor: pointer; overflow-wrap: anywhere; }
+        #readScreen .rd-syl { width: auto; min-width: 52px; min-height: 64px; padding: 2px 10px; border-radius: 12px; border: 3px solid var(--input-border); background: var(--option-btn-bg); color: var(--text-color); font-size: clamp(30px, 10vw, 52px); font-weight: 800; line-height: 1.1; cursor: pointer; overflow-wrap: anywhere; }
         #readScreen .rd-syl.on { background: rgba(250, 204, 21, 0.55); border-color: #d97706; }
         #readScreen .rd-syl.bad { background: #ffebee; border-color: #c62828; color: #b71c1c; }
         #readScreen .rd-word.joined { gap: 0; }
@@ -1025,14 +949,14 @@
         #readScreen .rd-word.sweep { background-image: linear-gradient(rgba(250, 204, 21, 0.55), rgba(250, 204, 21, 0.55)); background-repeat: no-repeat; background-size: 0% 100%; }
         #readScreen .rd-res .rd-word { margin: 8px 0 4px; }
         #readScreen .rd-res .rd-syl { font-size: clamp(24px, 7.5vw, 36px); min-height: 52px; }
-        #readScreen .rd-hidden { width: auto; min-width: 120px; min-height: 110px; padding: 8px 24px; font-size: 64px; border-radius: 16px; border: 3px dashed var(--input-border); background: var(--card-bg); color: var(--text-color); cursor: pointer; }
+        #readScreen .rd-hidden { width: auto; min-width: 120px; min-height: 110px; padding: 8px 24px; font-size: 64px; border-radius: 16px; border: 3px dashed var(--input-border); background: var(--option-btn-bg); color: var(--text-color); cursor: pointer; }
         #readScreen .rd-verdict { font-size: 1.25em; }
         #readScreen .rd-heard { margin-top: 4px; font-size: 1.05em; overflow-wrap: anywhere; }
         #readScreen .abc-row { flex-wrap: wrap; }
-        #readScreen .abc-row .assist-btn { flex: 1 1 0; width: auto; min-width: min-content; min-height: 52px; font-size: 17px; padding: 6px 12px; }
+        #readScreen .abc-row .assist-btn { flex: 1 1 0; width: auto; min-width: min-content; min-height: 52px; font-size: calc(18px * var(--ts, 1)); padding: 6px 12px; }
         #readScreen .rd-top .ph-back { flex: 0 0 auto; }
-        #readScreen .rd-countok { width: auto; min-height: 48px; margin-top: 8px; padding: 6px 14px; font-size: 16px; }
-        #readScreen .rd-learned { min-height: 52px; justify-content: center; font-size: 20px; font-weight: 700; }
+        #readScreen .rd-countok { width: auto; min-height: 48px; margin-top: 8px; padding: 6px 14px; font-size: calc(18px * var(--ts, 1)); }
+        #readScreen .rd-learned { min-height: 52px; justify-content: center; font-size: calc(21px * var(--ts, 1)); font-weight: 700; }
         #readScreen .ph-item .rd-ret { flex: 0 0 auto; width: auto; padding: 0 12px; }
         #readScreen .rd-recnote { font-size: 0.8em; }
         #readScreen .ph-item .ph-del { flex: 0 0 auto; }
@@ -1067,12 +991,12 @@
         html { touch-action: pan-x pan-y; }
         .nozoom, .nozoom * { touch-action: pan-x pan-y; }
         #nmSetSteps { border: 2px solid var(--input-border); border-radius: 12px; padding: 8px; }
-        #nmSetSteps .nm-st-now { font-weight: 700; font-size: 18px; overflow-wrap: anywhere; }
+        #nmSetSteps .nm-st-now { font-weight: 700; font-size: calc(20px * var(--ts, 1)); overflow-wrap: anywhere; }
         #nmSetSteps .nm-st-btns { flex-wrap: wrap; margin-top: 8px; }
-        #nmSetSteps .nm-st-btns .assist-btn { flex: 1 1 0; width: auto; min-width: min-content; min-height: 48px; font-size: 16px; padding: 6px 10px; }
+        #nmSetSteps .nm-st-btns .assist-btn { flex: 1 1 0; width: auto; min-width: min-content; min-height: 48px; font-size: calc(18px * var(--ts, 1)); padding: 6px 10px; }
         #numScreen .nm-cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
         #numScreen .nm-cmpcol { display: flex; flex-direction: column; align-items: stretch; gap: 4px; text-align: center; min-width: 0; }
-        #numScreen .nm-cmplbl { font-size: 18px; font-weight: 700; overflow-wrap: anywhere; }
+        #numScreen .nm-cmplbl { font-size: calc(20px * var(--ts, 1)); font-weight: 700; overflow-wrap: anywhere; }
         #numScreen .nm-num.cmp { width: 100%; min-width: 0; padding: 6px 4px; }
         #numScreen .nm-num.cmp .nm-dig { font-size: clamp(40px, 14vw, 72px); }
         #numScreen .nm-num.cmp .nm-word { font-size: clamp(17px, 5.5vw, 26px); }
@@ -1081,19 +1005,19 @@
         #numScreen .nm-heard { margin-top: 4px; font-size: 1.05em; overflow-wrap: anywhere; }
         #numScreen .nm-verdict { font-size: 1.25em; }
         #numScreen .abc-row { flex-wrap: wrap; }
-        #numScreen .abc-row .assist-btn { flex: 1 1 0; width: auto; min-width: min-content; min-height: 52px; font-size: 18px; padding: 6px 12px; }
-        #numScreen .nm-countok, #numScreen .nm-readdone { width: auto; min-height: 52px; margin-top: 8px; padding: 6px 16px; font-size: 17px; }
+        #numScreen .abc-row .assist-btn { flex: 1 1 0; width: auto; min-width: min-content; min-height: 52px; font-size: calc(20px * var(--ts, 1)); padding: 6px 12px; }
+        #numScreen .nm-countok, #numScreen .nm-readdone { width: auto; min-height: 52px; margin-top: 8px; padding: 6px 16px; font-size: calc(18px * var(--ts, 1)); }
         #numScreen .nm-mic { position: sticky; bottom: 8px; z-index: 5; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
         #numScreen .nm-mic.rec { background: #B3261E; }
         #numScreen .nm-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
         #numScreen .nm-choices.n3 .nm-choice:last-child { grid-column: 1 / -1; }
-        #numScreen .nm-choice { width: 100%; min-height: 96px; font-size: clamp(40px, 13vw, 64px); font-weight: 800; border-radius: 16px; border: 3px solid var(--input-border); background: var(--card-bg); color: var(--text-color); cursor: pointer; }
+        #numScreen .nm-choice { width: 100%; min-height: 96px; font-size: clamp(40px, 13vw, 64px); font-weight: 800; border-radius: 16px; border: 3px solid var(--input-border); background: var(--option-btn-bg); color: var(--text-color); cursor: pointer; }
         #numScreen .nm-typed { text-align: center; font-size: clamp(48px, 16vw, 80px); font-weight: 800; min-height: 1.3em; margin-top: 8px; letter-spacing: 3px; }
         #numScreen .nm-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
-        #numScreen .nm-key { width: 100%; min-height: 58px; font-size: 32px; font-weight: 800; border-radius: 12px; border: 2px solid var(--input-border); background: var(--card-bg); color: var(--text-color); cursor: pointer; padding: 0; }
+        #numScreen .nm-key { width: 100%; min-height: 58px; font-size: 32px; font-weight: 800; border-radius: 12px; border: 2px solid var(--input-border); background: var(--option-btn-bg); color: var(--text-color); cursor: pointer; padding: 0; }
         #numScreen .nm-key.ok { background: #2e7d32; color: #fff; font-size: 20px; }
         #numScreen .nm-key.del { font-size: 26px; }
-        #numScreen .nm-sumline { font-size: 20px; margin-top: 8px; overflow-wrap: anywhere; }
+        #numScreen .nm-sumline { font-size: calc(21px * var(--ts, 1)); margin-top: 8px; overflow-wrap: anywhere; }
         /* 📅 Какой сегодня день — выделенная карточка на стартовом экране и экран режима (тёмная тема: без светлых плашек) */
         .mode-card.day-home { border: 3px solid #ffb300; background: linear-gradient(135deg, rgba(255, 179, 0, 0.16), rgba(255, 179, 0, 0.04)); padding: 16px; margin-bottom: 6px; }
         .mode-card.day-home .mode-title { font-size: 1.3em; }
@@ -1102,13 +1026,13 @@
         .mode-card.day-home.day-live .mode-desc { opacity: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px;
             margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: var(--card-bg); border: 2px solid rgba(255, 179, 0, 0.55); }
         .day-home-wd { font-size: clamp(24px, 7.5vw, 34px); font-weight: 800; line-height: 1.15; white-space: nowrap; overflow-wrap: normal; }
-        .day-home-date { font-size: clamp(18px, 5.2vw, 22px); font-weight: 700; }
-        .day-home-ev { font-size: 17px; font-weight: 700; }
+        .day-home-date { font-size: clamp(18px, calc(5.2vw * var(--ts, 1)), calc(22px * var(--ts, 1))); font-weight: 700; }
+        .day-home-ev { font-size: calc(18px * var(--ts, 1)); font-weight: 700; }
         #dayScreen .day-card { text-align: center; border: 3px solid #ffb300; border-radius: 18px; padding: 14px 10px; background: rgba(255, 179, 0, 0.10); }
         #dayScreen .day-wd { font-size: clamp(34px, 12vw, 64px); font-weight: 900; line-height: 1.05; white-space: nowrap; overflow-wrap: normal; }
         #dayScreen .day-date { font-size: clamp(26px, 8vw, 40px); font-weight: 800; margin-top: 4px; }
-        #dayScreen .day-ps { font-size: clamp(19px, 5.6vw, 24px); font-weight: 700; margin-top: 6px; }
-        #dayScreen .day-ev-line { font-size: clamp(18px, 5.4vw, 22px); font-weight: 700; margin-top: 8px; padding: 6px 8px; border-radius: 10px; border: 2px dashed #ffb300; overflow-wrap: anywhere; }
+        #dayScreen .day-ps { font-size: clamp(19px, calc(5.6vw * var(--ts, 1)), calc(24px * var(--ts, 1))); font-weight: 700; margin-top: 6px; }
+        #dayScreen .day-ev-line { font-size: clamp(18px, calc(5.4vw * var(--ts, 1)), calc(22px * var(--ts, 1))); font-weight: 700; margin-top: 8px; padding: 6px 8px; border-radius: 10px; border: 2px dashed #ffb300; overflow-wrap: anywhere; }
         #dayScreen .day-ctl { margin-top: 10px; flex-wrap: wrap; }
         #dayScreen .day-ctl > button { flex: 1 1 140px; width: auto; min-width: 0; white-space: normal; }
         #dayScreen .assist-btn { min-height: 48px; }
@@ -1129,34 +1053,34 @@
         #dayScreen .day-q, #dayPop .day-q { text-align: center; font-size: clamp(24px, 7.2vw, 32px); font-weight: 800; line-height: 1.25; margin: 10px 0; overflow-wrap: anywhere; }
         #dayScreen .day-model { text-align: center; border: 3px solid #43a047; border-radius: 14px; padding: 8px; margin: 8px 0; }
         #dayScreen .day-model.bad { border-color: #ffb300; }
-        #dayScreen .day-model-l { font-size: 17px; font-weight: 700; opacity: 0.85; }
+        #dayScreen .day-model-l { font-size: calc(18px * var(--ts, 1)); font-weight: 700; opacity: 0.85; }
         #dayScreen .day-model-x { font-size: clamp(26px, 8vw, 40px); font-weight: 900; overflow-wrap: anywhere; }
         #dayScreen .day-letters { text-align: center; font-size: clamp(22px, 7vw, 30px); font-weight: 800; margin: 6px 0; }
         #dayScreen .day-reptitle { font-size: clamp(22px, 6.6vw, 28px); margin-top: 10px; }
         #dayScreen .fp-choices, #dayPop .fp-choices { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
         #dayScreen .fp-choices.fp-yn { grid-template-columns: 1fr 1fr; }
-        #dayScreen .fp-choice, #dayPop .fp-choice { width: 100%; min-height: 64px; padding: 8px 12px; font-size: clamp(22px, 7vw, 30px); font-weight: 800; border-radius: 16px; border: 3px solid var(--input-border); background: var(--card-bg); color: var(--text-color); cursor: pointer; overflow-wrap: anywhere; line-height: 1.2; }
+        #dayScreen .fp-choice, #dayPop .fp-choice { width: 100%; min-height: 64px; padding: 8px 12px; font-size: clamp(22px, 7vw, 30px); font-weight: 800; border-radius: 16px; border: 3px solid var(--input-border); background: var(--option-btn-bg); color: var(--text-color); cursor: pointer; overflow-wrap: anywhere; line-height: 1.2; }
         #dayScreen .fp-yn .fp-choice { min-height: 84px; }
         #dayScreen .fp-choice.day-hint { border-color: #43a047; box-shadow: 0 0 0 3px rgba(67, 160, 71, 0.45); }
         #dayPop .fp-choice.day-right { border-color: #43a047; box-shadow: 0 0 0 3px rgba(67, 160, 71, 0.45); }
         #dayPop .fp-choice.day-wrong { opacity: 0.55; }
-        #dayScreen .day-micyn { width: 100%; min-height: 56px; margin-top: 10px; font-size: 20px; }
+        #dayScreen .day-micyn { width: 100%; min-height: 56px; margin-top: 10px; font-size: calc(21px * var(--ts, 1)); }
         #dayScreen .nm-mic.rec, #dayScreen .day-micyn.rec, #dayScreen .day-cardmic.rec { background: #B3261E; color: #fff; }
-        #dayScreen .nm-mic { position: sticky; bottom: 8px; z-index: 5; width: 100%; min-height: 64px; margin-top: 12px; font-size: 22px; }
+        #dayScreen .nm-mic { position: sticky; bottom: 8px; z-index: 5; width: 100%; min-height: 64px; margin-top: 12px; font-size: calc(23px * var(--ts, 1)); }
         #dayScreen .nm-cue, #dayScreen .day-choices.nm-cue { animation: nmCue 0.9s ease-in-out 3; }
         .res-calm { color: #ffb300; font-weight: bold; }
         [data-theme="light"] .res-calm, :root:not([data-theme="dark"]) .res-calm { color: #b26a00; }
         #dayScreen .day-evform .control-group { margin-bottom: 8px; }
-        #dayScreen .day-evform input, #dayScreen .day-evform select { width: 100%; min-height: 48px; font-size: 18px; box-sizing: border-box; }
+        #dayScreen .day-evform input, #dayScreen .day-evform select { width: 100%; min-height: 48px; font-size: calc(20px * var(--ts, 1)); box-sizing: border-box; }
         [data-theme="dark"] #dayScreen .day-evform input, [data-theme="dark"] #dayScreen .day-evform select { color-scheme: dark; background: var(--input-bg); color: var(--text-color); border: 2px solid var(--input-border); }
         #dayScreen .day-evtxt { text-align: left; }
         #dayScreen .day-evitem { align-items: center; margin-top: 8px; }
         #dayScreen .day-evitem.past { opacity: 0.6; }
-        #dayScreen .day-evtxt { flex: 1 1 auto; min-width: 0; font-size: 18px; overflow-wrap: anywhere; }
+        #dayScreen .day-evtxt { flex: 1 1 auto; min-width: 0; font-size: calc(20px * var(--ts, 1)); overflow-wrap: anywhere; }
         #dayPop { z-index: 990; }
         #dayPop .day-pop h2 { margin: 0 0 6px; font-size: 1.2em; }
         #dayPop .day-poplater, #dayPop .day-popok { margin-top: 12px; min-height: 52px; }
-        #dayPop .day-popres { text-align: center; font-size: 22px; margin-top: 10px; }
+        #dayPop .day-popres { text-align: center; font-size: calc(23px * var(--ts, 1)); margin-top: 10px; }
         /* 💬 Фразы на слух */
         #fphScreen .nm-show { padding: 12px 8px; text-align: center; }
         #fphScreen .nm-hidden { width: auto; min-width: 140px; min-height: 120px; padding: 8px 28px; font-size: 64px; border-radius: 16px; border: 3px dashed var(--input-border); background: transparent; color: var(--text-color); cursor: pointer; }
@@ -1164,19 +1088,19 @@
         #fphScreen .nm-cue { animation: nmCue 0.9s ease-in-out 3; }
         #fphScreen .nm-cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
         #fphScreen .nm-cmpcol { display: flex; flex-direction: column; align-items: stretch; gap: 4px; text-align: center; min-width: 0; }
-        #fphScreen .nm-cmplbl { font-size: 18px; font-weight: 700; overflow-wrap: anywhere; }
+        #fphScreen .nm-cmplbl { font-size: calc(20px * var(--ts, 1)); font-weight: 700; overflow-wrap: anywhere; }
         #fphScreen .nm-heard { margin-top: 4px; font-size: 1.05em; overflow-wrap: anywhere; }
         #fphScreen .nm-verdict { font-size: 1.25em; }
         #fphScreen .abc-row { flex-wrap: wrap; }
-        #fphScreen .abc-row .assist-btn { flex: 1 1 0; width: auto; min-width: min-content; min-height: 52px; font-size: 18px; padding: 6px 12px; }
-        #fphScreen .nm-countok, #fphScreen .nm-readdone { width: auto; min-height: 52px; margin-top: 8px; padding: 6px 16px; font-size: 17px; }
+        #fphScreen .abc-row .assist-btn { flex: 1 1 0; width: auto; min-width: min-content; min-height: 52px; font-size: calc(20px * var(--ts, 1)); padding: 6px 12px; }
+        #fphScreen .nm-countok, #fphScreen .nm-readdone { width: auto; min-height: 52px; margin-top: 8px; padding: 6px 16px; font-size: calc(18px * var(--ts, 1)); }
         #fphScreen .nm-mic { position: sticky; bottom: 8px; z-index: 5; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
         #fphScreen .nm-mic.rec { background: #B3261E; }
-        #fphScreen .nm-sumline { font-size: 20px; margin-top: 8px; overflow-wrap: anywhere; }
+        #fphScreen .nm-sumline { font-size: calc(21px * var(--ts, 1)); margin-top: 8px; overflow-wrap: anywhere; }
         #fphScreen .fp-manage { margin-top: 18px; }
         #fphScreen .fp-hidden { min-height: clamp(72px, 24vw, 96px); font-size: clamp(40px, 15vw, 64px); }
         #fphScreen .fp-cmp { text-align: center; }
-        #fphScreen .fp-topic { text-align: center; font-size: clamp(18px, 5.5vw, 24px); font-weight: 700; opacity: 0.9; margin: 4px 0; overflow-wrap: anywhere; }
+        #fphScreen .fp-topic { text-align: center; font-size: clamp(18px, calc(5.5vw * var(--ts, 1)), calc(24px * var(--ts, 1))); font-weight: 700; opacity: 0.9; margin: 4px 0; overflow-wrap: anywhere; }
         #fphScreen .fp-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
         #fphScreen .fp-w { width: auto; flex: 0 1 auto; min-height: 56px; max-width: 100%; padding: 4px 12px; font-size: clamp(26px, 8.5vw, 42px); font-weight: 800; border-radius: 12px; border: 3px solid var(--input-border); background: transparent; color: var(--text-color); cursor: pointer; overflow-wrap: anywhere; line-height: 1.15; }
         #fphScreen .fp-w.bad { border-color: #ef5350; background: rgba(229, 57, 53, 0.12); color: #c62828; }
@@ -1186,23 +1110,23 @@
         #fphScreen .fp-answer { margin-top: 10px; font-size: clamp(20px, 6vw, 28px); font-weight: 800; }
         #fphScreen .fp-choices { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
         #fphScreen .fp-choices.fp-yn { grid-template-columns: 1fr 1fr; }
-        #fphScreen .fp-choice { width: 100%; min-height: 64px; padding: 8px 12px; font-size: clamp(20px, 6.5vw, 30px); font-weight: 800; border-radius: 16px; border: 3px solid var(--input-border); background: var(--card-bg); color: var(--text-color); cursor: pointer; overflow-wrap: anywhere; line-height: 1.2; }
+        #fphScreen .fp-choice { width: 100%; min-height: 64px; padding: 8px 12px; font-size: clamp(20px, 6.5vw, 30px); font-weight: 800; border-radius: 16px; border: 3px solid var(--input-border); background: var(--option-btn-bg); color: var(--text-color); cursor: pointer; overflow-wrap: anywhere; line-height: 1.2; }
         #fphScreen .fp-yn .fp-choice { min-height: 80px; font-size: clamp(26px, 9vw, 40px); }
-        #fphScreen .fp-micyn { width: 100%; min-height: 56px; margin-top: 10px; font-size: 20px; }
+        #fphScreen .fp-micyn { width: 100%; min-height: 56px; margin-top: 10px; font-size: calc(21px * var(--ts, 1)); }
         #fphScreen .fp-micyn.rec { background: #B3261E; }
         #fphScreen .fp-row { flex-wrap: wrap; margin-top: 8px; }
-        #fphScreen .fp-row .fp-say { flex: 1 1 150px; font-size: clamp(18px, 5.2vw, 22px); font-weight: 700; min-height: 52px; overflow-wrap: anywhere; }
+        #fphScreen .fp-row .fp-say { flex: 1 1 150px; font-size: clamp(18px, calc(5.2vw * var(--ts, 1)), calc(22px * var(--ts, 1))); font-weight: 700; min-height: 52px; overflow-wrap: anywhere; }
         #fphScreen .fp-row .fp-say.fp-has { border-color: #43a047; }
         #fphScreen .fp-row .fp-say.fp-has::after { content: ' ✔'; }
-        #fphScreen .fp-row .assist-btn { flex: 0 1 auto; width: auto; min-width: 56px; min-height: 48px; margin: 0; padding: 4px 10px; font-size: 18px; }
+        #fphScreen .fp-row .assist-btn { flex: 0 1 auto; width: auto; min-width: 56px; min-height: 48px; margin: 0; padding: 4px 10px; font-size: calc(20px * var(--ts, 1)); }
         #fphScreen .fp-row .fp-rec.rec { background: #B3261E; }
-        #fphScreen .fp-cat { margin: 14px 2px 0; font-size: 18px; font-weight: 800; }
+        #fphScreen .fp-cat { margin: 14px 2px 0; font-size: calc(20px * var(--ts, 1)); font-weight: 800; }
         #fphScreen .fp-fromphr { margin-top: 8px; }
         #fphScreen .fp-msg { font-weight: 700; }
         [data-theme="dark"] #fphScreen .fp-w.bad { background: rgba(229, 57, 53, 0.16); border-color: #ef5350; color: #ff8a80; }
         #nmSetCustom { display: flex; gap: 12px; flex-wrap: wrap; }
-        #nmSetCustom .nm-rangef { display: flex; align-items: center; gap: 6px; font-size: 17px; }
-        #nmSetCustom input { width: 6.5em; min-height: 44px; font-size: 18px; }
+        #nmSetCustom .nm-rangef { display: flex; align-items: center; gap: 6px; font-size: calc(18px * var(--ts, 1)); }
+        #nmSetCustom input { width: 6.5em; min-height: 44px; font-size: calc(20px * var(--ts, 1)); }
         [data-theme="dark"] #readScreen .rd-syl.bad { background: rgba(229, 57, 53, 0.16); border-color: #ef5350; color: #ff8a80; }
         .rd-bridge { width: auto; min-height: 48px; padding: 8px 14px; background-color: #0e7490; }   /* «потянуть вниз» у верхнего края не перезагружает страницу (Chrome) */
         .wr-kb .abc-letters { max-height: 40vh; overflow-y: auto; overscroll-behavior: contain; }   /* на тесном экране буквы листаются внутри, поле ввода остаётся видно */
@@ -1210,32 +1134,18 @@
         .abc-row > button, .abc-kbh > button, .ser-seg > button, .assist-row > button { overflow-wrap: normal; }
         .wr-box { flex-wrap: wrap; justify-content: center; }
         .wr-btext { min-width: 9em; }
-        .app-header .hrow { flex: 0 1 auto; min-width: auto; }
-        .app-header-in.hdr2 { flex-wrap: wrap; row-gap: 4px; }
-        .app-header-in.hdr2 .app-title { flex: 1 0 100%; padding: 2px 4px 0; box-sizing: border-box; }
-        /* v96: сегодняшний день в шапке внутри режимов — значок рядом с названием; в двухстрочной шапке он в строке названия */
-        .app-header .day-chip { flex: 0 0 auto; width: auto; height: 44px; margin: 0; padding: 0 10px; border: 2px solid #ffb300; border-radius: 12px; background: #00000040; color: #ffffff; font-size: 17px; font-weight: 800; white-space: nowrap; cursor: pointer; touch-action: pan-x pan-y; }
-        .app-header .hbreak { display: none; }
-        .app-header-in.hdr2.has-chip .app-title { flex: 1 1 0; min-width: 0; }
-        .app-header-in.hdr2.has-chip .hbreak { display: block; flex: 0 0 100%; height: 0; }
-        .app-header-in.hdr2.has-chip .day-chip { height: 30px; padding: 0 8px; font-size: 15px; border-radius: 9px; }   /* по высоте строки названия — шапка не растёт */
-        .app-header-in.chip-line { flex-wrap: wrap; row-gap: 2px; }
-        .app-header-in.chip-line .app-title { flex: 1 1 0; }
-        .app-header-in.chip-line .day-chip { order: 5; flex: 1 0 100%; height: 26px; padding: 0 8px; font-size: 15px; border-width: 1px; border-radius: 8px; text-align: left; overflow: hidden; text-overflow: ellipsis; }
         .day-strip { position: fixed; left: 50%; transform: translateX(-50%); width: min(600px, calc(100% - 16px)); z-index: 90; margin: 0; padding: 8px 12px; min-height: 48px;
-            border: 3px solid #ffb300; border-radius: 0 0 14px 14px; background: var(--card-bg); color: var(--text-color); font-size: clamp(18px, 5.4vw, 22px); font-weight: 800;
+            border: 3px solid #ffb300; border-radius: 0 0 14px 14px; background: var(--card-bg); color: var(--text-color); font-size: clamp(18px, calc(5.4vw * var(--ts, 1)), calc(22px * var(--ts, 1))); font-weight: 800;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-sizing: border-box; }
         .day-toast { position: fixed; left: 50%; transform: translateX(-50%); width: min(560px, calc(100% - 24px)); z-index: 980; padding: 14px 16px; box-sizing: border-box;
             border: 3px solid #ffb300; border-radius: 16px; background: var(--card-bg); color: var(--text-color); text-align: center; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5); }
         .day-toast .t-wd { font-size: clamp(30px, 10vw, 44px); font-weight: 900; line-height: 1.1; white-space: nowrap; }
         .day-toast .t-date { font-size: clamp(20px, 6.2vw, 28px); font-weight: 800; margin-top: 2px; }
-        .day-toast .t-ev { font-size: clamp(17px, 5vw, 21px); font-weight: 700; margin-top: 6px; overflow-wrap: anywhere; }
-        .app-header-in.hdr2 .hrow { margin-left: auto; }
+        .day-toast .t-ev { font-size: clamp(17px, calc(5vw * var(--ts, 1)), calc(21px * var(--ts, 1))); font-weight: 700; margin-top: 6px; overflow-wrap: anywhere; }
         .abc-prefix { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.15; }
-        .app-header .hb { flex: 0 1 46px; min-width: 32px; }
         @media (max-width: 380px) {
             body { padding: 8px; }
-            .app-header { margin: -8px -8px 12px; }
+            .app-header { margin: -8px -8px 10px; }
             .iab-bar { margin: -8px -8px 0; }
             .container { padding: 12px; }
             .card, .settings-panel { padding: 12px; }
@@ -1244,27 +1154,172 @@
             .help-overlay { padding: 8px; }
             .help-body { padding: 6px 10px 12px; }
         }
-        @media (max-width: 300px) {
-            .app-header { padding: 4px 6px; }
-            .app-header-in, .hrow { gap: 3px; }
-            .app-header .hb { height: 38px; font-size: 18px; border-radius: 9px; min-width: 28px; }
-            .app-header .hb-timer { height: 38px; padding: 0 4px; font-size: 13px; }
-            .app-title { padding: 0 2px; }
+    
+        /* ===== v104: единый стиль с SeeSay (DESIGN.md) ===== */
+        button, select, input, textarea { font-family: inherit; font-weight: 600; }
+        ::placeholder { font-weight: 500; }
+        /* Шапка — одна строка: логотип (главный экран) или 🏠 — день — таймер — 📊 ⚙️ ❓; снизу жёлтая линия.
+           Дню нет места (узкий экран, крупный шрифт Android) — он встаёт строкой ниже (.chip-line) */
+        .app-header { position: sticky; top: 0; z-index: 100; align-self: stretch; margin: -15px -15px 10px; padding: 6px 8px; background: linear-gradient(180deg, #22408F, var(--navy)); color: #fff; border-bottom: 3px solid #F2B705; }
+        .app-header-in { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 6px; }
+        .app-title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* название — только для чтения с экрана */
+        .hlogo { display: none; flex: 0 0 auto; width: 40px; height: 40px; border-radius: 9px; box-shadow: 0 0 0 2px rgba(242, 183, 5, 0.7); margin: 2px 4px; }
+        .app-header.at-home .hlogo { display: block; }
+        .hname { display: none; flex: 0 1 auto; min-width: 0; font-size: calc(20px * var(--ts, 1)); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .hgap { flex: 1 1 0; min-width: 0; }
+        .app-header .hb { flex: 0 0 auto; width: 50px; height: 50px; min-width: 0; margin: 0; padding: 0; border: 2px solid rgba(255, 255, 255, 0.35); border-radius: 14px; background: rgba(255, 255, 255, 0.12); color: #fff; font-size: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: pan-x pan-y; }
+        .app-header button:focus-visible { outline: 4px solid #F2B705; outline-offset: 2px; }
+        .app-header .lbl { display: none; }   /* подписи — только в подсказке и aria-label */
+        .app-header .hb-timer { flex: 0 0 auto; width: auto; height: 50px; margin: 0; padding: 0 8px; border: 2px solid rgba(255, 255, 255, 0.35); border-radius: 14px; background: rgba(255, 255, 255, 0.12); color: #fff; font-size: 17px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: pointer; }
+        .app-header .hb-timer.paused { border-color: #F2B705; color: #FFE27A; }
+        .app-header .day-chip { flex: 0 1 auto; width: auto; min-width: 0; height: 50px; margin: 0; padding: 0 10px; border: 2px solid #F2B705; border-radius: 14px; background: rgba(0, 0, 0, 0.25); color: #fff; font-size: 18px; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; cursor: pointer; touch-action: pan-x pan-y; }
+        .day-chip span { display: block; }
+        .day-chip.two { padding: 0 7px; text-align: center; font-size: 16px; }
+        .app-header-in.chip-line { flex-wrap: wrap; row-gap: 4px; }
+        .app-header-in.chip-line .day-chip { order: 5; flex: 1 0 100%; height: 30px; padding: 0 8px; font-size: 16px; border-width: 1px; border-radius: 9px; text-align: left; }
+        @media (max-width: 480px) {
+            .app-header { padding: 5px 6px; }
+            .app-header-in { gap: 5px; }
+            .app-header .hb { width: 44px; height: 46px; border-radius: 12px; font-size: 22px; }
+            .app-header .hb-timer { height: 46px; padding: 0 4px; font-size: 15px; border-radius: 12px; }
+            .app-header .day-chip { height: 46px; border-radius: 12px; }
+            .app-header .day-chip.two { font-size: 15px; padding: 0 5px; }
         }
+        @media (max-width: 375px) { .app-header-in { gap: 4px; } .app-header:not(.at-home) .hb { width: 39px; font-size: 21px; } }
+        @media (max-width: 270px) { .app-header { padding: 4px; } .app-header-in { gap: 3px; } .app-header:not(.at-home) .hb { width: 38px; height: 42px; font-size: 20px; } .app-header .hb-timer { height: 42px; padding: 0 3px; font-size: 14px; } }
+        @media (min-width: 640px) { .hname { display: block; } .app-header.at-home .hname { display: none; } }
+        @media (max-width: 480px) { body { padding: 10px; } .app-header { margin: -10px -10px 10px; } .iab-bar { margin: -10px -10px 0; } }
+        @media (max-width: 380px) { body { padding: 8px; } .app-header { margin: -8px -8px 10px; } .iab-bar { margin: -8px -8px 0; } }
+        .iab-bar ~ .app-header { margin-top: 0; }
+
+        /* Экран: содержимое прямо на фоне, без карточки в карточке */
+        .container { max-width: 640px; padding: 0; background: none; box-shadow: none; }
+        .card { background: none; padding: 0; margin: 8px 0; gap: 8px; }
+        label, .checkbox-label, .sett-lbl { font-size: calc(17px * var(--ts, 1)); font-weight: 700; line-height: 1.3; }
+        input[type="checkbox"], .checkbox-label input[type="checkbox"] { width: 28px; height: 28px; flex: 0 0 auto; accent-color: var(--option-btn-border); }
+        select, button { border-width: 2px; border-radius: 14px; }
+        select, .lang-toggle-btn, .theme-toggle-btn { min-height: 52px; font-size: calc(19px * var(--ts, 1)); text-overflow: ellipsis; }
+        .bk-note, .step-note, .mode-desc, .ml-note, .help-body p, .help-body li, .wr-gnote { font-weight: 500; }
+        .bk-note, .step-note, .step-progress, .mode-desc, .ph-open-s, .ser-lbl, .wr-gnote, .ml-note { color: var(--mute); opacity: 1; }
+        /* Режимы: рамка своего цвета у каждого */
+        .mode-card { border: 3px solid var(--c, var(--input-border)); border-radius: 14px; padding: 12px; }
+        .mode-title { font-size: 1.12em; font-weight: 700; }
+        .mode-desc { font-size: 0.86em; }
+        .mode-card[data-m="full"], .mode-card[data-m="abc"] { --c: #3B82F6; }
+        .mode-card[data-m="ser"], .mode-card[data-m="wr"] { --c: #2BB3A0; }
+        .mode-card[data-m="listen"], .mode-card[data-m="quiz"] { --c: #A66BFF; }
+        .mode-card[data-m="read"], .mode-card[data-m="hear"] { --c: #35A84A; }
+        .mode-card[data-m="num"], .mode-card[data-m="phr"] { --c: #F0793A; }
+        .mode-card[data-m="fph"] { --c: #E0609A; }
+        .mode-card.day-home.day-live .mode-desc, .mode-card.day-home .mode-desc { color: var(--text-color); }
+        .mode-card.last { box-shadow: 0 0 0 3px var(--hi); }
+        /* Действия — рамкой, а не заливкой: главное — зелёное, подсказка — оранжевая, стереть — обычная рамка */
+        .speak-main-btn, .record-btn, .assist-btn, .audio-btn, .next-btn, .primary-btn, .rest-overlay-content button, #hearScreen #micGo, .wr-ksay {
+            background: var(--option-btn-bg); color: var(--text-color); border: 3px solid var(--c); border-radius: 14px; font-weight: 700; }
+        .speak-main-btn { --c: #35A84A; font-size: calc(21px * var(--ts, 1)); min-height: 64px; }
+        .record-btn, .audio-btn { --c: #2BB3A0; }
+        .assist-btn, .wr-ksay { --c: #A66BFF; }
+        .assist-btn.hint { --c: #F0793A; background-color: var(--option-btn-bg); }
+        .rd-bridge { --c: #2BB3A0; background-color: var(--option-btn-bg); }
+        .record-btn, .assist-btn { min-height: 52px; font-size: calc(18px * var(--ts, 1)); }
+        .speak-main-btn:hover, .audio-btn:hover { background: var(--option-btn-hover); }
+        .abc-row .assist-btn.abc-del, .abc-row .assist-btn.abc-clr, .ph-item .ph-del { --c: var(--input-border); background-color: var(--option-btn-bg); }
+        .primary-btn, .next-btn, .rest-overlay-content button, #hearScreen #micGo { --c: var(--ok); color: var(--ok); min-height: 56px; font-size: calc(20px * var(--ts, 1)); }
+        .abc-row .assist-btn.abc-del { font-size: 22px; }
+        .abc-row .assist-btn.abc-say, .abc-row .primary-btn.abc-say { font-size: calc(18px * var(--ts, 1)); padding: 4px 8px; }
+        #hearScreen #micGo { min-height: 68px; font-size: calc(24px * var(--ts, 1)); }
+        .abc-kbt.wr-check { background: var(--option-btn-bg); color: var(--ok); border-color: var(--ok); }
+        #numScreen .nm-key.ok { background: var(--option-btn-bg); color: var(--ok); border-color: var(--ok); font-size: clamp(14px, 5vw, 20px); }
+        .record-btn.recording, .assist-btn.rec, .primary-btn.rec, #hearScreen #micGo.rec, #readScreen .rd-mic.rec, #numScreen .nm-mic.rec, #fphScreen .nm-mic.rec, #dayScreen .nm-mic.rec, #dayScreen .day-micyn.rec, #dayScreen .day-cardmic.rec, #fphScreen .fp-micyn.rec, #fphScreen .fp-row .fp-rec.rec { background: #B3261E !important; color: #fff; border-color: #FFB4AB; }
+        .option-btn { border-width: 3px; font-size: calc(24px * var(--ts, 1)); min-height: 60px; }
+        .option-btn.correct, .option-btn.wrong { color: #fff !important; }
+        .option-btn.correct { background-color: #1F7A4D !important; border-color: #35A84A !important; }
+        .option-btn.wrong { background-color: #B3261E !important; border-color: #FFB4AB !important; }
+        .audio-btn { width: 60px; font-size: 24px; padding: 0; }
+        .stat-box { border: 2px solid var(--input-border); border-radius: 14px; }
+        .stat-box.correct-stat, .res-ok, .ph-great, .syllable-display, .wr-typed .wr-ok { color: var(--ok); }
+        .res-bad { color: var(--no); }
+        .stats-row { margin-bottom: 8px; }
+        .controls { margin-bottom: 8px; }
+        .abc-online { border-color: var(--input-border); border-radius: 14px; min-height: 52px; }
+        .step-box { background: none; padding: 0; }
+        .step-box > button { flex: 1 1 0; width: auto; min-width: min-content; }
+        .abc-built, .ph-box, .settings-panel, .ph-set, .spell-builder-card { border-radius: 14px; }
+        /* Выбранное — рамкой и цветом текста, без заливки */
+        .ser-seg button { border-color: var(--input-border); }
+        .ser-seg button.on, .abc-kbt.on { background: var(--option-btn-bg); border-color: var(--hi); color: var(--hit); }
+        .ser-seg button.on { border-width: 4px; }
+        /* Окна: настройки, статистика, «Мои слова», справка — на весь экран, «✕ Закрыть» справа, строка заголовка закреплена */
+        .win { padding: 0; background: var(--bg-color); }
+        .win .help-panel { max-width: none; max-height: none; height: 100%; border-radius: 0; box-shadow: none; }
+        .win .help-head { padding: 8px 12px; border-bottom: 2px solid var(--input-border); gap: 8px; }
+        .win .help-head h2 { flex: 1 1 0; min-width: 0; font-size: min(calc(24px * var(--ts, 1)), 6.4vw); line-height: 1.15; }
+        .win .help-close { min-height: 52px; padding: 4px 12px; font-size: min(calc(18px * var(--ts, 1)), 5vw); font-weight: 700; border-radius: 14px; border: 2px solid var(--input-border); background: var(--option-btn-bg); white-space: nowrap; }
+        .win .help-body { width: 100%; max-width: 760px; margin: 0 auto; box-sizing: border-box; flex: 1 1 auto; min-height: 0; padding: 10px 12px 40px; font-size: calc(17px * var(--ts, 1)); }
+        .help-panel { border: 2px solid var(--input-border); }
+        .win .help-panel { border: 0; }
+        /* Окошко обучения не должно закрывать подсвеченную кнопку: на небольшом экране — мельче */
+        .tour-text { font-size: calc(20px * var(--ts, 1)); }
+        .tour-row > button { font-size: calc(18px * var(--ts, 1)); padding: 4px 8px; min-height: 52px; }
+        @media (max-width: 340px), (max-height: 620px) {
+            .tour-box { padding: 7px 10px; } .tour-text { font-size: 17px; line-height: 1.25; margin-bottom: 7px; }
+            .tour-row { gap: 6px; } .tour-row > button { font-size: 16px; padding: 3px 5px; min-height: 52px; }
+        }
+        .day-pop, .brw-panel { padding: 12px; box-sizing: border-box; overflow-y: auto; }
+        .day-pop > button, .day-popch, .brw-row { flex-shrink: 0; }
+        .sg { border-radius: 14px; }
+        .sg.open { border-color: var(--option-btn-border); }
+        .sg-h, .sg.open .sg-h { background: transparent; }
+        .sg-h { min-height: 60px; padding: 8px 10px; font-size: min(calc(20px * var(--ts, 1)), 8.4vw); font-weight: 700; line-height: 1.2; }
+        .sg-n { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+        .sg-t { display: block; }
+        .sg-s { font-size: min(calc(15px * var(--ts, 1)), 6.4vw); font-weight: 500; color: var(--mute); }
+        .sg-s:empty { display: none; }
+        .sg-arr { font-size: 16px; color: var(--mute); }
+        .help-body details.hp-item { border: 2px solid var(--input-border); border-radius: 14px; }
+        .help-body details.hp-item[open] { border-color: var(--option-btn-border); }
+        /* Буквы своей клавиатуры — по размеру клавиши, см. kbLetters() */
+        .abc-letter { border-width: 1px; line-height: 1; white-space: nowrap; overflow: hidden; }
+        .lb-abc-set > button.letter-tile { border-width: 1px; line-height: 1; }
+        .abc-letter.abc-fnw { white-space: normal; }
+        .abc-kbt { border-radius: 10px; font-size: 15px; }   /* панель клавиатуры «Размером текста» не увеличивается: буквы и слова должны поместиться над ней */
+        .wr-typed, .abc-word, .ph-open, .ph-input, .dict-input { border-radius: 14px; }
+        .dict-input { min-height: 52px; border-width: 2px; background: var(--input-bg); }
+        .about-box a, #hearScreen .lnk { color: var(--link); }
+        .primary-btn:hover, .assist-btn:hover, .next-btn:hover, .record-btn:hover { background-color: var(--option-btn-hover); }
+        @media (hover: none) { .primary-btn:hover, .assist-btn:hover, .next-btn:hover, .record-btn:hover { background-color: var(--option-btn-bg); } }
+        @media (max-width: 300px) {
+            .win .help-head h2 { font-size: min(calc(17px * var(--ts, 1)), 6.7vw); }
+            .win .help-close { padding: 4px 8px; font-size: min(calc(17px * var(--ts, 1)), 6.4vw); }
+            .mode-title { font-size: min(1.12em, 8.6vw); }
+        }
+        /* Слово целиком: не рвать посередине; не помещается — буквы мельче, см. fitWords() */
+        .option-btn, .speak-main-btn, .record-btn, .assist-btn, .primary-btn, .next-btn, .abc-word, .abc-letter.abc-fnw, .abc-kbt, .ph-chip, .mode-title, .win .help-head h2, .sg-t, .rest-overlay-content h2, .rest-overlay-content button, .fp-choice { overflow-wrap: normal; min-width: 0; }
+        .step-box > button, .abc-row > button, .abc-kbh > button, .assist-row > button { min-width: min-content; }
+        .abc-words { grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(140px * var(--ts, 1))), 1fr)); }
+        .abc-word { padding: 6px; }
+        .abc-letters.abc-fnk { grid-template-columns: repeat(auto-fill, minmax(calc(64px * var(--ts, 1)), 1fr)); }
+        .checkbox-label > span { min-width: 0; overflow-wrap: break-word; }
+        .help-body { overflow-wrap: anywhere; }
+        .checkbox-label { max-width: 100%; }
+        .abc-kbt.wr-check { font-size: 17px; }
+        @media (max-width: 300px) and (max-height: 620px) { .screen { gap: 7px; } .step-title { font-size: min(1em, 8.4vw); line-height: 1.2; } .step-progress { font-size: 0.8em; } .assist-btn, .record-btn { min-height: 46px; } #fphScreen .nm-show { padding: 6px; } #fphScreen .fp-topic { margin: 0; } }
+        @media (max-width: 300px) { .abc-kbt, .abc-kbt.wr-check { font-size: 14px; } .rest-overlay { padding: 10px; } .rest-overlay-content { padding: 14px; } .audio-btn { width: 48px; } .opt-emoji { min-width: 32px; font-size: 26px; } .option-btn { padding: 8px 4px; } .option-row { gap: 5px; } .assist-btn { padding: 6px; } .help-body ul { padding-left: 16px; } }
+        @media (prefers-reduced-motion: reduce) { .record-btn.recording, #hearScreen .rec { animation: none; } }
     </style>
 </head>
 <body>
 
-<div id="settingsOverlay" class="help-overlay hidden" onclick="onSettingsOverlayClick(event)">
+<div id="settingsOverlay" class="help-overlay win hidden" onclick="onSettingsOverlayClick(event)">
     <div class="help-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
         <div class="help-head">
             <h2 id="settingsTitle">Settings</h2>
-            <button class="help-close" id="settingsClose" onclick="closeSettings()" aria-label="Close">✕</button>
+            <button class="help-close" id="settingsClose" type="button" onclick="closeSettings()" aria-label="Close">✕</button>
         </div>
         <div class="help-body" id="settingsBody">
         <div class="settings-panel" id="settingsPanel">
         <div class="sg" data-g="main">
-            <button type="button" class="sg-h" onclick="settToggle('main')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-t" id="sgt_main"></span></button>
+            <button type="button" class="sg-h" onclick="settToggle('main')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-n"><span class="sg-t" id="sgt_main"></span><span class="sg-s" id="sgs_main"></span></span></button>
             <div class="sg-b">
         <div class="control-group">
             <label id="labelLang">Language / Мова / Язык:</label>
@@ -1273,6 +1328,15 @@
         <div class="control-group">
             <label id="labelTheme">Theme:</label>
             <button class="theme-toggle-btn" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
+        </div>
+        <div class="control-group">
+            <label for="txtSelect" id="labelTxt"></label>
+            <select id="txtSelect" onchange="txtSet(this.value)">
+                <option value="m" id="optTxtM"></option>
+                <option value="l" id="optTxtL"></option>
+                <option value="xl" id="optTxtXl"></option>
+            </select>
+            <p class="bk-note" id="txtNote"></p>
         </div>
         <div class="control-group">
             <label for="voiceSelect" id="labelVoice">Voice / Голос:</label>
@@ -1355,7 +1419,7 @@
             </div>
         </div>
         <div class="sg" data-g="touch">
-            <button type="button" class="sg-h" onclick="settToggle('touch')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-t" id="sgt_touch"></span></button>
+            <button type="button" class="sg-h" onclick="settToggle('touch')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-n"><span class="sg-t" id="sgt_touch"></span><span class="sg-s" id="sgs_touch"></span></span></button>
             <div class="sg-b">
         <div class="control-group">
             <label class="checkbox-label" for="tapVib">
@@ -1382,11 +1446,11 @@
             </div>
         </div>
         <div class="sg" data-g="day">
-            <button type="button" class="sg-h" onclick="settToggle('day')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-t" id="sgt_day"></span></button>
+            <button type="button" class="sg-h" onclick="settToggle('day')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-n"><span class="sg-t" id="sgt_day"></span><span class="sg-s" id="sgs_day"></span></span></button>
             <div class="sg-b" id="daySettBox"></div>
         </div>
         <div class="sg" data-g="train">
-            <button type="button" class="sg-h" onclick="settToggle('train')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-t" id="sgt_train"></span></button>
+            <button type="button" class="sg-h" onclick="settToggle('train')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-n"><span class="sg-t" id="sgt_train"></span><span class="sg-s" id="sgs_train"></span></span></button>
             <div class="sg-b">
         <div class="control-group">
             <label for="optionsCountSelect" id="labelOptionsCount">Number of Answer Options:</label>
@@ -1478,7 +1542,7 @@
             </div>
         </div>
         <div class="sg" data-g="abc">
-            <button type="button" class="sg-h" onclick="settToggle('abc')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-t" id="sgt_abc"></span></button>
+            <button type="button" class="sg-h" onclick="settToggle('abc')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-n"><span class="sg-t" id="sgt_abc"></span><span class="sg-s" id="sgs_abc"></span></span></button>
             <div class="sg-b">
         <div class="control-group">
             <label class="checkbox-label" for="abcOnlineChk">
@@ -1507,7 +1571,7 @@
             </div>
         </div>
         <div class="sg" data-g="phr">
-            <button type="button" class="sg-h" onclick="settToggle('phr')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-t" id="sgt_phr"></span></button>
+            <button type="button" class="sg-h" onclick="settToggle('phr')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-n"><span class="sg-t" id="sgt_phr"></span><span class="sg-s" id="sgs_phr"></span></span></button>
             <div class="sg-b">
         <div class="control-group">
             <label class="checkbox-label" for="setPhrShow">
@@ -1518,7 +1582,7 @@
             </div>
         </div>
         <div class="sg" data-g="ser">
-            <button type="button" class="sg-h" onclick="settToggle('ser')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-t" id="sgt_ser"></span></button>
+            <button type="button" class="sg-h" onclick="settToggle('ser')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-n"><span class="sg-t" id="sgt_ser"></span><span class="sg-s" id="sgs_ser"></span></span></button>
             <div class="sg-b">
         <div class="control-group">
             <label for="serDirSelect" id="labelSerDir"></label>
@@ -1546,19 +1610,19 @@
             </div>
         </div>
         <div class="sg" data-g="read">
-            <button type="button" class="sg-h" onclick="settToggle('read')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-t" id="sgt_read"></span></button>
+            <button type="button" class="sg-h" onclick="settToggle('read')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-n"><span class="sg-t" id="sgt_read"></span><span class="sg-s" id="sgs_read"></span></span></button>
             <div class="sg-b" id="rdSettBox"></div>
         </div>
         <div class="sg" data-g="num">
-            <button type="button" class="sg-h" onclick="settToggle('num')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-t" id="sgt_num"></span></button>
+            <button type="button" class="sg-h" onclick="settToggle('num')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-n"><span class="sg-t" id="sgt_num"></span><span class="sg-s" id="sgs_num"></span></span></button>
             <div class="sg-b" id="nmSettBox"></div>
         </div>
         <div class="sg" data-g="fph">
-            <button type="button" class="sg-h" onclick="settToggle('fph')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-t" id="sgt_fph"></span></button>
+            <button type="button" class="sg-h" onclick="settToggle('fph')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-n"><span class="sg-t" id="sgt_fph"></span><span class="sg-s" id="sgs_fph"></span></span></button>
             <div class="sg-b" id="fpSettBox"></div>
         </div>
         <div class="sg" data-g="data">
-            <button type="button" class="sg-h" onclick="settToggle('data')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-t" id="sgt_data"></span></button>
+            <button type="button" class="sg-h" onclick="settToggle('data')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-n"><span class="sg-t" id="sgt_data"></span><span class="sg-s" id="sgs_data"></span></span></button>
             <div class="sg-b">
         <div class="control-group">
             <p class="bk-note" id="bkNote"></p>
@@ -1572,7 +1636,7 @@
             </div>
         </div>
         <div class="sg" data-g="about">
-            <button type="button" class="sg-h" onclick="settToggle('about')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-t" id="sgt_about"></span></button>
+            <button type="button" class="sg-h" onclick="settToggle('about')" aria-expanded="false"><span class="sg-arr">▶</span><span class="sg-n"><span class="sg-t" id="sgt_about"></span><span class="sg-s" id="sgs_about"></span></span></button>
             <div class="sg-b">
         <div class="control-group about-box" id="aboutBox"></div>
             </div>
@@ -1582,11 +1646,11 @@
     </div>
 </div>
 
-<div id="statsOverlay" class="help-overlay hidden" onclick="onStatsOverlayClick(event)">
+<div id="statsOverlay" class="help-overlay win hidden" onclick="onStatsOverlayClick(event)">
     <div class="help-panel" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
         <div class="help-head">
             <h2 id="statsTitle">Statistics</h2>
-            <button class="help-close" id="statsClose" onclick="closeStats()" aria-label="Close">✕</button>
+            <button class="help-close" id="statsClose" type="button" onclick="closeStats()" aria-label="Close">✕</button>
         </div>
         <div class="help-body" id="statsBody">
             <div id="statsPanel"></div>
@@ -1608,11 +1672,11 @@
         </div>
     </div>
 </div>
-<div id="dictOverlay" class="help-overlay hidden" onclick="onDictOverlayClick(event)">
+<div id="dictOverlay" class="help-overlay win hidden" onclick="onDictOverlayClick(event)">
     <div class="help-panel" role="dialog" aria-modal="true" aria-labelledby="dictTitle">
         <div class="help-head">
             <h2 id="dictTitle">My words</h2>
-            <button class="help-close" id="dictClose" onclick="closeDict()" aria-label="Close">✕</button>
+            <button class="help-close" id="dictClose" type="button" onclick="closeDict()" aria-label="Close">✕</button>
         </div>
         <div class="help-body" id="dictBody">
             <label id="dictWordLabel" for="dictWordInput">Word:</label>
@@ -1646,11 +1710,11 @@
     </div>
 </div>
 
-<div id="helpOverlay" class="help-overlay hidden" onclick="onHelpOverlayClick(event)">
+<div id="helpOverlay" class="help-overlay win hidden" onclick="onHelpOverlayClick(event)">
     <div class="help-panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
         <div class="help-head">
             <h2 id="helpTitle">Help</h2>
-            <button class="help-close" id="helpClose" onclick="closeHelp()" aria-label="Close">✕</button>
+            <button class="help-close" id="helpClose" type="button" onclick="closeHelp()" aria-label="Close">✕</button>
         </div>
         <div class="help-body" id="helpBody"></div>
     </div>
@@ -1665,18 +1729,18 @@
     </div>
 </div>
 
-    <header class="app-header">
-        <div class="app-header-in">
+    <header class="app-header at-home">
         <h1 id="appTitle" class="app-title">Words Again</h1>
+        <div class="app-header-in">
+        <img class="hlogo" src="icon-192.png" alt="">
+        <button class="hb" id="homeBtn" onclick="goHome()" aria-label="Modes" title="Modes" style="display:none"><span class="ic">🏠</span><span class="lbl" id="homeBtnText">Modes</span></button>
+        <span class="hname" id="hdrName" aria-hidden="true"></span>
         <button class="day-chip" id="dayChip" type="button" onclick="dayChipTap()" style="display:none"></button>
-        <span class="hbreak" aria-hidden="true"></span>
+        <span class="hgap" aria-hidden="true"></span>
         <button class="hb-timer" id="hdrTimer" type="button" onclick="toggleTimerPause()" style="display:none"></button>
-        <div class="hrow">
-            <button class="hb" id="homeBtn" onclick="goHome()" aria-label="Modes" title="Modes" style="display:none"><span class="ic">🏠</span><span class="lbl" id="homeBtnText">Modes</span></button>
-            <button class="hb" id="statsBtn" onclick="openStats()" aria-label="Statistics" title="Statistics"><span class="ic">📊</span><span class="lbl" id="statsBtnText">Statistics</span></button>
-            <button class="hb" id="settingsBtn" onclick="openSettings()" aria-label="Settings" title="Settings"><span class="ic">⚙️</span><span class="lbl" id="settingsBtnText">Settings</span></button>
-            <button class="hb" id="helpBtn" onclick="openHelp()" aria-label="Help" title="Help"><span class="ic">❓</span></button>
-        </div>
+        <button class="hb" id="statsBtn" onclick="openStats()" aria-label="Statistics" title="Statistics"><span class="ic">📊</span><span class="lbl" id="statsBtnText">Statistics</span></button>
+        <button class="hb" id="settingsBtn" onclick="openSettings()" aria-label="Settings" title="Settings"><span class="ic">⚙️</span><span class="lbl" id="settingsBtnText">Settings</span></button>
+        <button class="hb" id="helpBtn" onclick="openHelp()" aria-label="Help" title="Help"><span class="ic">❓</span></button>
         </div>
     </header>
     <button class="day-strip" id="dayStrip" type="button" onclick="startMode('day')" style="display:none"></button>
@@ -2250,57 +2314,93 @@
         b.title = text;
     }
 
-    // Название — всегда в одну строку: обычный размер, а если не помещается по ширине — уменьшаем
-    function fitAppTitle() {
-        const el = document.getElementById('appTitle');
-        if (!el) return;
-        const box = el.parentElement;
-        // уменьшаем шрифт, если название не помещается; возвращает получившийся размер
-        const fit = () => {
-            el.style.fontSize = '';
-            const w = el.clientWidth, cur = parseFloat(getComputedStyle(el).fontSize);
-            if (w > 0 && el.scrollWidth > w) {
-                let f = Math.max(10, Math.floor(cur * w / el.scrollWidth * 10) / 10 - 0.5);
-                el.style.fontSize = f + 'px';
-                for (let i = 0; i < 12 && f > 10 && el.scrollWidth > el.clientWidth; i++) { f -= 0.5; el.style.fontSize = f + 'px'; }
-                return f;
-            }
-            return w > 0 ? cur : 0;
-        };
-        box.classList.remove('hdr2', 'chip-line');
-        try { dayChipText(false); } catch (e) {}
-        const chipEl = document.getElementById('dayChip'), chipOn = chipEl && chipEl.style.display !== 'none';
-        // шапка в одну строку без значка дня? тогда значок не ломает её в две строки, а встаёт тонкой строкой ниже
-        if (chipOn) {
-            chipEl.style.display = 'none';
-            const one = fit() >= 16;
-            chipEl.style.display = '';
-            if (one) {
-                box.classList.add('chip-line');
-                // строка не помещается — короче: без «утро/вечер», потом «📅 Вс 29»
-                dayChipText(false, 1); if (chipEl.scrollWidth > chipEl.clientWidth + 1) dayChipText(false, 2); if (chipEl.scrollWidth > chipEl.clientWidth + 1) dayChipText(false);
-                fit(); return;
-            }
-        }
-        // На узком экране (крупный системный шрифт) название рядом с кнопками стало бы слишком мелким:
-        // тогда шапка в две строки — название сверху на всю ширину, таймер и кнопки под ним
-        if (fit() < 16) { box.classList.add('hdr2'); fit(); }
-        // значок дня не помещается — короче («📅 29»), всё равно тесно — название ещё мельче, но не меньше 14px
-        try {
-            const chip = document.getElementById('dayChip');
-            if (chip && chip.style.display !== 'none' && (box.scrollWidth > box.clientWidth + 1 || fit() < 14)) { dayChipText(true); fit(); }
-        } catch (e) {}
+    // Шапка в одну строку: день — полностью, без «утро/вечер», двумя строчками внутри кнопки; не помещается — отдельной строкой ниже
+    function hdrFit() {
+        const box = document.querySelector('.app-header-in'), chip = document.getElementById('dayChip');
+        if (!box || !chip) return;
+        const nm = document.getElementById('hdrName'), t = document.getElementById(HDR_NAME[screenName] || '');
+        if (nm) nm.textContent = t ? t.textContent : '';
+        box.classList.remove('chip-line');
+        if (chip.style.display === 'none') return;
+        const over = () => chip.scrollWidth > chip.clientWidth + 1 || box.scrollWidth > box.clientWidth + 1;
+        for (const v of ['full', 'mid', 'two']) { dayChipText(v); if (!over()) return; }
+        box.classList.add('chip-line');
+        for (const v of ['full', 'mid', 'short']) { dayChipText(v); if (!over()) return; }
     }
-    window.addEventListener('resize', fitAppTitle);
-    window.addEventListener('orientationchange', fitAppTitle);
-    window.addEventListener('load', fitAppTitle);
+    const HDR_NAME = { full: 'modeFullTitle', ser: 'modeSerTitle', listen: 'modeListenTitle', read: 'modeReadTitle', num: 'modeNumTitle', fph: 'modeFphTitle', wr: 'modeWrTitle', quiz: 'modeQuizTitle', abc: 'modeAbcTitle', hear: 'modeHearTitle', phr: 'modePhrTitle', day: 'modeDayTitle' };
+
+    // «Размер текста»: множитель --ts на <html>, действует поверх масштаба Android. Клавиатуры, значки и текст от 26 px не меняются
+    const TXT = { m: 1, l: 1.15, xl: 1.3 };
+    const TXT_T = {
+        ru: { label: 'Размер текста:', m: 'Обычный', l: 'Крупный', xl: 'Очень крупный', note: 'Добавляется к размеру шрифта, выбранному в телефоне. На буквы клавиатуры не действует: для них есть кнопка «Мельче / Крупнее».' },
+        uk: { label: 'Розмір тексту:', m: 'Звичайний', l: 'Великий', xl: 'Дуже великий', note: 'Додається до розміру шрифту, вибраного в телефоні. На літери клавіатури не діє: для них є кнопка «Дрібніше / Більше».' },
+        en: { label: 'Text size:', m: 'Normal', l: 'Large', xl: 'Extra large', note: 'Added to the font size set on the phone. It does not change the keyboard letters: they have their own “Smaller / Larger” button.' }
+    };
+    function txtGet() { let v = 'm'; try { v = localStorage.getItem('sr.txt') || 'm'; } catch (e) {} return TXT[v] ? v : 'm'; }
+    function txtApply() {
+        const k = TXT[txtGet()], st = document.documentElement.style;
+        if (k === 1) st.removeProperty('--ts'); else st.setProperty('--ts', k);
+    }
+    function txtSet(v) {
+        try { localStorage.setItem('sr.txt', TXT[v] ? v : 'm'); } catch (e) {}
+        txtApply(); hdrFit(); kbFitAll(); fitWords();
+        try { dayStripSync(); } catch (e) {}
+    }
+    function txtRender() {
+        const t = TXT_T[currentLang] || TXT_T.uk, set = (id, x) => { document.getElementById(id).textContent = x; };
+        set('labelTxt', t.label); set('optTxtM', t.m); set('optTxtL', t.l); set('optTxtXl', t.xl); set('txtNote', t.note);
+        document.getElementById('txtSelect').value = txtGet();
+    }
+    txtApply();
+
+    // Буквы своей клавиатуры: как можно крупнее, но целиком внутри рамки. Размер общий; самые широкие (Ж, Ш, Щ, Ю) — не больше чем в 1,2 раза мельче.
+    // Измеряется готовая буква, поэтому масштаб шрифта Android учтён (общая функция с SeeSay, Govorim и MyVoice)
+    function kbLetters(box, sel) {
+        const B = box ? [...box.querySelectorAll(sel)].filter(b => b.clientWidth > 0) : []; if (!B.length) return;
+        B.forEach(b => { b.style.fontSize = '10px'; });
+        const H = B[0].clientHeight;   // высота клавиши без влияния буквы
+        B.forEach(b => { b.style.fontSize = '100px'; });
+        const M = B.map(b => { const r = document.createRange(); r.selectNodeContents(b); const q = r.getBoundingClientRect(); return { b, w: q.width / 100, h: q.height / 100, W: b.clientWidth - 2 }; });
+        const one = M.map(m => m.W / m.w).sort((a, b) => a - b), q = one[Math.floor(one.length * 0.2)], zoom = M[0].h / 1.17;
+        const f = Math.min(Math.max(H * 0.6, Math.min(H * 0.8, 18)) / Math.max(1, zoom), q, one[0] * 1.2);
+        M.forEach(m => { m.b.style.fontSize = Math.max(9, Math.floor(Math.min(f, m.W / m.w) * 2) / 2) + 'px'; });
+    }
+    function kbFitAll() {
+        document.querySelectorAll('.abc-kb .abc-letters').forEach(g => kbLetters(g, '.abc-letter'));
+        document.querySelectorAll('.lb-abc-set').forEach(g => kbLetters(g, '.letter-tile'));
+    }
+    const kbFitSoon = () => queueMicrotask(kbFitAll);   // после того как панель встала на экран, до показа
+    window.addEventListener('resize', kbFitAll);
+    // Длинное слово на кнопке или в заголовке не рвётся и не вылезает: буквы мельче (не меньше 12), только потом перенос где придётся
+    const FIT_WORDS = '.option-btn, .speak-main-btn, .record-btn, .assist-btn, .primary-btn, .next-btn, .abc-word, .abc-fnw, .abc-kbt, .ph-chip, .mode-title, .win .help-head h2, .sg-t, .rest-overlay-content h2, .rest-overlay-content button, .fp-choice';
+    function fitWords() {
+        const over = e => e.scrollWidth > e.clientWidth + 1;
+        const E = [...document.querySelectorAll(FIT_WORDS)].filter(e => e.clientWidth > 0);
+        E.forEach(e => { if (e.dataset.fit) { e.style.fontSize = ''; e.style.overflowWrap = ''; delete e.dataset.fit; } });
+        E.filter(over).forEach(e => {
+            let f = parseFloat(getComputedStyle(e).fontSize);
+            e.dataset.fit = '1';
+            while (over(e) && f > 12) { f = Math.max(12, f - 0.5); e.style.fontSize = f + 'px'; }
+            if (over(e)) e.style.overflowWrap = 'anywhere';
+        });
+    }
+    window.addEventListener('resize', fitWords);
+    window.addEventListener('load', () => {
+        fitWords();
+        // после каждой перерисовки экрана, до показа; ход таймера в шапке не считается
+        new MutationObserver(ms => { if (ms.some(m => { const e = m.target.nodeType === 1 ? m.target : m.target.parentElement; return e && !e.closest('.app-header, #timerDisplay, #restTimeLeft'); })) fitWords(); })
+            .observe(document.body, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    });
+    window.addEventListener('resize', hdrFit);
+    window.addEventListener('orientationchange', hdrFit);
+    window.addEventListener('load', hdrFit);
 
     function updateI18nUI() {
         const t = i18n[currentLang];
         document.documentElement.lang = currentLang;
         document.getElementById('appTitle').innerText = t.appTitle;
         document.documentElement.lang = currentLang;
-        fitAppTitle();
+        hdrFit();
         setHeaderLabel('settingsBtn', t.settingsBtnText);
         document.getElementById('labelLang').innerText = t.labelLang;
         document.getElementById('labelTheme').innerText = t.labelTheme;
@@ -2385,6 +2485,7 @@
     function openSettings() {
         warmupSpeechSynthesis();
         settOpenFor(screenName);
+        settSums();
         document.getElementById('settingsOverlay').classList.remove('hidden');
         document.getElementById('settingsBody').scrollTop = 0;
         document.getElementById('settingsClose').focus();
@@ -2405,6 +2506,22 @@
             el.querySelector('.sg-h').setAttribute('aria-expanded', on ? 'true' : 'false');
         });
     }
+    // Краткая сводка под названием группы: выбранные значения; сами списки и галочки — внутри
+    const SETT_ON = { ru: 'включено: {k} из {n}', uk: 'увімкнено: {k} з {n}', en: 'on: {k} of {n}' };
+    function settSum(g) {
+        const box = document.querySelector('#settingsPanel .sg[data-g="' + g + '"] .sg-b'); if (!box) return '';
+        const val = id => { const e = document.getElementById(id); return e && e.selectedOptions[0] ? e.selectedOptions[0].textContent.trim() : ''; };
+        if (g === 'main') return [document.getElementById('langBtn').textContent.replace(/^\S+\s*/, ''), document.getElementById('themeBtn').textContent.replace(/^\S+\s*/, ''), val('txtSelect')].join(' · ');
+        if (g === 'about') return ({ ru: 'версия ', uk: 'версія ', en: 'version ' }[currentLang] || '') + APP_VERSION;
+        const parts = [...box.querySelectorAll('select')].slice(0, 2).map(e => e.selectedOptions[0] ? e.selectedOptions[0].textContent.trim() : '').filter(x => x && !/^\d+$/.test(x));
+        const cb = [...box.querySelectorAll('input[type="checkbox"]')];
+        if (cb.length) parts.push((SETT_ON[currentLang] || SETT_ON.uk).replace('{k}', cb.filter(e => e.checked).length).replace('{n}', cb.length));
+        return parts.join(' · ');
+    }
+    function settSums() {
+        document.querySelectorAll('#settingsPanel .sg').forEach(el => { const e = el.querySelector('.sg-s'), x = settSum(el.dataset.g); if (e && e.textContent !== x) e.textContent = x; });
+    }
+    ['change', 'click'].forEach(ev => document.addEventListener(ev, e => { if (e.target.closest && e.target.closest('#settingsPanel')) setTimeout(settSums, 0); }));
     function settOpenFor(scr) { settShow(SETT_FOR[scr] || settCur || 'main'); }
 
     function closeSettings() {
@@ -3082,6 +3199,7 @@
         const pool = document.getElementById('lettersPool');
         pool.innerHTML = lbTilesHtml(spell, 'spellLb');
         pool.classList.toggle('lb-abc-set', spell.mode === 'abc');
+        if (spell.mode === 'abc') kbFitSoon();
     }
     const spellLb = {
         place(idx) { if (lbPlace(spell, idx)) { renderSpellTiles(); checkSpellResult(); } },
@@ -3782,6 +3900,7 @@
         document.getElementById('settingsTitle').innerText = i18n[currentLang].settingsBtnText;
         document.getElementById('statsTitle').innerText = x.statsTitle;
         const closeLabel = hh.close;
+        ['settingsClose', 'statsClose', 'dictClose', 'helpClose'].forEach(id => { document.getElementById(id).textContent = '✕ ' + closeLabel; });
         document.getElementById('settingsClose').setAttribute('aria-label', closeLabel);
         document.getElementById('statsClose').setAttribute('aria-label', closeLabel);
         if (!document.getElementById('statsOverlay').classList.contains('hidden')) renderStatsPanel();
@@ -6622,22 +6741,26 @@
     window.addEventListener('scroll', () => { try { dayStripSync(); } catch (e) {} }, { passive: true });
     window.addEventListener('resize', () => { try { dayStripSync(); } catch (e) {} });
     // значок «📅 Нд 29» в шапке внутри режимов: нажатие — день крупно и вслух, из режима не уходим
-    function dayChipText(short, line) {
+    function dayChipText(v) {
         const el = document.getElementById('dayChip'); if (!el) return;
-        const t = dayT(), f = dayFacts();
-        el.textContent = line === 2 ? '📅 ' + dayCap(t.wd[f.wd]) + ', ' + dayDateText(f.day, f.mon) : line ? '📅 ' + dayShortLine(f) : short ? '📅 ' + f.day : '📅 ' + t.wdShort[f.wd] + ' ' + f.day;
-        el.dataset.line = line ? String(line) : '';
-        el.dataset.short = short ? '1' : '';
-        const full = dayShortLine(f); el.title = full; el.setAttribute('aria-label', full);
+        const t = dayT(), f = dayFacts(), wd = dayCap(t.wd[f.wd]), date = dayDateText(f.day, f.mon);
+        const full = dayShortLine(f), want = v + '|' + full;
+        el.dataset.v = v;
+        if (el.dataset.want !== want) {
+            el.dataset.want = want;
+            el.classList.toggle('two', v === 'two');
+            if (v === 'two') { el.textContent = ''; el.append(abcMk('span', null, wd), abcMk('span', null, date)); }
+            else el.textContent = '📅 ' + (v === 'full' ? full : v === 'mid' ? wd + ', ' + date : t.wdShort[f.wd] + ' ' + f.day);
+        }
+        el.title = full; el.setAttribute('aria-label', full);
     }
     function dayChipSync(fit) {
         const el = document.getElementById('dayChip'); if (!el) return;
         const s = daySet(), show = screenName !== 'select' && screenName !== 'day' && s.home && s.chip && !dayHidden() && !(typeof TOUR !== 'undefined' && TOUR.active);
-        const was = el.style.display !== 'none';
+        const was = el.style.display !== 'none', had = el.dataset.want;
         el.style.display = show ? '' : 'none';
-        el.parentElement.classList.toggle('has-chip', show);
-        if (show) dayChipText(el.dataset.short === '1', el.parentElement.classList.contains('chip-line') ? (+el.dataset.line || 1) : 0);
-        if (fit && was !== show) fitAppTitle();
+        if (show) dayChipText(el.dataset.v || 'full');
+        if (fit && (was !== show || had !== el.dataset.want)) hdrFit();
     }
     let dayToastTimer = null;
     function dayToastHide() { clearTimeout(dayToastTimer); const el = document.getElementById('dayToast'); if (el) el.style.display = 'none'; }
@@ -8099,8 +8222,9 @@
             document.getElementById(SCREEN_IDS[k]).classList.toggle('hidden', k !== name);
         });
         document.getElementById('homeBtn').style.display = name === 'select' ? 'none' : '';
+        document.querySelector('.app-header').classList.toggle('at-home', name === 'select');
         try { dayChipSync(false); dayStripSync(); dayToastHide(); } catch (e) {}
-        fitAppTitle();
+        hdrFit();
         window.scrollTo(0, 0);
         syncHdrTimer();
         navSync();
@@ -8599,13 +8723,14 @@
         if (window.NATIVE) NATIVE.about(box);   // лише в APK: версія й «Перевірити оновлення» (app/native.js)
     }
     // Номер версии приложения (совпадает с номером в sw.js) — виден внизу настроек
-    const APP_VERSION = 103;
+    const APP_VERSION = 104;
     function syncSettGroups() {
         let ver = document.getElementById('appVer');
         if (!ver) { ver = document.createElement('div'); ver.id = 'appVer'; ver.className = 'app-ver'; document.getElementById('settingsPanel').appendChild(ver); }
         ver.textContent = ({ ru: 'Версия приложения: ', uk: 'Версія застосунку: ', en: 'App version: ' }[currentLang] || 'Version: ') + APP_VERSION;
         const t = SETT_T[currentLang] || SETT_T.ru;
         ['main', 'train', 'abc', 'phr', 'ser', 'data', 'about'].forEach(g => { const e = document.getElementById('sgt_' + g); if (e) e.textContent = t[g]; });
+        txtRender();
         tapSettRender();
         document.getElementById('sgt_read').textContent = rdT().title;
         rdSettRender();
@@ -9040,6 +9165,7 @@
         const tl = document.getElementById('trainTiles');
         tl.innerHTML = lbTilesHtml(train, 'trainLb');
         tl.classList.toggle('lb-abc-set', train.mode === 'abc');
+        if (train.mode === 'abc') kbFitSoon();
         let msg = '';
         if (complete) {
             const built = train.placed.map(i => train.tiles[i].ch).join('');
@@ -9472,6 +9598,7 @@
         if (kbSmallOn()) kb.classList.add('kb-small');
         if (abcState.kbOff) return kb;
         const g = abcMk('div', 'abc-letters');
+        kbFitSoon();
         letters.forEach(ch => g.append(abcMk('button', 'abc-letter', ch === "'" ? '’' : ch.toUpperCase(), () => {
             if (free) abcState.typed += ch; else abcState.prefix += ch;
             if (abcAutoHideOn()) abcState.kbOff = true;   // панель вернётся по кнопке «Показать буквы»
@@ -10462,6 +10589,7 @@
             if (kbSmallOn()) kb.classList.add('kb-small');
             if (wr.kbOff) { el.append(kb); return; }
             const g = abcMk('div', 'abc-letters');
+            kbFitSoon();
             ABC_ALPHA_FULL[currentLang].split('').forEach(ch => g.append(abcMk('button', 'abc-letter', ch === "'" ? '’' : ch.toUpperCase(), () => wrKey(ch))));
             kb.append(g);
             el.append(kb);
@@ -12170,7 +12298,7 @@ function fillFromHeard(){
 <ul>
 <li><b>Группы</b> — настройки разделены на группы: основные, 👆 управление и нажатия, 📅 какой сегодня день, слова (🧩 👂 ✍️ 📝), 🔤 Азбука и 🎤 подсказка, 🗣 Мои фразы, 🔢 Перечисления, 📖 Читаю вслух, 🔟 Числа на слух, 💬 Фразы на слух, 💾 данные, ℹ️ о приложении. Открыта одна группа; если открыть настройки из режима, сразу раскрывается его группа.</li>
 <li><b>Голосом говорить, правильно ли сказано</b> — одна настройка для всех режимов. После ошибки приложение называет правильное слово.</li>
-<li><b>Язык и тема</b> — русский, украинский, английский; светлая и тёмная тема.</li>
+<li><b>Язык и тема</b> — русский, украинский, английский; светлая и тёмная тема. <b>Размер текста</b> — обычный, крупный или очень крупный; добавляется к размеру шрифта, выбранному в телефоне. Буквы клавиатуры меняет кнопка «Мельче / Крупнее» в самих режимах.</li>
 <li><b>Количество вариантов</b> — 2, 3 или 4.</li>
 <li><b>Голос и скорость речи</b> — голос устройства и темп озвучивания.</li>
 <li><b>Мягкий режим</b> — неверные варианты гаснут, выбирать можно снова.</li>
@@ -12268,7 +12396,7 @@ function fillFromHeard(){
 <ul>
 <li><b>Групи</b> — налаштування поділено на групи: основні, 👆 керування й натискання, 📅 який сьогодні день, слова (🧩 👂 ✍️ 📝), 🔤 Абетка й 🎤 підказка, 🗣 Мої фрази, 🔢 Перелічення, 📖 Читаю вголос, 🔟 Числа на слух, 💬 Фрази на слух, 💾 дані, ℹ️ про застосунок. Відкрита одна група; якщо відкрити налаштування з режиму, одразу розкривається його група.</li>
 <li><b>Голосом казати, чи правильно сказано</b> — одне налаштування для всіх режимів. Після помилки застосунок називає правильне слово.</li>
-<li><b>Мова і тема</b> — російська, українська, англійська; світла й темна тема.</li>
+<li><b>Мова і тема</b> — російська, українська, англійська; світла й темна тема. <b>Розмір тексту</b> — звичайний, великий або дуже великий; додається до розміру шрифту, вибраного в телефоні. Літери клавіатури змінює кнопка «Дрібніше / Більше» в самих режимах.</li>
 <li><b>Кількість варіантів</b> — 2, 3 або 4.</li>
 <li><b>Голос і швидкість мовлення</b> — голос пристрою і темп озвучення.</li>
 <li><b>М’який режим</b> — неправильні варіанти гаснуть, вибирати можна знову.</li>
@@ -12366,7 +12494,7 @@ function fillFromHeard(){
 <ul>
 <li><b>Groups</b> — settings are split into groups: general, 👆 control and taps, 📅 what day is it today, words (🧩 👂 ✍️ 📝), 🔤 ABC and 🎤 suggestions, 🗣 My phrases, 🔢 Sequences, 📖 Reading aloud, 🔟 Numbers by ear, 💬 Phrases by ear, 💾 data, ℹ️ about the app. One group is open; when Settings are opened from a mode, that mode's group opens.</li>
 <li><b>Say aloud whether it was said correctly</b> — one setting for all modes. After a mistake the app says the right word.</li>
-<li><b>Language and theme</b> — Russian, Ukrainian, English; light and dark theme.</li>
+<li><b>Language and theme</b> — Russian, Ukrainian, English; light and dark theme. <b>Text size</b> — normal, large or extra large; it is added to the font size set on the phone. Keyboard letters are changed by the “Smaller / Larger” button in the modes themselves.</li>
 <li><b>Number of options</b> — 2, 3 or 4.</li>
 <li><b>Voice and speech speed</b> — the device voice and speaking pace.</li>
 <li><b>Gentle mode</b> — wrong options fade out and you can choose again.</li>
@@ -13074,7 +13202,7 @@ function fillFromHeard(){
         const on = isChecked('timerEnabled') && screenName !== 'select' && timerMode === 'play';
         const was = el.style.display;
         el.style.display = on ? '' : 'none';
-        if (was !== el.style.display) fitAppTitle();
+        if (was !== el.style.display) hdrFit();
         if (!on) return;
         const t = i18n[currentLang];
         const mm = Math.floor(timerSecondsLeft / 60).toString().padStart(2, '0'), ss = (timerSecondsLeft % 60).toString().padStart(2, '0');
@@ -13083,7 +13211,7 @@ function fillFromHeard(){
         const w0 = el.offsetWidth;
         el.textContent = restPending ? '☕' : (idle ? '⏸ ' : (narrow ? '' : '🎮 ')) + mm + ':' + ss;
         el.classList.toggle('paused', idle && !restPending);
-        if (el.offsetWidth !== w0) fitAppTitle();   // ширина таймера изменилась — название подгоняется заново
+        if (el.offsetWidth !== w0) hdrFit();   // ширина таймера изменилась — название подгоняется заново
         const lbl = (isTimerPaused ? t.timerResume : t.timerPause).replace(/^\S+\s*/, '');
         el.title = lbl; el.setAttribute('aria-label', lbl);
     }
