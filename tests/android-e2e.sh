@@ -3,6 +3,9 @@
 set -x
 adb install -r "$APK" || exit 1
 adb shell pm grant io.github.bispalov.speechrehab android.permission.RECORD_AUDIO || true
+# Спершу дочекатися робочого столу: якщо застосунок відкрито раніше за нього, під застосунком порожньо і «Назад» нема куди згортати
+for i in $(seq 1 30); do adb shell input keyevent 3; sleep 2; adb shell dumpsys activity activities | grep -i topResumedActivity | grep -qi launcher && break; done
+adb shell dumpsys activity activities | grep -i topResumedActivity
 adb logcat -c
 adb shell am start -n io.github.bispalov.speechrehab/.MainActivity
 sleep 15
