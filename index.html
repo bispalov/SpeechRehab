@@ -2524,6 +2524,7 @@
         settSums();
         document.getElementById('settingsOverlay').classList.remove('hidden');
         document.getElementById('settingsBody').scrollTop = 0;
+        settTop(true);
         document.getElementById('settingsClose').focus();
         navSync();
         syncHdrTimer();
@@ -2532,7 +2533,13 @@
     // Группы настроек: открыта одна; при открытии из режима раскрывается его группа
     let settCur = 'main';
     const SETT_FOR = { full: 'train', listen: 'train', quiz: 'train', wr: 'train', abc: 'abc', hear: 'abc', phr: 'phr', ser: 'ser', read: 'read', num: 'num', fph: 'fph', day: 'day' };
-    function settToggle(g) { settShow(settCur === g ? '' : g); }
+    function settToggle(g) { settShow(settCur === g ? '' : g); settTop(); }
+    // Начало раскрытого раздела — к верху окна: раздел выше закрылся, и содержимое сдвинулось. far — только если заголовка раздела не видно (при открытии окна)
+    function settTop(far) {
+        const b = document.getElementById('settingsBody'), el = document.querySelector('#settingsPanel .sg.open'); if (!el) return;
+        const y = el.getBoundingClientRect().top - b.getBoundingClientRect().top;
+        if (!far || y > b.clientHeight - 90) b.scrollTop += y - 8;
+    }
     function settShow(g) {
         settCur = g;
         document.querySelectorAll('#settingsPanel .sg').forEach(el => {
@@ -8759,7 +8766,7 @@
         if (window.NATIVE) NATIVE.about(box);   // лише в APK: версія й «Перевірити оновлення» (app/native.js)
     }
     // Номер версии приложения (совпадает с номером в sw.js) — виден внизу настроек
-    const APP_VERSION = 106;
+    const APP_VERSION = 107;
     function syncSettGroups() {
         let ver = document.getElementById('appVer');
         if (!ver) { ver = document.createElement('div'); ver.id = 'appVer'; ver.className = 'app-ver'; document.getElementById('settingsPanel').appendChild(ver); }
