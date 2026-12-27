@@ -50,7 +50,7 @@
 - **🐢 Озвучення по складах** — слово вимовляється повільно, склад за складом, а потім цілком.
 - **Автоозвучення** нового слова (за бажанням) з повільною швидкістю мовлення за замовчуванням.
 - **Статистика прогресу** — за режимами («Який сьогодні день», «Повний тренажер», «Перелічення», «Тренування слуху», «Читаю вголос», «Числа на слух», «Фрази на слух», «Письмо» та всі разом): спроби й правильні відповіді сьогодні й по днях, важкі слова, часті плутанини, результати за рядами; експорт у CSV.
-- **Світла / темна тема**, адаптивний вигляд для телефонів і планшетів.
+- **Світла / темна тема** або «Як у системі», адаптивний вигляд для телефонів і планшетів.
 - **Зручна навігація** — системна кнопка «Назад» на Android повертає на крок назад, а не закриває застосунок; налаштування згруповано за режимами; залишок часу таймера видно в шапці.
 - **Голосова оцінка** — одне налаштування для всіх режимів; після помилки звучить правильне слово. У «Тесті на слух» можна дозволити один повтор слова.
 - **Робота офлайн** як встановлюваний PWA-застосунок (маніфест + іконки); усі налаштування (мова, голос, тема, таймер, категорія тощо) зберігаються локально на пристрої.
@@ -208,7 +208,7 @@ The app runs entirely in the browser — no installation, no backend, no account
 - **🐢 Speak by syllables** — the word is spoken slowly, syllable by syllable, then as a whole.
 - **Auto-speak** the new word (optional) with a slow speech speed by default.
 - **Progress stats** — by mode (What day is it today, Full trainer, Sequences, Listening practice, Reading aloud, Numbers by ear, Phrases by ear, Writing, and all together): tries and correct answers today and by day, difficult words, frequent confusions, results by series; CSV export.
-- **Light / dark theme**, responsive layout for phones and tablets.
+- **Light / dark theme** or “Same as system”, responsive layout for phones and tablets.
 - **Easy navigation** — the Android “Back” button goes one step back instead of closing the app; settings are grouped by mode; the timer's time left is shown in the header.
 - **Spoken verdict** — one setting for all modes; after a mistake the right word is spoken. The hearing test can allow one replay of each word.
 - **Works offline** as an installable PWA (manifest + icons); all settings (language, voice, theme, timer, category, etc.) are saved locally on the device.

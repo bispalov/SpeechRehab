@@ -34,6 +34,10 @@ const adb = c => execSync('adb shell ' + c).toString();
   await step('update check', `NATIVE.updCheck(true).then(()=>new Promise(r=>setTimeout(()=>r((document.querySelector('#apkMsg,#apkUpd')||{}).textContent||''),300)))`, null, 30000);
   await step('update dialog closes', `(NATIVE.back(),document.querySelector('#apkUpd')===null)`, v => v);
 
+  // тема «Як у системі»: нічний режим телефона вмикається й вимикається на ходу
+  await step('theme: as in system', "(()=>{themePref='auto';themeApply();return document.documentElement.dataset.theme})()", v => v === 'dark' || v === 'light');
+  for (const [m, want] of [['yes', 'dark'], ['no', 'light'], ['yes', 'dark']]) { adb('cmd uimode night ' + m); await sleep(3000);
+    await step('theme follows system: night ' + m, "[document.documentElement.dataset.theme,matchMedia('(prefers-color-scheme: dark)').matches]", v => v[0] === want) }
   await step('open settings', "(()=>{openSettings();return overlayOpen('settingsOverlay')})()", v => v === true); adb('input keyevent 4'); await sleep(1500);
   await step('Back closes settings, app stays', "[overlayOpen('settingsOverlay'),document.visibilityState]", v => v[0] === false && v[1] === 'visible');
   adb('input keyevent 4'); await sleep(2500);

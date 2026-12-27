@@ -1198,7 +1198,7 @@
         label, .checkbox-label, .sett-lbl { font-size: calc(17px * var(--ts, 1)); font-weight: 700; line-height: 1.3; }
         input[type="checkbox"], .checkbox-label input[type="checkbox"] { width: 28px; height: 28px; flex: 0 0 auto; accent-color: var(--option-btn-border); }
         select, button { border-width: 2px; border-radius: 14px; }
-        select, .lang-toggle-btn, .theme-toggle-btn { min-height: 52px; font-size: calc(19px * var(--ts, 1)); text-overflow: ellipsis; }
+        select, .lang-toggle-btn { min-height: 52px; font-size: calc(19px * var(--ts, 1)); text-overflow: ellipsis; }
         .bk-note, .step-note, .mode-desc, .ml-note, .help-body p, .help-body li, .wr-gnote { font-weight: 500; }
         .bk-note, .step-note, .step-progress, .mode-desc, .ph-open-s, .ser-lbl, .wr-gnote, .ml-note { color: var(--mute); opacity: 1; }
         /* Режимы: рамка своего цвета у каждого */
@@ -1350,8 +1350,12 @@
             <button class="lang-toggle-btn" id="langBtn" onclick="toggleLanguage()">🌐 EN</button>
         </div>
         <div class="control-group">
-            <label id="labelTheme">Theme:</label>
-            <button class="theme-toggle-btn" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
+            <label for="themeSelect" id="labelTheme">Theme:</label>
+            <select id="themeSelect" onchange="themeSet(this.value)">
+                <option value="dark" id="optThDark"></option>
+                <option value="light" id="optThLight"></option>
+                <option value="auto" id="optThAuto"></option>
+            </select>
         </div>
         <div class="control-group">
             <label for="txtSelect" id="labelTxt"></label>
@@ -1938,6 +1942,7 @@
             labelLang: "Interface Language:",
             labelTheme: "Theme:",
             themeLight: "☀️ Light",
+            themeAuto: "📱 Same as system",
             themeDark: "🌙 Dark",
             statCorrect: "✅ Correct:",
             statTotal: "📝 Total:",
@@ -1994,6 +1999,7 @@
             labelLang: "Мова інтерфейсу:",
             labelTheme: "Тема оформлення:",
             themeLight: "☀️ Світла",
+            themeAuto: "📱 Як у системі",
             themeDark: "🌙 Темна",
             statCorrect: "✅ Правильно:",
             statTotal: "📝 Всього:",
@@ -2050,6 +2056,7 @@
             labelLang: "Язык интерфейса:",
             labelTheme: "Тема оформления:",
             themeLight: "☀️ Светлая",
+            themeAuto: "📱 Как в системе",
             themeDark: "🌙 Темная",
             statCorrect: "✅ Правильно:",
             statTotal: "📝 Всего:",
@@ -2429,8 +2436,8 @@
         document.getElementById('labelLang').innerText = t.labelLang;
         document.getElementById('labelTheme').innerText = t.labelTheme;
         
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        document.getElementById('themeBtn').innerText = currentTheme === 'light' ? t.themeLight : t.themeDark;
+        [['optThDark', t.themeDark], ['optThLight', t.themeLight], ['optThAuto', t.themeAuto]].forEach(([id, x]) => { document.getElementById(id).textContent = x; });
+        document.getElementById('themeSelect').value = themePref;
         
         document.getElementById('statCorrectLabel').innerText = t.statCorrect;
         document.getElementById('statTotalLabel').innerText = t.statTotal;
@@ -2489,13 +2496,18 @@
         nextQuestion();
     }
 
-    function toggleTheme() {
-        const current = document.documentElement.getAttribute('data-theme');
-        const next = current === 'light' ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-theme', next);
+    // Тема: тёмная, светлая или «Как в системе» — следует за телефоном или компьютером и меняется сразу вместе с ним. Ключ app_theme
+    let themePref = 'dark';
+    const sysLight = () => { try { return matchMedia('(prefers-color-scheme: light)').matches; } catch (e) { return false; } };
+    function themeApply() { document.documentElement.setAttribute('data-theme', themePref === 'light' || (themePref === 'auto' && sysLight()) ? 'light' : 'dark'); }
+    function themeSet(v) {
+        themePref = ['dark', 'light', 'auto'].includes(v) ? v : 'dark';
+        themeApply();
         saveSettings();
         updateI18nUI();
     }
+    try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', themeApply); } catch (e) {}
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) themeApply(); });
 
     // Настройки и статистика открываются как модальные окна.
     let lastPointerDownTarget = null;
@@ -2535,7 +2547,7 @@
     function settSum(g) {
         const box = document.querySelector('#settingsPanel .sg[data-g="' + g + '"] .sg-b'); if (!box) return '';
         const val = id => { const e = document.getElementById(id); return e && e.selectedOptions[0] ? e.selectedOptions[0].textContent.trim() : ''; };
-        if (g === 'main') return [document.getElementById('langBtn').textContent.replace(/^\S+\s*/, ''), document.getElementById('themeBtn').textContent.replace(/^\S+\s*/, ''), val('txtSelect')].join(' · ');
+        if (g === 'main') return [document.getElementById('langBtn').textContent.replace(/^\S+\s*/, ''), val('themeSelect').replace(/^\S+\s*/, ''), val('txtSelect')].join(' · ');
         if (g === 'about') return ({ ru: 'версия ', uk: 'версія ', en: 'version ' }[currentLang] || '') + APP_VERSION;
         const parts = [...box.querySelectorAll('select')].slice(0, 2).map(e => e.selectedOptions[0] ? e.selectedOptions[0].textContent.trim() : '').filter(x => x && !/^\d+$/.test(x));
         const cb = [...box.querySelectorAll('input[type="checkbox"]')];
@@ -8747,7 +8759,7 @@
         if (window.NATIVE) NATIVE.about(box);   // лише в APK: версія й «Перевірити оновлення» (app/native.js)
     }
     // Номер версии приложения (совпадает с номером в sw.js) — виден внизу настроек
-    const APP_VERSION = 105;
+    const APP_VERSION = 106;
     function syncSettGroups() {
         let ver = document.getElementById('appVer');
         if (!ver) { ver = document.createElement('div'); ver.id = 'appVer'; ver.className = 'app-ver'; document.getElementById('settingsPanel').appendChild(ver); }
@@ -12322,7 +12334,7 @@ function fillFromHeard(){
 <ul>
 <li><b>Группы</b> — настройки разделены на группы: основные, 👆 управление и нажатия, 📅 какой сегодня день, слова (🧩 👂 ✍️ 📝), 🔤 Азбука и 🎤 подсказка, 🗣 Мои фразы, 🔢 Перечисления, 📖 Читаю вслух, 🔟 Числа на слух, 💬 Фразы на слух, 💾 данные, ℹ️ о приложении. Открыта одна группа; если открыть настройки из режима, сразу раскрывается его группа.</li>
 <li><b>Голосом говорить, правильно ли сказано</b> — одна настройка для всех режимов. После ошибки приложение называет правильное слово.</li>
-<li><b>Язык и тема</b> — русский, украинский, английский; светлая и тёмная тема. <b>Размер текста</b> — обычный, крупный или очень крупный; добавляется к размеру шрифта, выбранному в телефоне. Буквы клавиатуры меняет кнопка «Мельче / Крупнее» в самих режимах.</li>
+<li><b>Язык и тема</b> — русский, украинский, английский; тёмная, светлая тема или «Как в системе» (меняется вместе с темой телефона). <b>Размер текста</b> — обычный, крупный или очень крупный; добавляется к размеру шрифта, выбранному в телефоне. Буквы клавиатуры меняет кнопка «Мельче / Крупнее» в самих режимах.</li>
 <li><b>Количество вариантов</b> — 2, 3 или 4.</li>
 <li><b>Голос и скорость речи</b> — голос устройства и темп озвучивания.</li>
 <li><b>Мягкий режим</b> — неверные варианты гаснут, выбирать можно снова.</li>
@@ -12420,7 +12432,7 @@ function fillFromHeard(){
 <ul>
 <li><b>Групи</b> — налаштування поділено на групи: основні, 👆 керування й натискання, 📅 який сьогодні день, слова (🧩 👂 ✍️ 📝), 🔤 Абетка й 🎤 підказка, 🗣 Мої фрази, 🔢 Перелічення, 📖 Читаю вголос, 🔟 Числа на слух, 💬 Фрази на слух, 💾 дані, ℹ️ про застосунок. Відкрита одна група; якщо відкрити налаштування з режиму, одразу розкривається його група.</li>
 <li><b>Голосом казати, чи правильно сказано</b> — одне налаштування для всіх режимів. Після помилки застосунок називає правильне слово.</li>
-<li><b>Мова і тема</b> — російська, українська, англійська; світла й темна тема. <b>Розмір тексту</b> — звичайний, великий або дуже великий; додається до розміру шрифту, вибраного в телефоні. Літери клавіатури змінює кнопка «Дрібніше / Більше» в самих режимах.</li>
+<li><b>Мова і тема</b> — російська, українська, англійська; темна, світла тема або «Як у системі» (змінюється разом із темою телефона). <b>Розмір тексту</b> — звичайний, великий або дуже великий; додається до розміру шрифту, вибраного в телефоні. Літери клавіатури змінює кнопка «Дрібніше / Більше» в самих режимах.</li>
 <li><b>Кількість варіантів</b> — 2, 3 або 4.</li>
 <li><b>Голос і швидкість мовлення</b> — голос пристрою і темп озвучення.</li>
 <li><b>М’який режим</b> — неправильні варіанти гаснуть, вибирати можна знову.</li>
@@ -12518,7 +12530,7 @@ function fillFromHeard(){
 <ul>
 <li><b>Groups</b> — settings are split into groups: general, 👆 control and taps, 📅 what day is it today, words (🧩 👂 ✍️ 📝), 🔤 ABC and 🎤 suggestions, 🗣 My phrases, 🔢 Sequences, 📖 Reading aloud, 🔟 Numbers by ear, 💬 Phrases by ear, 💾 data, ℹ️ about the app. One group is open; when Settings are opened from a mode, that mode's group opens.</li>
 <li><b>Say aloud whether it was said correctly</b> — one setting for all modes. After a mistake the app says the right word.</li>
-<li><b>Language and theme</b> — Russian, Ukrainian, English; light and dark theme. <b>Text size</b> — normal, large or extra large; it is added to the font size set on the phone. Keyboard letters are changed by the “Smaller / Larger” button in the modes themselves.</li>
+<li><b>Language and theme</b> — Russian, Ukrainian, English; dark theme, light theme or “Same as system” (it changes together with the phone’s theme). <b>Text size</b> — normal, large or extra large; it is added to the font size set on the phone. Keyboard letters are changed by the “Smaller / Larger” button in the modes themselves.</li>
 <li><b>Number of options</b> — 2, 3 or 4.</li>
 <li><b>Voice and speech speed</b> — the device voice and speaking pace.</li>
 <li><b>Gentle mode</b> — wrong options fade out and you can choose again.</li>
@@ -13242,8 +13254,7 @@ function fillFromHeard(){
 
     function saveSettings() {
         localStorage.setItem('app_lang', currentLang);
-        const theme = document.documentElement.getAttribute('data-theme') || 'dark';
-        localStorage.setItem('app_theme', theme);
+        localStorage.setItem('app_theme', themePref);
         localStorage.setItem('app_options_count', optionsCount);
         localStorage.setItem('app_voice', document.getElementById('voiceSelect').value);
         localStorage.setItem('app_rate', document.getElementById('rateRange').value);
@@ -13266,7 +13277,8 @@ function fillFromHeard(){
 
     function loadSettings() {
         const savedTheme = localStorage.getItem('app_theme') || 'dark';
-        document.documentElement.setAttribute('data-theme', savedTheme);
+        themePref = ['light', 'auto'].includes(savedTheme) ? savedTheme : 'dark';
+        themeApply();
 
         const savedOptionsCount = localStorage.getItem('app_options_count');
         if (savedOptionsCount) {

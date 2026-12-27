@@ -45,7 +45,7 @@ with sync_playwright() as p:
     ok(pg.evaluate("getComputedStyle(document.documentElement).colorScheme") == 'dark', 'dark: system controls are dark too')
     for name, js in SCENES:
         pg.evaluate(js + ';0'); pg.wait_for_timeout(250); q = pg.evaluate(LIGHT); ok(not q, f'dark {name}: no light blocks ' + str(q))
-    pg.evaluate("closeHelp();toggleTheme()"); ok(pg.evaluate("getComputedStyle(document.documentElement).colorScheme") == 'light', 'theme switch: light')
+    pg.evaluate("closeHelp();themeSet('light')"); ok(pg.evaluate("getComputedStyle(document.documentElement).colorScheme") == 'light', 'theme switch: light')
     c.close()
     c, pg = page('light'); pg.evaluate("startMode('full')")
     for t, want in (('correct', ['rgb(212, 237, 218)', 'rgb(21, 87, 36)']), ('incorrect', ['rgb(248, 215, 218)', 'rgb(114, 28, 36)']), ('info', ['rgb(226, 227, 229)', 'rgb(56, 61, 65)'])):
