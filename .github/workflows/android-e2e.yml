@@ -45,6 +45,6 @@ jobs:
           # GitHub обрізає текст анотації (~4 КБ) — лише важливі рядки, частинами
           [ -f e2e.out ] && grep -E " OK | FAIL |DONE|FATAL|PAGEERROR|exit=" e2e.out | cut -c1-600 > e2e.short || true
           [ -f logcat.out ] && grep -iE "FATAL|crash|OutOfMemory|ANR|Error" logcat.out | tail -20 | cut -c1-300 > logcat.short || true
-          note() { local t="$1" f="$2" n=0; [ -s "$f" ] || return; split -C 3500 "$f" part_; for x in part_*; do n=$((n+1)); echo "::notice title=$t $n::$(sed 's/%/%25/g' "$x" | sed ':a;N;$!ba;s/\n/%0A/g')"; done; rm -f part_*; }
+          note() { local t="$1" f="$2" n=0; [ -s "$f" ] || return 0; split -C 3500 "$f" part_; for x in part_*; do n=$((n+1)); echo "::notice title=$t $n::$(sed 's/%/%25/g' "$x" | sed ':a;N;$!ba;s/\n/%0A/g')"; done; rm -f part_*; }
           note "e2e" e2e.short
           note "logcat" logcat.short
