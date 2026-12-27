@@ -10,7 +10,7 @@ adb logcat -c
 adb shell am start -n io.github.bispalov.speechrehab/.MainActivity
 sleep 15
 PID=$(adb shell pidof io.github.bispalov.speechrehab | tr -d '\r')
-SOCK=$(adb shell cat /proc/net/unix | grep -o "webview_devtools_remote_[0-9]*" | head -1)
+SOCK=webview_devtools_remote_$PID   # саме наш WebView: на робочому столі є ще й віджет пошуку Google
 echo "pid=$PID sock=$SOCK"
 adb forward tcp:9222 localabstract:${SOCK:-webview_devtools_remote_$PID}
 curl -s http://localhost:9222/json/version || true
