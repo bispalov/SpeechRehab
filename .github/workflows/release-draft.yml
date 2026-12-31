@@ -39,8 +39,9 @@ jobs:
           fi
           cat notes.md
           ID=$(jq -r --arg t "$TAG" '[.[]|select(.tag_name==$t and .draft)][0].id // empty' rel.json)
+          # tag_name обов'язковий: без нього GitHub замінює тег чернетки на «untagged-…», і APK не збирається
           if [ -n "$ID" ]; then
-            gh api -X PATCH "repos/$R/releases/$ID" -F body=@notes.md -f target_commitish=main >/dev/null
+            gh api -X PATCH "repos/$R/releases/$ID" -f tag_name="$TAG" -F body=@notes.md -f target_commitish=main >/dev/null
             echo "::notice::Чернетку $TAG оновлено"
           else
             gh api -X POST "repos/$R/releases" -f tag_name="$TAG" -f target_commitish=main -f name="SpeechRehab v.$V" -F draft=true -F body=@notes.md >/dev/null
