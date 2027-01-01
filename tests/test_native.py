@@ -187,6 +187,11 @@ with sync_playwright() as p:
     e2 = []; w = page(b, e2, native=False, path='web.html')
     ck('сайт: немає NATIVE і підмін', w.evaluate("!window.NATIVE&&!document.querySelector('.apkbox')&&!('_open' in ((window.webkitSpeechRecognition||function(){}).prototype||{}))"))
     ck('сайт: native.js без Capacitor нічого не змінює', page(b, e2, native=False).evaluate("!window.NATIVE&&/; wv\\)/.test(navigator.userAgent)"))
+    # на сайті замість «Оновлення» — «Це версія із сайту» з посиланням на APK; в APK цього рядка немає
+    SHOW = "settOpen();SETT.show('%s');!!document.querySelector('.sx [data-p=%s]')"
+    ck('сайт: рядок «версія із сайту», APK і копія даних', w.evaluate(SHOW % ('web', 'web')) and w.get_attribute('#webApk', 'href') == 'https://github.com/bispalov/SpeechRehab/releases/latest/download/SpeechRehab.apk')
+    ck('сайт: «Оновлення» немає', not w.evaluate("SETT.back();" + SHOW % ('upd', 'upd')))
+    ck('APK: рядка «версія із сайту» немає', not page(b, e2).evaluate(SHOW % ('web', 'web')))
     ck('без помилок JavaScript (сайт)', not e2, e2[:3])
     b.close()
 print(f'\n{sum(R)} / {len(R)} passed')
