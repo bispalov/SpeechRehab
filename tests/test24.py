@@ -3,7 +3,7 @@ import threading, http.server, functools, json, sys
 from playwright.sync_api import sync_playwright
 
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sr_site import make_root
+from sr_site import autoyes, sopen, sclose, setv, yes, make_root
 ROOT = make_root()
 H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
 class Q(http.server.ThreadingHTTPServer): pass
@@ -51,7 +51,7 @@ with sync_playwright() as p:
     ctx.add_init_script(MOCK); ctx.add_init_script(NOW)
     pg = ctx.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.on('dialog', lambda d: d.accept())
+    autoyes(pg)
     pg.goto(URL); pg.wait_for_timeout(300)
     ev = pg.evaluate
     def fresh(lang='ru', st=None, extra=''):
@@ -272,10 +272,8 @@ with sync_playwright() as p:
     ev("goHome()")
 
     # ===== настройки, справка, обучение, статистика
-    ev("openSettings(); settShow('day')"); pg.wait_for_timeout(150)
-    groups = ev("[...document.querySelectorAll('#settingsPanel .sg')].map(g=>g.dataset.g)")
-    ok(groups.index('day') == groups.index('touch') + 1, 'settings group after «Control and taps»: ' + str(groups[:4]))
-    ok(ev("document.querySelectorAll('#daySettBox select').length") == 5 and ev("document.querySelectorAll('#daySettBox input[type=checkbox]').length") == 18, 'settings: 5 lists, 18 checkboxes')
+    ev("settOpen('day')"); pg.wait_for_timeout(150)
+    ok(ev("document.querySelectorAll('#sett select').length") == 5 and ev("document.querySelectorAll('#sett input[type=checkbox]').length") == 18, 'settings: 5 lists, 18 checkboxes')
     ev("closeSettings(); localStorage.setItem('sr.day.set', JSON.stringify({q:{wday:0,date:0,month:0,year:0,part:0,season:0,rel:0,time:0,ev:0}}))")
     ok(ev("daySet().q.wday") == 1 and ev("dayCandidates()") == ['wday'], 'nothing chosen: still asks the day of the week')
     ok(ev("HELP_KEYS.length") == 50 and ev("HELP_KEYS[0]") == 'm_day' and ev("HELP_KEYS.includes('s_day')"), 'help keys')
@@ -337,7 +335,7 @@ with sync_playwright() as p:
                 ('summary', "dd.summary=true; dd.okN=3; dd.total=5; dd.hard={'Сегодня воскресенье.':1,'Сейчас ноябрь.':1}; dayRender()", '#dayScreen *'),
                 ('events', "dd.summary=false; dd.view='ev'; dd.msg='x'; dayRender()", '#dayScreen *'),
                 ('popup', "startMode('num'); stopModeRec(); dayPopShow('month')", '#dayPop *'),
-                ('settings', "dayPopClose(); openSettings(); settShow('day')", '#daySettBox *'),
+                ('settings', "dayPopClose(); settOpen('day')", '#sett *'),
             ]
             for name, js, sel in scenes:
                 p2.evaluate("document.documentElement.setAttribute('data-theme','dark');" + js); p2.wait_for_timeout(250)

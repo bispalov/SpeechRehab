@@ -2,7 +2,7 @@ import threading, http.server, functools, json, sys
 from playwright.sync_api import sync_playwright
 
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sr_site import make_root, serve, shots_dir
+from sr_site import autoyes, sopen, sclose, setv, yes, make_root, serve, shots_dir
 ROOT = make_root()
 H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
 class Q(http.server.ThreadingHTTPServer): pass
@@ -65,7 +65,7 @@ with sync_playwright() as p:
     ctx.add_init_script(MOCK); ctx.add_init_script(REC)
     pg = ctx.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.on('dialog', lambda d: d.accept())
+    autoyes(pg)
     pg.goto(URL); pg.wait_for_timeout(400)
     ev = pg.evaluate
     def fresh(lang='ru', extra=''):
@@ -79,9 +79,9 @@ with sync_playwright() as p:
     ok(order.index('read') == order.index('listen') + 1, 'card after listening: ' + str(order))
     ok(ev("document.getElementById('modeReadTitle').textContent") == '📖 Читаю вслух', 'ru title')
     ok('read' in ev("HOME_MODES") and ev("SCREEN_IDS.read") == 'readScreen', 'registered mode')
-    ev("openSettings(); settShow('read')"); pg.wait_for_timeout(200)
-    ok(ev("document.querySelectorAll('#rdSettBox select').length") == 5 and ev("document.querySelectorAll('#rdSettBox input[type=checkbox]').length") == 5, 'settings group: 5 selects + 5 checkboxes')
-    ok(ev("document.getElementById('sgt_read').textContent") == '📖 Читаю вслух', 'settings group title')
+    ev("settOpen('read')"); pg.wait_for_timeout(200)
+    ok(ev("document.querySelectorAll('#sett select').length") == 5 and ev("document.querySelectorAll('#sett input[type=checkbox]').length") == 5, 'settings group: 5 selects + 5 checkboxes')
+    ok(ev("SETT.page") == 'read' and 'Читаю вслух' in ev("document.querySelector('#sett .st-h').textContent"), 'settings group title')
     ev("closeSettings()")
     # ===== список
     ev("startMode('read')"); pg.wait_for_timeout(200)

@@ -2,7 +2,7 @@ import threading, http.server, functools, json, sys
 from playwright.sync_api import sync_playwright
 
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sr_site import make_root, serve, shots_dir
+from sr_site import autoyes, sopen, sclose, setv, yes, make_root, serve, shots_dir
 ROOT = make_root()
 H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
 class Q(http.server.ThreadingHTTPServer): pass
@@ -67,7 +67,7 @@ with sync_playwright() as p:
     ctx.add_init_script(MOCK); ctx.add_init_script(REC)
     pg = ctx.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.on('dialog', lambda d: d.accept())
+    autoyes(pg)
     pg.goto(URL); pg.wait_for_timeout(400)
     ev = pg.evaluate
     def fresh(lang='ru', st=None):
@@ -88,11 +88,11 @@ with sync_playwright() as p:
     order = ev("[...document.querySelectorAll('#modeSelect .mode-card[data-m]')].map(c=>c.dataset.m)")
     ok(order.index('num') == order.index('read') + 1, 'card after Reading aloud: ' + str(order))
     ok(ev("document.getElementById('modeNumTitle').textContent") == '🔟 Числа на слух', 'title')
-    ev("openSettings(); settShow('num')"); pg.wait_for_timeout(150)
-    ok(ev("document.querySelectorAll('#nmSettBox select').length") == 9 and ev("document.querySelectorAll('#nmSettBox input[type=checkbox]').length") == 5 and ev("document.querySelectorAll('#nmSettBox input[type=number]').length") == 2, 'settings: 9 selects, 5 checkboxes, from/to')
-    ok(ev("getComputedStyle(document.getElementById('nmSetCustom')).display") == 'none', 'custom range hidden by default')
+    ev("settOpen('num')"); pg.wait_for_timeout(150)
+    ok(ev("document.querySelectorAll('#sett select').length") == 9 and ev("document.querySelectorAll('#sett input[type=checkbox]').length") == 5 and ev("document.querySelectorAll('#sett input[type=number]').length") == 0, 'settings: 9 selects, 5 checkboxes, no from/to')
+    ok(ev("!document.getElementById('nmSetFrom')"), 'custom range hidden by default')
     ev("const s=document.getElementById('nmSetRange'); s.value='custom'; s.dispatchEvent(new Event('change'))")
-    ok(ev("getComputedStyle(document.getElementById('nmSetCustom')).display") != 'none', 'custom range shown when chosen')
+    ok(ev("document.querySelectorAll('#nmSetFrom,#nmSetTo').length") == 2, 'custom range shown when chosen')
     ev("closeSettings(); localStorage.setItem('sr.num.set', JSON.stringify({len:0}))")
     # ===== разбор услышанного
     cases = {'ru': [('13', 13), ('тринадцать', 13), ('Тринадцать.', 13), ('одиннадцать тринадцать', 11), ('двадцать один', 21), ('сто двадцать пять', 125), ('тысяча', 1000), ('автобус номер тринадцать', 13), ('девяносто девять', 99), ('ноль', 0), ('собака', None), ('две', 2)],
@@ -304,7 +304,7 @@ with sync_playwright() as p:
     # ===== вёрстка: 360/313/277/240 × ru/uk/en
     GEO = r"""(() => {
       const vw = document.documentElement.clientWidth, out = [];
-      document.querySelectorAll('#numScreen *, #nmSettBox *').forEach(e => {
+      document.querySelectorAll('#numScreen *, #sett *').forEach(e => {
         if (!e.offsetParent) return;
         const r = e.getBoundingClientRect();
         if (r.right > vw + 1 || r.left < -1) out.push('OUT ' + e.className + ' ' + Math.round(r.right));
@@ -332,7 +332,7 @@ with sync_playwright() as p:
               ('keysread', "nm.cur.phase='read'; nm.cur.need=1; nm.cur.res={ok:false, heardN:100}; nmRender()"),
               ('done', "nmSetChange('auto',0); nm.cur.phase='done'; nm.cur.res={ok:true}; nmRender()"),
               ('summary', "nm.summary=true; nm.i=20; nm.firstOk=13; nm.sessConf={'11 → 13':3,'14 → 40':2,'17 → 70':1,'19 → 90':1}; nmRender()"),
-              ('settings', "openSettings(); settShow('num'); const s=document.getElementById('nmSetRange'); s.value='custom'; s.dispatchEvent(new Event('change'))"),
+              ('settings', "settOpen('num'); const s=document.getElementById('nmSetRange'); s.value='custom'; s.dispatchEvent(new Event('change'))"),
             ]
             for name, js in scenes:
                 p2.evaluate(js); p2.wait_for_timeout(200)

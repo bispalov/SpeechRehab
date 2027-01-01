@@ -2,7 +2,7 @@ import threading, http.server, functools, json, sys
 from playwright.sync_api import sync_playwright
 
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sr_site import make_root, serve, shots_dir
+from sr_site import autoyes, sopen, sclose, setv, yes, make_root, serve, shots_dir
 ROOT = make_root()
 H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
 class Q(http.server.ThreadingHTTPServer): pass
@@ -56,19 +56,19 @@ with sync_playwright() as p:
 
 
     # --- группы настроек
-    ok(ev("document.querySelectorAll('#settingsPanel .sg').length") == 12, '12 settings groups')
+    sopen(pg); ok(ev("document.querySelectorAll('#sett .st-gr').length") == 7, '7 settings groups'); sclose(pg)
     ok(ev("!document.getElementById('setPhrVoice') && !document.getElementById('setSerVoice') && !document.getElementById('setPhrAuto')"), 'old split settings removed')
     ev("openSettings()")
-    ok(ev("document.querySelector('.sg.open').dataset.g") == 'main', 'main group open on start screen')
-    ok(ev("getComputedStyle(document.getElementById('optionsCountSelect')).display") != 'none' and not ev("document.getElementById('optionsCountSelect').offsetParent"), 'other groups collapsed')
-    ev("settToggle('ser')"); ok(ev("document.querySelectorAll('.sg.open').length") == 1 and ev("document.querySelector('.sg.open').dataset.g") == 'ser', 'one group at a time')
-    ok(ev("document.getElementById('sgt_abc').textContent").startswith('🔤 Азбука'), 'group titles localized')
+    ok(not ev("SETT.page"), 'list of groups on start screen')
+    ok(ev("document.querySelectorAll('#sett [aria-expanded=true]').length") == 0, 'all groups collapsed')
+    pg.click('#sett .st-gr[data-g=words]'); pg.click('#sett .st-gr[data-g=other]'); ok(ev("document.querySelectorAll('#sett [aria-expanded=true]').length") == 1 and ev("SETT.group") == 'other', 'one group at a time')
+    ok(ev("document.querySelector('#sett .st-sub').textContent").find('Азбука') > 0, 'group titles localized')
     # --- системная «Назад»: закрывает окно настроек, выход не происходит
     ok(ev("history.state && history.state.sr") == 1, 'guard state pushed when overlay open')
     ev("history.back()"); pg.wait_for_timeout(300)
-    ok(ev("document.getElementById('settingsOverlay').classList.contains('hidden')"), 'back closes settings')
+    ok(ev("document.getElementById('sett').classList.contains('hidden')"), 'back closes settings')
     ev("startMode('ser')"); pg.wait_for_timeout(200); ev("openSettings()")
-    ok(ev("document.querySelector('.sg.open').dataset.g") == 'ser', 'settings open group of current mode')
+    ok(ev("SETT.page") == 'ser', 'settings open page of current mode')
     ev("closeSettings(); serStart('days')"); pg.wait_for_timeout(200)
     ev("history.back()"); pg.wait_for_timeout(300)
     ok(ev("screenName") == 'ser' and ev("ser.view") == 'list', 'back: series task -> list')

@@ -67,7 +67,7 @@
 
 <img src="apk-qr.png" width="180" alt="QR-код посилання на APK">
 
-**Завантажити останню версію: https://github.com/bispalov/SpeechRehab/releases/latest/download/SpeechRehab.apk** (або наведіть камеру на QR-код). Відкрийте завантажений файл → дозвольте встановлення з браузера → «Встановити». Далі нові версії застосунок знаходить сам і пропонує встановити (⚙️ → «ℹ️ Про застосунок» → «🔄 Перевірити оновлення»). Потрібен Android 8 або новіший.
+**Завантажити останню версію: https://github.com/bispalov/SpeechRehab/releases/latest/download/SpeechRehab.apk** (або наведіть камеру на QR-код). Відкрийте завантажений файл → дозвольте встановлення з браузера → «Встановити». Далі нові версії застосунок знаходить сам і пропонує встановити (⚙️ → «Застосунок» → «Про застосунок» → «🔄 Перевірити оновлення»). Потрібен Android 8 або новіший.
 
 - Вимову у вправах перевіряє розпізнавання самого Android. Якщо коротке слово Android почув лише «наполовину», воно не губиться; поки людина не почала говорити, коротка тиша слухання не обриває. Щоб розпізнавання працювало без інтернету, завантажте мовний пакет у налаштуваннях голосового введення Google.
 - Дані APK і сайту — окремі: щоб перенести їх, збережіть копію даних у налаштуваннях на сайті й відкрийте її в APK.
@@ -88,7 +88,7 @@
 
 ### 🌐 Браузери
 
-Застосунок зроблено для **Chrome** (на Android — звичайний Chrome): там працює все. Під час першого відкриття в іншому браузері застосунок сам показує, чого там немає (перевіряються можливості браузера, а не його назва); що вміє поточний браузер, видно в ⚙️ → «ℹ️ Про застосунок».
+Застосунок зроблено для **Chrome** (на Android — звичайний Chrome): там працює все. Під час першого відкриття в іншому браузері застосунок сам показує, чого там немає (перевіряються можливості браузера, а не його назва); що вміє поточний браузер, видно в ⚙️ → «Застосунок» → «Про застосунок».
 
 | | Chrome (Android, ПК) | Samsung Internet | Safari (iPhone) | Firefox, Opera, Edge на телефоні |
 |---|---|---|---|---|
@@ -209,21 +209,22 @@ The app runs entirely in the browser — no installation, no backend, no account
 - **Auto-speak** the new word (optional) with a slow speech speed by default.
 - **Progress stats** — by mode (What day is it today, Full trainer, Sequences, Listening practice, Reading aloud, Numbers by ear, Phrases by ear, Writing, and all together): tries and correct answers today and by day, difficult words, frequent confusions, results by series; CSV export.
 - **Light / dark theme** or “Same as system”, responsive layout for phones and tablets.
-- **Easy navigation** — the Android “Back” button goes one step back instead of closing the app; settings are grouped by mode; the timer's time left is shown in the header.
+- **Easy navigation** — the Android “Back” button goes one step back instead of closing the app; settings are arranged in seven groups, and every item opens its own page; the timer's time left is shown in the header.
 - **Spoken verdict** — one setting for all modes; after a mistake the right word is spoken. The hearing test can allow one replay of each word.
 - **Works offline** as an installable PWA (manifest + icons); all settings (language, voice, theme, timer, category, etc.) are saved locally on the device.
 - **Hint when nothing happens for a while** (optional, 15–30 s) — in the trainer, listening, writing and sequences: first the needed button pulses, then a spoken hint, then a strong hint (next letter, first syllable).
 - **Step-by-step tutorial** — on first entering a mode the app offers to show how to practise: it highlights the needed buttons and explains briefly and aloud; repeat via ❓ inside the mode → “🎓 Tutorial”.
 - **When recognition returns nothing** (Chrome on Android sometimes does this with short words) — the app takes the interim recognition result, and if there is none it shows “The word could not be made out” and counts the attempt; the case goes into the “🔍 Rejected answers” log in the statistics (“📋 Copy for the developer”).
 - **Help ❓** — on the start screen all help as a table of contents (items open with a tap), inside a mode only about that mode, with an “📖 All help” button.
-- **Start screen** — the last used mode is marked “▶ Continue”, today's summary is shown under the title; modes you don't need now can be hidden in Settings; optionally the app opens the mode you finished in right on start.
-- **Data backup** — in Settings (the “💾 Data” group) all settings, your own words and phrases, voice recordings and statistics can be saved to one file and loaded on another phone or after reinstalling.
-- **👆 Control and taps** — in Settings: vibration and a low click on button taps (quiet or loud; no click while the microphone is on) and “Keep the screen on while the app is open”. Everything is off by default. Two-finger and double-tap zoom is turned off (the screen is not enlarged by accident); for larger text use the system font size.
+- **First set-up** — on the first launch the app asks for the language, text size and theme, and how many answer options to show; a data copy from another phone can be loaded on the first step.
+- **Start screen** — the last used mode is marked “▶ Continue”, today's summary is shown under the title; modes you don't need now can be hidden in ⚙️ → “Screen” → “Start screen”; optionally the app opens the mode you finished in right on start.
+- **Data backup** — in ⚙️ → “App” → “Data backup” all settings, your own words and phrases, voice recordings and statistics can be saved to one file and loaded on another phone or after reinstalling.
+- **👆 Taps** — in ⚙️ → “Control”: vibration and a low click on button taps (quiet or loud; no click while the microphone is on) and “Keep the screen on while the app is open”. Everything is off by default. Two-finger and double-tap zoom is turned off (the screen is not enlarged by accident); for larger text use the system font size.
 - **In-app browser hint** — if the link is opened inside Facebook, Instagram, Messenger, etc., a yellow bar appears at the top: the app cannot see your data there, so it is better to open it in Chrome (“Open in Chrome” on Android, or “Copy link”).
 
 ### 📱 Android app (APK)
 
-**Download the latest version: https://github.com/bispalov/SpeechRehab/releases/latest/download/SpeechRehab.apk** (QR code: [apk-qr.png](apk-qr.png)). Open the file → allow installing from the browser → “Install”. The app finds new versions itself (⚙️ → “ℹ️ About the app”). Pronunciation is checked with Android’s own speech recognition. Short words heard only as interim results are kept, and a short silence before the first word does not stop listening. The APK and the website keep separate data: save a data backup on the website and load it in the APK.
+**Download the latest version: https://github.com/bispalov/SpeechRehab/releases/latest/download/SpeechRehab.apk** (QR code: [apk-qr.png](apk-qr.png)). Open the file → allow installing from the browser → “Install”. The app finds new versions itself and shows a mark on ⚙️ (⚙️ → “App” → “Update”). Pronunciation is checked with Android’s own speech recognition. Short words heard only as interim results are kept, and a short silence before the first word does not stop listening. The APK and the website keep separate data: save a data backup on the website and load it in the APK.
 
 ### 🚀 Getting started
 
@@ -239,7 +240,7 @@ No build tools, servers, or dependencies are required — it is a set of static 
 
 ### 🌐 Browsers
 
-The app is made for **Chrome** (on Android — regular Chrome): everything works there. On first opening in another browser the app shows what is missing (it checks what the browser can do, not its name); what the current browser can do is shown in ⚙️ → “ℹ️ About the app”.
+The app is made for **Chrome** (on Android — regular Chrome): everything works there. On first opening in another browser the app shows what is missing (it checks what the browser can do, not its name); what the current browser can do is shown in ⚙️ → “App” → “About the app”.
 
 | | Chrome (Android, PC) | Samsung Internet | Safari (iPhone) | Firefox, Opera, Edge on phones |
 |---|---|---|---|---|

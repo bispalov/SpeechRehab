@@ -2,7 +2,7 @@ import threading, http.server, functools, json, sys
 from playwright.sync_api import sync_playwright
 
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sr_site import make_root, serve, shots_dir
+from sr_site import autoyes, sopen, sclose, setv, yes, make_root, serve, shots_dir
 ROOT = make_root()
 H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
 class Q(http.server.ThreadingHTTPServer): pass

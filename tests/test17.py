@@ -2,7 +2,7 @@ import threading, http.server, functools, json, sys
 from playwright.sync_api import sync_playwright
 
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sr_site import make_root, serve, shots_dir
+from sr_site import autoyes, sopen, sclose, setv, yes, make_root, serve, shots_dir
 ROOT = make_root()
 H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
 class Q(http.server.ThreadingHTTPServer): pass
@@ -61,21 +61,13 @@ with sync_playwright() as p:
         def typein(sel, txt):
             ev(f"document.querySelector({sel!r}).scrollIntoView({{block:'center'}})")
             pg.focus(sel); pg.keyboard.press('Control+A'); pg.keyboard.type(txt)
-        # таймер: поле → соседние элементы
-        ev("openSettings(); if (document.querySelector('.sg[data-g=\"main\"] .sg-h').getAttribute('aria-expanded')!=='true') settToggle('main')"); pg.wait_for_timeout(300)
-        for nxt, check in [('#restMinutes', "document.activeElement && document.activeElement.id==='restMinutes'"),
-                           ('label[for="resumeOnStart"]', "document.getElementById('resumeOnStart').checked"),
-                           ('#settingsClose', "document.getElementById('settingsOverlay').classList.contains('hidden') || getComputedStyle(document.getElementById('settingsOverlay')).display==='none'")]:
-            ev("document.getElementById('resumeOnStart').checked=false")
-            if not ev("!document.getElementById('settingsOverlay').classList.contains('hidden')"): ev("openSettings(); if (document.querySelector('.sg[data-g=\"main\"] .sg-h').getAttribute('aria-expanded')!=='true') settToggle('main')"); pg.wait_for_timeout(300)
-            typein('#playMinutes', '7')
-            realclick(nxt)
-            ok(ev(check), f'{tag}: after editing play minutes, first tap on {nxt} works')
-        ev("if (!document.getElementById('settingsOverlay').classList.contains('hidden')) closeSettings()")
-        ev("openSettings(); if (document.querySelector('.sg[data-g=\"main\"] .sg-h').getAttribute('aria-expanded')!=='true') settToggle('main')"); pg.wait_for_timeout(300)
-        typein('#restMinutes', '9'); realclick('.sg[data-g="train"] .sg-h')
-        ok(ev("document.querySelector('.sg[data-g=\"train\"] .sg-h').getAttribute('aria-expanded')") == 'true', f'{tag}: after editing rest minutes, group header opens on first tap')
-        ev("closeSettings()")
+        # таймер: «+» и соседние пункты срабатывают с первого касания
+        ev("settOpen('time')"); pg.wait_for_timeout(200)
+        m0 = ev("+document.getElementById('playMinutes').value"); realclick('#sett .st-rng button:last-child')
+        ok(ev("+document.getElementById('playMinutes').value") == m0 + 1 and ev("timerSecondsLeft") > m0 * 60, f'{tag}: «+» adds a minute of play')
+        realclick('label:has(#s_timerEnabled)'); ok(not ev("document.getElementById('timerEnabled').checked") and not ev("!!document.getElementById('s_playMinutes')"), f'{tag}: timer off hides the minutes')
+        realclick('label:has(#s_timerEnabled)'); ok(ev("document.getElementById('timerEnabled').checked && !!document.getElementById('s_playMinutes')"), f'{tag}: timer on shows them again')
+        realclick('#sett .st-h .x'); ok(ev("settIsOpen() && !SETT.page"), f'{tag}: «✕ Закрыть» on a page: back to the list at the first tap'); realclick('#sett .st-h .x'); ok(not ev("settIsOpen()"), f'{tag}: «✕ Закрыть» closes at the first tap')
         # мои фразы: поле → «Добавить»
         ev("goHome(); startMode('phr')"); pg.wait_for_timeout(300)
         n0 = ev("phr.list.length"); typein('#phrInput', 'проверка касания'); realclick('.ph-add')

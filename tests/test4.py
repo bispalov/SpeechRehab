@@ -2,7 +2,7 @@ import threading, http.server, functools, json, sys
 from playwright.sync_api import sync_playwright
 
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sr_site import make_root, serve, shots_dir
+from sr_site import autoyes, sopen, sclose, setv, yes, make_root, serve, shots_dir
 ROOT = make_root()
 H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
 class Q(http.server.ThreadingHTTPServer): pass
@@ -104,9 +104,9 @@ with sync_playwright() as p:
     txt = ev("document.getElementById('statsPanel').innerText")
     ok('Сегодня: 6' in txt or 'Сегодня: 7' in txt, 'All sums days: ' + txt.split('\n')[6][:60])
     # сброс только одного режима
-    pg.on('dialog', lambda d: d.accept())
+    autoyes(pg)
     ev("statsTab='wr'; renderStatsPanel()")
-    ev("[...document.querySelectorAll('#statsPanel button')].find(b=>b.textContent.includes('Сбросить')).click()")
+    ev("[...document.querySelectorAll('#statsPanel button')].find(b=>b.textContent.includes('Сбросить')).click()"); pg.wait_for_timeout(100)
     st = ev(ST)
     ok('wr' not in st['modes'] and 'full' in st['modes'], 'reset one mode only')
     ev("statsTab='all'; renderStatsPanel(); resetStats()")

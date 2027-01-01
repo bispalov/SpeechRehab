@@ -2,7 +2,7 @@ import threading, http.server, functools, json, sys
 from playwright.sync_api import sync_playwright
 
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sr_site import make_root, serve, shots_dir
+from sr_site import autoyes, sopen, sclose, setv, yes, make_root, serve, shots_dir
 ROOT = make_root()
 H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
 class Q(http.server.ThreadingHTTPServer): pass
@@ -170,11 +170,11 @@ with sync_playwright() as p:
     ev("localStorage.setItem('sr.ser.check','end'); serNewTask(); serRender(true)")
     ok(ev("ser.step") is None and ev(BTN) == '🎤 Говорить', 'end mode: normal button')
     # настройки
-    ev("openSettings(); settShow('ser')")
-    ok(ev("document.getElementById('labelSerCheck').innerText").startswith('🔢 Перечисления: когда'), 'setting label')
-    ev("document.getElementById('serCheckSelect').value='step'; extraSettingChanged('serCheck')")
+    ev("settOpen('ser')")
+    ok(ev("document.querySelector('label[for=s_serCheckSelect]').textContent") == 'Когда отмечать ответ', 'setting label')
+    ev("document.getElementById('s_serCheckSelect').value='step'; document.getElementById('s_serCheckSelect').dispatchEvent(new Event('change'))")
     ok(ev("serPref().check") == 'step', 'setting saved')
-    ok('По одному слову' in ev("document.getElementById('optSerCL').textContent"), 'setting option label')
+    ok('После каждого слова' in ev("document.getElementById('s_serCheckSelect').textContent"), 'setting option label')
     # ===== v57: служебные слова, формы слов, «туда и обратно» по ходу
     ev("serOpen(); serStart('days'); ser.dir='fwd'; ser.mode='whole'; serNewTask()")
     ok(ev("serEval(serTarget(), 'понедельник вторник среда четверг пятница суббота в воскресенье', null).allOk") is True, 'filler "в" ignored')

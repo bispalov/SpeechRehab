@@ -3,7 +3,7 @@ import threading, http.server, functools, json, sys
 from playwright.sync_api import sync_playwright
 
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sr_site import make_root
+from sr_site import autoyes, sopen, sclose, setv, yes, make_root
 ROOT = make_root()
 H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
 class Q(http.server.ThreadingHTTPServer): pass
@@ -63,7 +63,7 @@ with sync_playwright() as p:
     ctx.add_init_script(MOCK); ctx.add_init_script(REC)
     pg = ctx.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.on('dialog', lambda d: d.accept())
+    autoyes(pg)
     pg.goto(URL); pg.wait_for_timeout(400)
     ev = pg.evaluate
     def fresh(lang='ru', st=None):
@@ -88,9 +88,9 @@ with sync_playwright() as p:
     ok(order.index('fph') == order.index('num') + 1, 'card after Numbers by ear: ' + str(order))
     ok(ev("document.getElementById('modeFphTitle').textContent") == '💬 Фразы на слух', 'title ru')
     ok(ev("HOME_MODES.includes('fph') && STAT_TABS.includes('fph') && SETT_FOR.fph === 'fph'"), 'registered: home, stats tab, settings group')
-    ev("openSettings(); settShow('fph')"); pg.wait_for_timeout(150)
-    ok(ev("document.querySelectorAll('#fpSettBox select').length") == 9 and ev("document.querySelectorAll('#fpSettBox input[type=checkbox]').length") == 8, 'settings: 9 selects, 8 checkboxes')
-    ok(ev("document.getElementById('sgt_fph').textContent") == '💬 Фразы на слух', 'settings group title')
+    ev("settOpen('fph')"); pg.wait_for_timeout(150)
+    ok(ev("document.querySelectorAll('#sett select').length") == 9 and ev("document.querySelectorAll('#sett input[type=checkbox]').length") == 8, 'settings: 9 selects, 8 checkboxes')
+    ok(ev("document.querySelector('#sett .st-h').textContent").startswith('Фразы на слух'), 'settings group title')
     ev("closeSettings()")
     # ===== банк фраз
     for L in ('ru', 'uk', 'en'):
@@ -250,11 +250,11 @@ with sync_playwright() as p:
     c4 = b.new_context(viewport={'width': 360, 'height': 740}, accept_downloads=True)
     c4.route('**/*', lambda r: r.continue_() if r.request.url.startswith('http://127.0.0.1') else r.abort())
     c4.add_init_script(MOCK); c4.add_init_script(REC)
-    p4 = c4.new_page(); e4 = []; p4.on('pageerror', lambda e: e4.append(str(e))); p4.on('dialog', lambda d: d.accept())
+    p4 = c4.new_page(); e4 = []; p4.on('pageerror', lambda e: e4.append(str(e))); autoyes(p4)
     p4.goto(URL); p4.wait_for_timeout(300)
     p4.evaluate("localStorage.clear(); localStorage.setItem('app_lang','ru'); localStorage.setItem('sr.tour.offer','0'); localStorage.setItem('sr.fph.my.ru', JSON.stringify(['Пора пить чай']))"); p4.reload(); p4.wait_for_timeout(400)
     p4.evaluate("fpRecPut('Пора пить чай', new Blob([new Uint8Array([1,2,3,250,251,252,0,7])], {type:'audio/webm'})).then(()=>{ currentLang='uk'; return fpRecPut('Дай мені ложку', new Blob([new Uint8Array(3000)], {type:'audio/ogg'})); }).then(()=>{ currentLang='ru'; })"); p4.wait_for_timeout(200)
-    p4.evaluate("openSettings(); settShow('data')"); p4.wait_for_timeout(200)
+    p4.evaluate("settOpen('copy')"); p4.wait_for_timeout(200)
     with p4.expect_download() as dl: p4.evaluate("document.getElementById('bkSaveBtn').click()")
     path = TMP + dl.value.suggested_filename; dl.value.save_as(path)
     obj = json.load(open(path, encoding='utf-8'))
@@ -287,7 +287,7 @@ with sync_playwright() as p:
     p4.wait_for_timeout(700)
     ok(p4.evaluate("fpRecAll().then(a=>a.length)") == 0, 'backup with no recordings replaces them')
     # без записей сохранение работает как раньше
-    p4.evaluate("openSettings(); settShow('data')"); p4.wait_for_timeout(200)
+    p4.evaluate("settOpen('copy')"); p4.wait_for_timeout(200)
     with p4.expect_download() as dl: p4.evaluate("document.getElementById('bkSaveBtn').click()")
     p2_ = TMP + 'n.json'; dl.value.save_as(p2_)
     ok(json.load(open(p2_, encoding='utf-8')).get('voice') == [], 'no recordings: empty list')
@@ -305,7 +305,7 @@ with sync_playwright() as p:
     # ===== вёрстка: 360/313/277/240 × ru/uk/en
     GEO = r"""(() => {
       const vw = document.documentElement.clientWidth, out = [];
-      document.querySelectorAll('#fphScreen *, #fpSettBox *').forEach(e => {
+      document.querySelectorAll('#fphScreen *, #sett *').forEach(e => {
         if (!e.offsetParent) return;
         const r = e.getBoundingClientRect();
         if (r.right > vw + 1 || r.left < -1) out.push('OUT ' + e.className + ' ' + Math.round(r.right));
@@ -337,7 +337,7 @@ with sync_playwright() as p:
               ('tap', "fpSetChange('tap',1); fpNext(); fpStop(); fpRender()"),
               ('summary', "fp.summary=true; fp.i=20; fp.firstOk=13; fp.sessConf={'ложку → ножку':3,'одиннадцать → тринадцать':2,'пить → петь':1}; fpRender()"),
               ('list', "fp.summary=false; fpSetChange('tap',0); fp.view='list'; fp.msg='Такая фраза уже есть.'; fpRender()"),
-              ('settings', "openSettings(); settShow('fph')"),
+              ('settings', "settOpen('fph')"),
             ]
             for name, js in scenes:
                 p2.evaluate(js); p2.wait_for_timeout(250)

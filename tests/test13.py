@@ -2,7 +2,7 @@ import threading, http.server, functools, json, sys
 from playwright.sync_api import sync_playwright
 
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sr_site import make_root, serve, shots_dir
+from sr_site import autoyes, sopen, sclose, setv, yes, make_root, serve, shots_dir
 ROOT = make_root()
 H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
 class Q(http.server.ThreadingHTTPServer): pass
@@ -108,7 +108,7 @@ with sync_playwright() as p:
     pg.go_back(); pg.wait_for_timeout(300)
     ok(ev("overlayOpen('helpOverlay')") is False and ev("screenName") == 'abc', 'Back closes help, stays in mode')
     # смена языка при открытой справке режима
-    ev("openHelp(); toggleLanguage()"); pg.wait_for_timeout(100)
+    ev("openHelp(); setLang({uk:'ru',ru:'en',en:'uk'}[currentLang])"); pg.wait_for_timeout(100)
     ok(ev("document.getElementById('helpTitle').innerText").startswith('❓ Help: ') or ev("document.getElementById('helpTitle').innerText").startswith('❓ Довідка: '), 'language change keeps mode view: ' + ev("document.getElementById('helpTitle').innerText"))
     ev("closeHelp()")
     # вёрстка

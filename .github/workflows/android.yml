@@ -9,7 +9,7 @@ name: Android APK
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'accents.js', 'dict-en.js', 'dict-ru.js', 'dict-uk.js', 'extra-dict.json', 'lex/**', 'app/**', '.github/workflows/android.yml']
+    paths: ['index.html', 'sett.js', 'accents.js', 'dict-en.js', 'dict-ru.js', 'dict-uk.js', 'extra-dict.json', 'lex/**', 'app/**', '.github/workflows/android.yml']
   release:
     types: [published]
   workflow_dispatch:

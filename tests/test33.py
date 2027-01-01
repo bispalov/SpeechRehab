@@ -3,7 +3,7 @@
 по умолчанию тёмная, прежний выбор сохранён; три языка; ширина 240."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sr_site import make_root, serve
+from sr_site import autoyes, sopen, sclose, setv, yes, make_root, serve
 srv, URL = serve(make_root())
 from playwright.sync_api import sync_playwright
 OK = FAIL = 0; errs = []
@@ -12,8 +12,8 @@ def check(n, c, x=''):
     if c: OK += 1; print('PASS', n)
     else: FAIL += 1; print('FAIL', n, x)
 TH = "document.documentElement.getAttribute('data-theme')"
-SEL = '#themeSelect'
-OPEN = "openSettings();settShow('main')"
+SEL = '#stTheme'
+OPEN = "settOpen('view')"
 NAMES = {'ru': 'Как в системе', 'uk': 'Як у системі', 'en': 'Same as system'}
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -33,15 +33,15 @@ with sync_playwright() as p:
     # выбор в настройках, цвета, перезапуск
     for lang in NAMES:
         c, pg = page('light', 'dark', lang, 240); pg.evaluate(OPEN); pg.wait_for_timeout(250)
-        o = pg.evaluate("[...document.querySelector('" + SEL + "').options].map(o=>[o.value,o.text])")
+        o = pg.evaluate("[...document.querySelectorAll('" + SEL + " button')].map(o=>[o.dataset.v,o.textContent])")
         check(f'{lang}: dark, light, as in system', [x[0] for x in o] == ['dark', 'light', 'auto'] and NAMES[lang] in o[2][1], o)
-        pg.select_option(SEL, 'auto'); pg.wait_for_timeout(500)
+        pg.click(SEL + ' [data-v=auto]'); pg.wait_for_timeout(500)
         check(f'{lang}: applied at once', pg.evaluate(TH) == 'light' and pg.evaluate("getComputedStyle(document.body).backgroundColor") == 'rgb(209, 203, 189)')
         check(f'{lang}: 240 px, no sideways scroll', pg.evaluate('document.documentElement.scrollWidth<=innerWidth'))
         pg.reload(); pg.wait_for_timeout(400); check(f'{lang}: kept after restart', pg.evaluate(TH) == 'light' and pg.evaluate("localStorage.getItem('app_theme')") == 'auto', pg.evaluate("localStorage.getItem('app_theme')"))
         pg.emulate_media(color_scheme='dark'); pg.wait_for_timeout(500)
         check(f'{lang}: phone turned dark', pg.evaluate(TH) == 'dark' and pg.evaluate("getComputedStyle(document.body).backgroundColor") == 'rgb(18, 24, 31)', pg.evaluate("getComputedStyle(document.body).backgroundColor"))
-        pg.evaluate(OPEN); pg.wait_for_timeout(250); check(f'{lang}: settings show the choice', pg.evaluate("document.querySelector('" + SEL + "').value") == 'auto')
-        pg.select_option(SEL, 'light'); pg.wait_for_timeout(200); check(f'{lang}: back to light', pg.evaluate(TH) == 'light' and pg.evaluate("localStorage.getItem('app_theme')") == 'light'); c.close()
+        pg.evaluate(OPEN); pg.wait_for_timeout(250); check(f'{lang}: settings show the choice', pg.evaluate("document.querySelector('" + SEL + " .sel').dataset.v") == 'auto')
+        pg.click(SEL + ' [data-v=light]'); pg.wait_for_timeout(200); check(f'{lang}: back to light', pg.evaluate(TH) == 'light' and pg.evaluate("localStorage.getItem('app_theme')") == 'light'); c.close()
     check('no page errors', not errs, errs[:3]); b.close()
 print(f'{OK} / {OK + FAIL} passed'); sys.exit(1 if FAIL else 0)

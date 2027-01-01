@@ -2,7 +2,7 @@ import threading, http.server, functools, json, sys
 from playwright.sync_api import sync_playwright
 
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sr_site import make_root, serve, shots_dir
+from sr_site import autoyes, sopen, sclose, setv, yes, make_root, serve, shots_dir
 ROOT = make_root()
 H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
 class Q(http.server.ThreadingHTTPServer): pass
@@ -59,9 +59,9 @@ with sync_playwright() as p:
     ok(ev("localStorage.getItem('sr.lastScr')") == 'ser', 'last screen remembered')
     restart(); ok(ev("screenName") == 'select', 'off: start screen after restart')
     # включено
-    ev("openSettings(); settShow('main')")
-    ok(ev("document.getElementById('labelResume').textContent") == 'При запуске открывать режим, в котором закончили' and ev("document.getElementById('resumeOnStart').checked") is False, 'setting shown, off by default')
-    ev("document.getElementById('resumeOnStart').click()"); ok(ev("localStorage.getItem('sr.resume')") == '1', 'setting saved')
+    ev("settOpen('home')")
+    ok(ev("document.querySelector('#s_resumeOnStart').closest('label').textContent").startswith('Открывать последний режим') and ev("document.getElementById('resumeOnStart').checked") is False, 'setting shown, off by default')
+    ev("document.getElementById('s_resumeOnStart').click()"); ok(ev("localStorage.getItem('sr.resume')") == '1', 'setting saved')
     ev("closeSettings()")
     for m in ['full', 'ser', 'listen', 'wr', 'quiz', 'abc', 'hear', 'phr']:
         ev(f"goHome(); startMode('{m}')"); pg.wait_for_timeout(250)
@@ -106,10 +106,10 @@ with sync_playwright() as p:
     for lang in ['ru', 'uk', 'en']:
         pg.set_viewport_size({'width': 277, 'height': 600})
         ev(f"localStorage.setItem('app_lang','{lang}'); localStorage.setItem('sr.resume','0')"); restart()
-        ev("openSettings(); settShow('main')"); pg.wait_for_timeout(100)
-        over = ev("[...document.querySelectorAll('#settingsPanel *')].filter(e=>e.offsetParent && e.getBoundingClientRect().right > innerWidth + 1).length")
+        ev("settOpen('home')"); pg.wait_for_timeout(100)
+        over = ev("[...document.querySelectorAll('#sett *')].filter(e=>e.offsetParent && e.getBoundingClientRect().right > innerWidth + 1).length")
         ok(over == 0 and ev("document.documentElement.scrollWidth") <= 277, f'main group fits 277 px [{lang}]')
-        ok(len(ev("document.getElementById('labelResume').textContent")) > 10, f'label text [{lang}]')
+        ok(len(ev("document.querySelector('#s_resumeOnStart').closest('label').textContent")) > 10, f'label text [{lang}]')
         ev("closeSettings()")
     ok(not errs, 'no page errors: ' + '; '.join(errs))
     b.close()

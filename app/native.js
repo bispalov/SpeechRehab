@@ -2,7 +2,7 @@
    Код сайту викликає звичайні веб-API; тих, яких у WebView Android немає, підміняємо модулем SpeechRehabNativePlugin:
    1) SpeechRecognition — розпізнавання мовлення самого Android;   2) speechSynthesis — системний голос;
    3) <a download>, navigator.share, буфер обміну, wakeLock, window.open, window.print;
-   4) NATIVE.about / back / updCheck — версія, кнопка «Назад», оновлення з GitHub.
+   4) NATIVE.back — кнопка «Назад»; NATIVE.upd — оновлення з GitHub (сторінка «Застосунок → Оновлення» у sett.js).
    Файл однаковий у SeeSay, Govorim, SpeechRehab і MyVoice; відрізняється лише блок CFG. */
 (function () {
   const C = window.Capacitor; if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
@@ -10,8 +10,7 @@
   const CFG = {
     name: 'SpeechRehab', repo: 'SpeechRehab',
     lang: () => localStorage.getItem('app_lang') || currentLang,
-    back: () => { if (!navDepth() && !TOUR.active && !TOUR.offer) return false; if (history.state && history.state.sr) history.back(); else appBack(); return true },
-    busy: () => navDepth() || TOUR.active || TOUR.offer   // оновлення пропонуємо лише на головному екрані
+    back: () => { if (!navDepth() && !TOUR.active && !TOUR.offer) return false; if (history.state && history.state.sr) history.back(); else appBack(); return true }
   };
   const reg = n => (C.registerPlugin ? C.registerPlugin(n) : C.Plugins[n]);
   const TTS = reg('TextToSpeech'), SC = reg(CFG.name + 'Native');
@@ -225,90 +224,83 @@
 
   // ================= оновлення, «Про застосунок», «Назад» =================
   const TX = {
-    uk: { tvOff: 'Режим для телевізора на цьому телефоні не спрацював. Субтитри працюють звичайним способом.', noSr: 'У телефоні немає розпізнавання мовлення. Встановіть або увімкніть застосунок «Google» чи «Speech Services by Google».', saveErr: 'Не вдалося зберегти файл.', sysVoice: 'Голос телефону',
-      app: 'Застосунок для Android, версія {n}. Нові версії він знаходить на GitHub і пропонує встановити.', check: '🔄 Перевірити оновлення', auto: 'Перевіряти оновлення під час запуску', checking: 'Перевіряю…', none: 'У вас найновіша версія ({n}).', building: 'Версія {n} ще збирається — спробуйте за кілька хвилин.', err: 'Не вдалося перевірити чи завантажити оновлення. Перевірте інтернет.',
-      t: 'Оновлення', nw: 'Доступна версія {n} (у вас — {me}).', size: 'Розмір ≈{mb} МБ. Ваші налаштування й дані збережуться.', go: '⬇️ Оновити', later: 'Пізніше', skip: 'Пропустити цю версію', perm: 'Android просить один раз дозволити встановлення оновлень із цього застосунку. Натисніть кнопку, увімкніть «Дозволити з цього джерела» й поверніться назад.', permGo: '⚙️ Дозволити', dl: 'Завантаження…', ready: 'Завантажено. Натисніть «Встановити» у вікні Android.', again: '📦 Встановити', close: 'Закрити' },
-    ru: { tvOff: 'Режим для телевизора на этом телефоне не сработал. Субтитры работают обычным способом.', noSr: 'В телефоне нет распознавания речи. Установите или включите приложение «Google» или «Speech Services by Google».', saveErr: 'Не удалось сохранить файл.', sysVoice: 'Голос телефона',
-      app: 'Приложение для Android, версия {n}. Новые версии оно находит на GitHub и предлагает установить.', check: '🔄 Проверить обновления', auto: 'Проверять обновления при запуске', checking: 'Проверяю…', none: 'У вас самая новая версия ({n}).', building: 'Версия {n} ещё собирается — попробуйте через несколько минут.', err: 'Не удалось проверить или загрузить обновление. Проверьте интернет.',
-      t: 'Обновление', nw: 'Доступна версия {n} (у вас — {me}).', size: 'Размер ≈{mb} МБ. Ваши настройки и данные сохранятся.', go: '⬇️ Обновить', later: 'Позже', skip: 'Пропустить эту версию', perm: 'Android просит один раз разрешить установку обновлений из этого приложения. Нажмите кнопку, включите «Разрешить из этого источника» и вернитесь назад.', permGo: '⚙️ Разрешить', dl: 'Загрузка…', ready: 'Загружено. Нажмите «Установить» в окне Android.', again: '📦 Установить', close: 'Закрыть' },
-    en: { tvOff: 'TV mode did not work on this phone. Captions continue in the usual way.', noSr: 'This phone has no speech recognition. Install or turn on the “Google” app or “Speech Services by Google”.', saveErr: 'Could not save the file.', sysVoice: 'Phone voice',
-      app: 'Android app, version {n}. It finds new versions on GitHub and offers to install them.', check: '🔄 Check for updates', auto: 'Check for updates at start', checking: 'Checking…', none: 'You have the latest version ({n}).', building: 'Version {n} is still being built — try again in a few minutes.', err: 'Could not check or download the update. Check the internet.',
-      t: 'Update', nw: 'Version {n} is available (you have {me}).', size: 'Size ≈{mb} MB. Your settings and data are kept.', go: '⬇️ Update', later: 'Later', skip: 'Skip this version', perm: 'Android asks once to allow installing updates from this app. Tap the button, turn on “Allow from this source” and come back.', permGo: '⚙️ Allow', dl: 'Downloading…', ready: 'Downloaded. Tap “Install” in the Android window.', again: '📦 Install', close: 'Close' }
+    uk: { tvOff: 'Режим для телевізора на цьому телефоні не спрацював. Субтитри працюють звичайним способом.', noSr: 'У телефоні немає розпізнавання мовлення. Встановіть або увімкніть застосунок «Google» чи «Speech Services by Google».', saveErr: 'Не вдалося зберегти файл.', sysVoice: 'Голос телефону' },
+    ru: { tvOff: 'Режим для телевизора на этом телефоне не сработал. Субтитры работают обычным способом.', noSr: 'В телефоне нет распознавания речи. Установите или включите приложение «Google» или «Speech Services by Google».', saveErr: 'Не удалось сохранить файл.', sysVoice: 'Голос телефона' },
+    en: { tvOff: 'TV mode did not work on this phone. Captions continue in the usual way.', noSr: 'This phone has no speech recognition. Install or turn on the “Google” app or “Speech Services by Google”.', saveErr: 'Could not save the file.', sysVoice: 'Phone voice' }
   };
   const L = () => { let l = ''; try { l = CFG.lang() } catch (_) {} return TX[l] ? l : 'uk' };
   const T = (k, p) => { let s = TX[L()][k]; for (const x in p || {}) s = s.replace('{' + x + '}', p[x]); return s };
-  const ls = { get(k, d) { try { const v = localStorage.getItem('apk.' + k); return v === null ? d : JSON.parse(v) } catch (_) { return d } }, set(k, v) { try { localStorage.setItem('apk.' + k, JSON.stringify(v)) } catch (_) {} } };
   const el = (t, txt, on, cls) => { const e = document.createElement(t); if (txt != null) e.textContent = txt; if (on) e.addEventListener('click', on); if (cls) e.className = cls; return e };
   const css = () => { if (document.getElementById('apkCss')) return; const s = el('style', `
-#apkMsg{position:fixed;left:12px;right:12px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:2147483647;background:#1E293B;color:#EEF2F5;border:2px solid #3B82F6;border-radius:14px;padding:14px;font:600 18px/1.35 system-ui,Roboto,sans-serif;text-align:center}
-#apkUpd{position:fixed!important;inset:0!important;z-index:2147483646!important;display:block!important;box-sizing:border-box;max-width:none!important;max-height:none!important;width:auto!important;height:auto!important;margin:0!important;transform:none!important;border:0!important;border-radius:0!important;overflow:auto;background:#12181F!important;color:#EEF2F5!important;padding:20px 16px 32px!important;font:600 19px/1.4 system-ui,Roboto,sans-serif;text-align:left}
-#apkUpd h2{margin:0 0 12px;font-size:24px;color:#EEF2F5}#apkUpd p{margin:0 0 12px;color:#EEF2F5}#apkUpd .n{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:400;font-size:17px;background:#1E293B;border-radius:12px;padding:12px;margin:0 0 12px;color:#EEF2F5}
-#apkUpd .bar{height:14px;border-radius:7px;background:#334155;overflow:hidden;margin:0 0 12px}#apkUpd .bar i{display:block;height:100%;width:0;background:#3B82F6}
-#apkUpd button{display:block;box-sizing:border-box;width:100%;min-width:0;min-height:58px;margin:0 0 12px;padding:10px 14px;border:2px solid #64748B;border-radius:14px;background:#1E293B;color:#EEF2F5;font:700 19px/1.25 system-ui,Roboto,sans-serif;text-align:center}#apkUpd button.go{border-color:#3B82F6;background:#1E3A8A}#apkUpd button:disabled{opacity:.5}
-.apkbox{margin:14px 0;padding:12px 0;border-top:1px solid rgba(128,140,155,.5)}.apkbox p{margin:0 0 10px;font-size:17px;line-height:1.4}.apkbox button{display:block;box-sizing:border-box;width:100%;min-height:54px;margin:0 0 10px;padding:8px 12px;border:2px solid #3B82F6;border-radius:12px;background:transparent;color:inherit;font:700 18px/1.25 system-ui,Roboto,sans-serif}
-.apkbox label{display:flex!important;align-items:center;gap:12px;min-height:48px;font-size:17px}.apkbox input{width:26px;height:26px;min-width:26px;flex:none;margin:0}`); s.id = 'apkCss'; document.head.append(s) };
+#apkMsg{position:fixed;left:12px;right:12px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:2147483647;background:#1E293B;color:#EEF2F5;border:2px solid #3B82F6;border-radius:14px;padding:14px;font:600 18px/1.35 system-ui,Roboto,sans-serif;text-align:center}`); s.id = 'apkCss'; document.head.append(s) };
   let msgT; function say(t, ms) { const f = () => { css(); let d = document.getElementById('apkMsg'); if (!d) { d = el('div'); d.id = 'apkMsg'; d.setAttribute('role', 'status'); document.body.append(d) } d.textContent = t; clearTimeout(msgT); msgT = later(() => d.remove(), ms || 3500) }; if (document.body) f(); else addEventListener('DOMContentLoaded', f) }
 
-  let busy = false;
-  const closeUpd = () => { const d = document.getElementById('apkUpd'); if (d) d.remove(); return !!d };
-  async function updCheck(manual) {
-    if (busy) return; const now = Date.now(); if (!manual && now - ls.get('updAt', 0) < 12 * 3600e3) return;
-    busy = true; if (manual) say(T('checking'), 15000);
-    try {
-      const me = (await SC.getInfo()).versionCode | 0;
-      const r = await fetch('https://api.github.com/repos/bispalov/' + CFG.repo + '/releases/latest', { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status);
-      const j = await r.json(), n = parseInt((String(j.tag_name || '').match(/(\d+)$/) || [])[1]) || 0;
-      const a = (j.assets || []).find(x => x.name === CFG.name + '-v' + n + '.apk'); ls.set('updAt', now);
-      if (n > me && a) { const m = document.getElementById('apkMsg'); if (m) m.remove(); if (manual || ls.get('updSkip', 0) !== n) offer(n, me, a, String(j.body || ''), manual ? 99 : 0) }
-      else if (manual) say(n > me ? T('building', { n }) : T('none', { n: me }), 5000);
-    } catch (_) { if (manual) say(T('err'), 5000) }
-    busy = false;
-  }
-  // Сама перевірка не перекриває відкрите вікно, розмову чи «Допомогу» — чекає, поки екран звільниться
-  const inUse = () => { try { return !!srCur || synth.speaking || document.hidden || !!CFG.busy() } catch (_) { return false } };
-  function offer(n, me, a, notes, k) {
-    if (k < 99 && inUse()) { if (k < 40) later(() => offer(n, me, a, notes, k + 1), 15000); return }
-    closeUpd(); css(); const d = el('div', null, null, 'modal'); d.id = 'apkUpd'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
-    d.append(el('h2', '🔄 ' + T('t')), el('p', T('nw', { n, me })));
-    const nt = notes.replace(/\r/g, '').trim(); if (nt) d.append(el('div', nt.length > 900 ? nt.slice(0, 900) + '…' : nt, null, 'n'));
-    d.append(el('p', T('size', { mb: Math.max(1, Math.round(a.size / 1048576)) })));
-    const st = el('div'), row = el('div'); const go = el('button', T('go'), () => runUpd(a, st, row), 'go'); go.id = 'apkGo';
-    row.append(go, el('button', T('later'), closeUpd), el('button', T('skip'), () => { ls.set('updSkip', n); closeUpd() })); d.append(st, row); document.body.append(d);
-  }
-  async function runUpd(a, st, row) {
-    if (!(await SC.canInstall()).allowed) {
-      st.replaceChildren(el('p', T('perm')));
-      row.replaceChildren(el('button', T('permGo'), () => { SC.openInstallSettings(); document.addEventListener('visibilitychange', function f() { if (!document.hidden) { document.removeEventListener('visibilitychange', f); later(() => { if (row.isConnected) runUpd(a, st, row) }, 400) } }) }, 'go'), el('button', T('later'), closeUpd)); return;
+  /* ==== 🔄 Оновлення: цей блок однаковий у SeeColor, SeeSay, Govorim, MyVoice і SpeechRehab ====
+     Нова версія = новий реліз vN на GitHub з файлом <Назва>-vN.apk. Сам застосунок нічого не відкриває: значок 🔄 на ⚙️ і рядок у
+     «Застосунок → Оновлення» (sett.js). Android мовчки встановлювати не дозволяє; дозвіл «з цього джерела» питає один раз. */
+  function updInit(P, repo, lang, auto0) {
+    const X = {
+      uk: { nw: 'Нова версія {n}', you: 'У вас версія {me}. Розмір ≈{mb} МБ.', news: 'Що нового', keep: 'Ваші налаштування й дані збережуться.', go: '⬇️ Оновити', later: 'Пізніше', skip: 'Пропустити цю версію', skipped: 'Версію {n} пропущено', chk: 'Перевірка', auto: 'Перевіряти під час запуску', autoN: 'Не частіше ніж раз на 12 годин', now: '🔄 Перевірити зараз', checking: 'Перевіряю…', me: 'У вас версія {me}', none: 'У вас найновіша версія ({me}).', building: 'Версія {n} ще збирається. Спробуйте за кілька хвилин.', err: 'Не вдалося перевірити чи завантажити оновлення. Перевірте інтернет.', perm: 'Android просить один раз дозволити встановлення оновлень із цього застосунку. Натисніть кнопку, увімкніть «Дозволити з цього джерела» й поверніться назад.', permGo: '⚙️ Дозволити', dl: 'Завантаження', ready: 'Завантажено. Натисніть «Встановити» у вікні Android.', again: '📦 Встановити' },
+      ru: { nw: 'Новая версия {n}', you: 'У вас версия {me}. Размер ≈{mb} МБ.', news: 'Что нового', keep: 'Ваши настройки и данные сохранятся.', go: '⬇️ Обновить', later: 'Позже', skip: 'Пропустить эту версию', skipped: 'Версия {n} пропущена', chk: 'Проверка', auto: 'Проверять при запуске', autoN: 'Не чаще раза в 12 часов', now: '🔄 Проверить сейчас', checking: 'Проверяю…', me: 'У вас версия {me}', none: 'У вас самая новая версия ({me}).', building: 'Версия {n} ещё собирается. Попробуйте через несколько минут.', err: 'Не удалось проверить или загрузить обновление. Проверьте интернет.', perm: 'Android просит один раз разрешить установку обновлений из этого приложения. Нажмите кнопку, включите «Разрешить из этого источника» и вернитесь назад.', permGo: '⚙️ Разрешить', dl: 'Загрузка', ready: 'Загружено. Нажмите «Установить» в окне Android.', again: '📦 Установить' },
+      en: { nw: 'New version {n}', you: 'You have version {me}. Size ≈{mb} MB.', news: 'What is new', keep: 'Your settings and data are kept.', go: '⬇️ Update', later: 'Later', skip: 'Skip this version', skipped: 'Version {n} skipped', chk: 'Checking', auto: 'Check at start', autoN: 'At most once in 12 hours', now: '🔄 Check now', checking: 'Checking…', me: 'You have version {me}', none: 'You have the latest version ({me}).', building: 'Version {n} is still being built. Try again in a few minutes.', err: 'Could not check or download the update. Check the internet.', perm: 'Android asks once to allow installing updates from this app. Tap the button, turn on “Allow from this source” and come back.', permGo: '⚙️ Allow', dl: 'Downloading', ready: 'Downloaded. Tap “Install” in the Android window.', again: '📦 Install' }
+    };
+    const T = (k, o) => { let s = (X[lang()] || X.uk)[k]; for (const q in o || {}) s = s.replace('{' + q + '}', o[q]); return s };
+    const ls = { get(k, d) { try { const v = localStorage.getItem('apk.' + k); return v === null ? d : JSON.parse(v) } catch (_) { return d } }, set(k, v) { try { localStorage.setItem('apk.' + k, JSON.stringify(v)) } catch (_) {} } };
+    let me = 0, got = ls.get('upd', null), busy = false, msg = '', run = false;
+    const is = () => !!(me && got && got.n > me && got.url), found = () => is() && ls.get('updSkip', 0) !== got.n ? got : null;
+    const show = () => { try { SETT.badge(); if (SETT.page === 'upd' && !run) SETT.draw(true) } catch (_) {} };
+    const auto = () => ls.get('updAuto', auto0 ? auto0() : true);
+    const ready = P.getInfo().then(i => { me = i.versionCode | 0; if (found()) show() }).catch(() => {});
+    async function check(man) {
+      if (busy || run || (!man && Date.now() - ls.get('updAt', 0) < 12 * 3600e3)) return; busy = true; if (man) { msg = T('checking'); show() }
+      try {
+        await ready; const r = await fetch('https://api.github.com/repos/bispalov/' + repo + '/releases/latest', { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status);
+        const j = await r.json(), n = parseInt((String(j.tag_name || '').match(/(\d+)$/) || [])[1]) || 0, a = (j.assets || []).find(x => x.name === repo + '-v' + n + '.apk'); ls.set('updAt', Date.now());
+        if (n > me && a) { got = { n, url: a.browser_download_url, size: a.size, notes: String(j.body || '').replace(/\r/g, '').trim().slice(0, 900) }; ls.set('upd', got); if (man) ls.set('updSkip', 0); msg = '' } else msg = man ? (n > me ? T('building', { n }) : T('none', { me })) : '';
+      } catch (_) { msg = man ? T('err') : '' }
+      busy = false; show();
     }
-    row.querySelectorAll('button').forEach(b => { b.disabled = true });
-    const p = el('p', T('dl')), bar = el('div', null, null, 'bar'), i = el('i'); bar.append(i); st.replaceChildren(p, bar);
-    const h = await SC.addListener('progress', e => { i.style.width = Math.round(e.p * 100) + '%'; p.textContent = T('dl') + ' ' + Math.round(e.p * 100) + ' %' });
-    try {
-      await SC.downloadApk({ url: a.browser_download_url }); i.style.width = '100%'; p.textContent = T('ready'); await SC.install();
-      row.replaceChildren(el('button', T('again'), () => SC.install(), 'go'), el('button', T('close'), closeUpd));
-    } catch (_) {
-      st.replaceChildren(el('p', T('err'))); row.replaceChildren(el('button', T('go'), () => runUpd(a, st, row), 'go'), el('button', T('close'), closeUpd));
+    function page(m) {
+      const E = SETT.el, B = SETT.btn, u = is() ? got : null;
+      if (u) {
+        m.append(E('p', 'st-t', T('nw', { n: u.n })), E('p', 'st-p st-c', T('you', { me, mb: Math.max(1, Math.round(u.size / 1048576)) })));
+        if (u.notes) m.append(E('p', 'st-g', T('news')), E('div', 'st-news', u.notes));
+        const st = E('div'), go = B('st-btn go', T('go'), () => load(u, st, go)); go.id = 'updGo'; st.id = 'updSt'; st.setAttribute('role', 'status');
+        const lt = B('st-btn q', T('later'), () => SETT.back()), sk = B('st-btn q', T('skip'), () => { ls.set('updSkip', u.n); msg = T('skipped', { n: u.n }); show() }); sk.id = 'updSkip';
+        const row = E('div', 'st-row'); row.append(lt, ...(found() ? [sk] : [])); m.append(E('p', 'st-n', T('keep')), st, go, row);
+      } else m.append(E('p', 'st-t', T('me', { me: me || '…' })));
+      const s = E('p', 'st-p st-c', msg); s.id = 'updMsg'; s.setAttribute('role', 'status'); s.hidden = !msg; const c = B('st-btn', T('now'), () => check(true)); c.id = 'updCheck'; c.disabled = busy;
+      m.append(E('p', 'st-g', T('chk')), s, c, SETT.toggle('', T('auto'), T('autoN'), auto, v => ls.set('updAuto', v), 'setUpdAuto'));
     }
-    try { h.remove() } catch (_) {}
+    async function load(u, st, go) {
+      const say = x => st.replaceChildren(SETT.el('p', 'st-p st-c', x));
+      try {
+        if (!(await P.canInstall()).allowed) {
+          say(T('perm'));
+          const g2 = SETT.btn('st-btn go', T('permGo'), () => { P.openInstallSettings(); document.addEventListener('visibilitychange', function f() { if (!document.hidden) { document.removeEventListener('visibilitychange', f); setTimeout(() => { if (g2.isConnected) load(u, st, g2) }, 400) } }) }); g2.id = 'updGo'; go.replaceWith(g2); return;
+        }
+        run = true; go.disabled = true; const bar = SETT.el('div', 'st-bar'), i = SETT.el('i'), p = SETT.el('p', 'st-p st-c', T('dl') + '…'); bar.append(i); st.replaceChildren(p, bar);
+        const h = await P.addListener('progress', e => { const k = Math.round(e.p * 100) + ' %'; i.style.width = k.replace(' ', ''); p.textContent = T('dl') + ' ' + k });
+        let r; try { r = await P.downloadApk({ url: u.url }) } finally { try { h.remove() } catch (_) {} }
+        i.style.width = '100%'; p.textContent = T('ready'); const inst = () => P.install({ path: r && r.path }).catch(() => say(T('err')));
+        const again = SETT.btn('st-btn go', T('again'), inst); again.id = 'updGo'; go.replaceWith(again); run = false; await inst();
+      } catch (_) { run = false; say(T('err')); go.disabled = false; go.textContent = T('go') }
+    }
+    setTimeout(() => { if (auto()) check(false) }, 5000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && auto()) check(false) });
+    return { found, page, check };
   }
+  /* ==== кінець спільного блоку ==== */
 
   window.NATIVE = {
-    plugin: SC, tts: TTS, updCheck,
+    plugin: SC, tts: TTS,
+    upd: updInit(SC, CFG.repo, L),   // «Застосунок → Оновлення» (sett.js)
     tv: false,               // чи вміє телефон «режим для телевізора» (Android 13+)
     onLevel: null,           // (0–100) рівень звуку в цьому режимі
     tvRetry() { tvBad = false },
     // «Назад» телефону (MainActivity). true — застосунок сам щось закрив; false — згорнути
-    back() { if (closeUpd()) return true; try { return !!CFG.back() } catch (e) { console.error(e); return false } },
-    // блок у «ℹ️ Про застосунок» (index.html викликає його лише в APK)
-    about(box) {
-      css(); const old = box.querySelector('.apkbox'); if (old) old.remove();
-      const d = el('div', null, null, 'apkbox'), p = el('p', T('app', { n: '…' })); SC.getInfo().then(i => { p.textContent = T('app', { n: i.versionName }) }).catch(() => {});
-      const b = el('button', T('check'), () => updCheck(true)); b.id = 'apkCheck'; b.type = 'button';
-      const l = el('label'), c = el('input'); c.type = 'checkbox'; c.id = 'apkAuto'; c.checked = ls.get('updAuto', true); c.addEventListener('change', () => ls.set('updAuto', c.checked)); l.append(c, el('span', T('auto')));
-      d.append(p, b, l); box.append(d);
-    }
+    back() { try { return !!CFG.back() } catch (e) { console.error(e); return false } }
   };
   SC.getInfo().then(i => { window.NATIVE.tv = !!i.tv }).catch(() => {});
   loadVoices(0);
-  if (ls.get('updAuto', true)) later(() => updCheck(false), 8000);   // тихо, не частіше ніж раз на 12 годин
 })();

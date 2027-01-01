@@ -2,7 +2,7 @@ import threading, http.server, functools, json, sys
 from playwright.sync_api import sync_playwright
 
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sr_site import make_root, serve, shots_dir
+from sr_site import autoyes, sopen, sclose, setv, yes, make_root, serve, shots_dir
 ROOT = make_root()
 H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
 class Q(http.server.ThreadingHTTPServer): pass
@@ -58,10 +58,10 @@ with sync_playwright() as p:
     def put(word, st='train', fn='trainLb'):
         ev("'%s'.split('').forEach(ch=>{const i=%s.tiles.findIndex(t=>(!t.used||t.reuse)&&t.ch===ch); %s.place(i)})" % (word, st, fn))
     # --- настройка
-    ev("openSettings(); settShow('train')")
-    ok(ev("document.getElementById('labelBuildLetters').textContent").startswith('Буквы для сборки слова'), 'setting label')
+    ev("settOpen('train')")
+    ok(ev("document.querySelector('label[for=s_buildLettersSelect]').textContent").startswith('Буквы для сборки слова'), 'setting label')
     ok(ev("[...document.getElementById('buildLettersSelect').options].map(o=>o.value)") == ['word','extra','abc'], 'three options')
-    ok('🧩 тренажёр и 👂 слух' in ev("document.getElementById('labelRequireSpeech').innerText"), 'require label names modes')
+    ok('Тренажёр и слух' in ev("document.querySelector('#sett .st-h').textContent") and ev("!!document.getElementById('s_requireSpeech')"), 'page names the modes')
     ev("closeSettings && closeSettings()")
     # --- только буквы слова
     ev("localStorage.setItem('sr.build','word'); goHome(); startMode('listen'); trainReset('ко-ро-ва'); renderListenStep(2)")
@@ -126,7 +126,7 @@ with sync_playwright() as p:
     ok(ev("document.getElementById('syllableDisplay').style.display") == '', 'full abc: syllables shown after correct assembly')
     ev("document.getElementById('buildLettersSelect').value='word'; lbSetChanged()")
     ok(ev("document.getElementById('syllableDisplay').style.display") == '' and ev("spell.tiles.length") == 6, 'full word: syllables back')
-    ok('слоги не подсказываются' in ev("document.getElementById('optBuildAbc').textContent"), 'option text explains')
+    ok('слоги не подсказываются' in ev("(()=>{settOpen('train');const r=document.getElementById('sett').textContent;closeSettings();return r})()"), 'option text explains')
     ev("localStorage.setItem('sr.build','word')")
     ok(not errs, 'no page errors: ' + '; '.join(errs))
     b.close()

@@ -13,7 +13,7 @@ import os, shutil, tempfile, atexit, threading, http.server, functools
 TESTS = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.abspath(os.environ.get('SR_APP') or os.path.dirname(TESTS))
 FIX = os.path.join(TESTS, 'fixtures')
-APP_FILES = ('index.html', 'sw.js', 'manifest.json', 'icon-192.png', 'icon-512.png')
+APP_FILES = ('index.html', 'sett.js', 'sw.js', 'manifest.json', 'icon-192.png', 'icon-512.png')
 STUBS = ('dict-ru.js', 'dict-uk.js', 'dict-en.js', 'accents.js')
 
 
@@ -53,3 +53,52 @@ def shots_dir():
     d = os.environ.get('SR_SHOTS') or os.path.join(tempfile.gettempdir(), 'sr-shots')
     os.makedirs(d, exist_ok=True)
     return d
+
+
+# --- Настройки (sett.js): группы → строки → страницы ---
+def sopen(pg, page=None):
+    """Открыть настройки: список групп или сразу страницу (train, wr, day, read, num, fph, ser, phr, abc, praise, time, voice, touch, home, copy, tour, view, about)."""
+    pg.evaluate('p => p ? settOpen(p) : settOpen()', page); pg.wait_for_timeout(60)
+
+
+def sclose(pg):
+    pg.evaluate('closeSettings()'); pg.wait_for_timeout(60)
+
+
+def setv(pg, page, ident, val):
+    """Изменить настройку на её странице, как это делает человек, и закрыть настройки."""
+    was = pg.evaluate('settIsOpen() ? (SETT.page || "-") : ""')
+    if was != page: pg.evaluate('p => settOpen(p)', page)
+    ok = pg.evaluate("""([id, v]) => {
+      const e = document.querySelector('#sett #' + id) || document.querySelector('#sett #s_' + id); if (!e) return false;
+      if (e.type === 'checkbox') { if (e.checked !== !!v) e.click(); return true; }
+      if (e.tagName === 'SELECT' && ![...e.options].some(o => o.value === String(v))) return false;
+      e.value = String(v); ['input', 'change'].forEach(x => e.dispatchEvent(new Event(x, { bubbles: true }))); return true; }""", [ident, val])
+    assert ok, 'нет настройки %s = %s' % (ident, val)
+    if not was: pg.evaluate('closeSettings()')
+    pg.wait_for_timeout(60)
+
+
+def yes(pg, sure=True):
+    """Ответить на вопрос приложения (вместо системного confirm)."""
+    pg.click('#stYes' if sure else '#stNo'); pg.wait_for_timeout(60)
+
+
+# Тесты открывают приложение не в первый раз: иначе его закрывала бы «Первая настройка». first=True — действительно первый запуск.
+SEED = "try { if (!localStorage.getItem('sr.test')) localStorage.setItem('sr.test', '1'); } catch (_) {}"
+import playwright.sync_api as _pw
+_ctx, _page = _pw.Browser.new_context, _pw.Browser.new_page
+def _new_context(self, *a, first=False, **k):
+    c = _ctx(self, *a, **k)
+    if not first: c.add_init_script(SEED)
+    return c
+def _new_page(self, *a, **k):
+    p = _page(self, *a, **k); p.add_init_script(SEED); return p
+_pw.Browser.new_context, _pw.Browser.new_page = _new_context, _new_page
+
+
+def autoyes(pg):
+    """Сразу отвечать «Да» на вопросы приложения."""
+    js = "new MutationObserver(() => { const y = document.querySelector('#stYes'); if (y) y.click(); }).observe(document, { childList: true, subtree: true });"
+    pg.add_init_script(js)
+    if pg.url != 'about:blank': pg.evaluate(js)   # страница уже открыта

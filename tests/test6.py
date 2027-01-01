@@ -2,7 +2,7 @@ import threading, http.server, functools, json, sys
 from playwright.sync_api import sync_playwright
 
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sr_site import make_root, serve, shots_dir
+from sr_site import autoyes, sopen, sclose, setv, yes, make_root, serve, shots_dir
 ROOT = make_root()
 H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
 class Q(http.server.ThreadingHTTPServer): pass
@@ -62,9 +62,9 @@ with sync_playwright() as p:
     ev("""localStorage.setItem('sr.phr.ru', JSON.stringify([{t:'Дайте мне воды'}]));
           localStorage.setItem('sr.wr.given','3'); localStorage.setItem('app_stats_v1','{"ru":{"words":{}}}');
           localStorage.setItem('aac.settings','{"x":1}'); localStorage.setItem('app_lex_ru','BIG'); localStorage.setItem('sr.secret.k','zzz');""")
-    ev("openSettings(); settShow('data')"); pg.wait_for_timeout(200)
-    ok(ev("document.getElementById('sgt_data').textContent").startswith('💾 Данные'), 'data group title ru')
-    ok(ev("document.getElementById('bkSaveBtn').textContent") == '💾 Сохранить копию данных', 'save label')
+    ev("settOpen('copy')"); pg.wait_for_timeout(200)
+    ok('Копия данных' in ev("document.querySelector('#sett .st-h').textContent"), 'data page title ru')
+    ok(ev("document.getElementById('bkSaveBtn').textContent") == '💾 Сохранить копию', 'save label')
     ok(ev("document.getElementById('bkSaveBtn').getBoundingClientRect().height") >= 44, 'save button tall enough')
     with pg.expect_download() as dl: ev("document.getElementById('bkSaveBtn').click()")
     d = dl.value; fn = d.suggested_filename; path = TMP + fn; d.save_as(path)
@@ -77,18 +77,18 @@ with sync_playwright() as p:
     ok('Загрузки' in ev("document.getElementById('bkStatus').textContent"), 'saved status')
     # чужой файл
     gov = TMP + 'gov.json'; _j.dump({'app': 'Govorim', 'data': {'aac.x': '1'}}, open(gov, 'w'))
-    dialogs = []; pg.on('dialog', lambda dg: (dialogs.append(dg.message), dg.accept()))
+    dialogs = []; asked = lambda: dialogs.append(ev("document.getElementById('stAsk').textContent"))
     pg.set_input_files('#bkFile', gov); pg.wait_for_timeout(300)
-    ok(not dialogs and 'не является' in ev("document.getElementById('bkStatus').textContent"), 'Govorim file rejected')
+    ok(not ev("!!document.getElementById('stAsk')") and 'не является' in ev("document.getElementById('bkStatus').textContent"), 'Govorim file rejected')
     bad = TMP + 'bad.json'; open(bad, 'w').write('{oops')
     pg.set_input_files('#bkFile', bad); pg.wait_for_timeout(300)
-    ok(not dialogs and 'не является' in ev("document.getElementById('bkStatus').textContent"), 'broken file rejected')
+    ok(not ev("!!document.getElementById('stAsk')") and 'не является' in ev("document.getElementById('bkStatus').textContent"), 'broken file rejected')
     # очистить и загрузить
     ev("""Object.keys(localStorage).filter(k=>k.startsWith('sr.')||k.startsWith('app_')).forEach(k=>localStorage.removeItem(k));
           localStorage.setItem('app_lang','ru'); localStorage.setItem('sr.junk','1')""")
     ok(ev("localStorage.getItem('sr.phr.ru')") is None, 'cleared')
     with pg.expect_navigation(timeout=5000):
-        pg.set_input_files('#bkFile', path)
+        pg.set_input_files('#bkFile', path); pg.wait_for_selector('#stAsk'); asked(); yes(pg)
     pg.wait_for_timeout(600)
     ok(len(dialogs) == 1 and 'Заменить' in dialogs[0], 'confirm asked')
     ok(ev("localStorage.getItem('sr.phr.ru')") is not None and ev("localStorage.getItem('sr.wr.given')") == '3', 'data restored')
@@ -96,7 +96,6 @@ with sync_playwright() as p:
     ok(ev("localStorage.getItem('aac.settings')") == '{"x":1}', 'Govorim keys untouched')
     ok(ev("wrGivenN()") == 3, 'restored setting active')
     # отказ в подтверждении ничего не меняет
-    pg.remove_listener('dialog', pg.listeners('dialog')[0]) if hasattr(pg, 'listeners') else None
     ctx2 = ctx
     ok(ev("document.getElementById('iabBar')") is None, 'no banner in normal browser')
     ok(not errs, 'no page errors (backup): ' + '; '.join(errs))
@@ -104,11 +103,10 @@ with sync_playwright() as p:
     # отказ
     ctx, pg, errs = mk(); ev = pg.evaluate
     ev("localStorage.setItem('app_lang','uk'); localStorage.setItem('sr.wr.given','0')"); pg.reload(); pg.wait_for_timeout(500)
-    pg.on('dialog', lambda dg: dg.dismiss())
-    ev("openSettings(); settShow('data')")
-    pg.set_input_files('#bkFile', path); pg.wait_for_timeout(800)
+    ev("settOpen('copy')")
+    pg.set_input_files('#bkFile', path); pg.wait_for_selector('#stAsk'); yes(pg, False); pg.wait_for_timeout(500)
     ok(ev("localStorage.getItem('sr.wr.given')") == '0', 'dismiss keeps data')
-    ok(ev("document.getElementById('bkLoadBtn').textContent") == '📂 Завантажити копію даних', 'uk label')
+    ok(ev("document.getElementById('bkLoadBtn').textContent") == '📂 Завантажити копію', 'uk label')
     ctx.close()
     # ===== 2. плашка
     for (w, h) in [(360, 740), (313, 643), (277, 569)]:
@@ -125,7 +123,7 @@ with sync_playwright() as p:
             ok(r['ov'] == 0 and r['docW'] <= w and r['minB'] >= 44 and r['n'] == 3, f'banner fits {tag}: {r}')
             ok(r['hdTop'] >= r['bBot'] - 1 and r['bh'] < h * 0.4, f'header below, room left {tag}')
             if w == 360 and lang == 'ru':
-                ev("toggleLanguage()"); pg.wait_for_timeout(200)  # ru -> en
+                ev("setLang({uk:'ru',ru:'en',en:'uk'}[currentLang])"); pg.wait_for_timeout(200)  # ru -> en
                 ok('Opened inside' in ev("document.getElementById('iabBar').innerText"), 'banner rerenders on language change')
                 ok('intent://' not in ev("location.href"), 'not navigated')
                 ev("document.querySelector('.iab-x').click()"); pg.wait_for_timeout(100)

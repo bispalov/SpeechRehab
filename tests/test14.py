@@ -2,7 +2,7 @@ import threading, http.server, functools, json, sys
 from playwright.sync_api import sync_playwright
 
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sr_site import make_root, serve, shots_dir
+from sr_site import autoyes, sopen, sclose, setv, yes, make_root, serve, shots_dir
 ROOT = make_root()
 H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
 class Q(http.server.ThreadingHTTPServer): pass
@@ -124,11 +124,11 @@ with sync_playwright() as p:
     ok(ev("ser.view") == 'do' and ev(BOX) == 'Здесь можно выбрать направление и задание.', 'ser: choosing a series advances')
     click_box('✕ Закончить'); ok(ev(BOX) == '', 'finish button ends')
     # настройки
-    ev("goHome(); openSettings(); settShow('main')")
-    ok(ev("document.getElementById('labelTourOffer').textContent") == 'Предлагать обучение при первом входе в режим' and ev("document.getElementById('tourOfferCb').checked") is True, 'setting on by default')
+    ev("goHome(); settOpen('tour')")
+    ok(ev("document.querySelector('#s_tourOfferCb').closest('label').textContent").startswith('Предлагать обучение в новом режиме') and ev("document.getElementById('s_tourOfferCb').checked") is True, 'setting on by default')
     ev("document.getElementById('tourResetBtn').click()")
     ok(ev("localStorage.getItem('sr.tour.seen')") is None and 'снова будет предложено' in ev("document.getElementById('tourResetNote').textContent"), 'reset tutorials')
-    ev("document.getElementById('tourOfferCb').click()"); ev("closeSettings()")
+    ev("document.getElementById('s_tourOfferCb').click()"); ev("closeSettings()")
     ev("startMode('abc')"); pg.wait_for_timeout(800)
     ok(ev(BOX) == '', 'offer off: nothing')
     ev("localStorage.setItem('sr.tour.offer','1'); goHome()")

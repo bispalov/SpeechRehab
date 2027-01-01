@@ -59,12 +59,10 @@ with sync_playwright() as p:
     pg.reload(); pg.wait_for_timeout(500)
     ev("document.getElementById('timerEnabled').checked=false; toggleTimerFeature()")
     # ===== группа настроек
-    groups = ev("[...document.querySelectorAll('#settingsPanel .sg')].map(g=>g.dataset.g)")
-    ok(groups[:2] == ['main', 'touch'], 'group right after «Основные»: ' + str(groups[:3]))
-    ev("openSettings(); settShow('touch')"); pg.wait_for_timeout(150)
-    ok(ev("document.getElementById('sgt_touch').textContent") == '👆 Управление и нажатия', 'group title')
-    ok(ev("document.getElementById('labelTapVib').textContent") == 'Вибрация при нажатии' and ev("document.getElementById('labelKeepAwake').textContent") == 'Не гасить экран, пока приложение открыто', 'labels like in Govorim')
-    ok(ev("[...document.getElementById('tapSound').options].map(o=>o.textContent)") == ['выключен', 'тихий', 'громкий'], 'sound levels')
+    ev("settOpen('touch')"); pg.wait_for_timeout(150)
+    ok('Нажатия' in ev("document.querySelector('#sett .st-h').textContent"), 'page title')
+    ok(ev("document.querySelector('#s_tapVib').closest('label').textContent") == 'Вибрация при нажатии', 'label like in Govorim')
+    ok(ev("[...document.getElementById('s_tapSound').options].map(o=>o.textContent)") == ['Выключен', 'Тихий', 'Громкий'], 'sound levels')
     ok(ev("tapSet()") == {'vib': False, 'sound': 0, 'awake': False}, 'all off by default')
     # по умолчанию — ни вибрации, ни звука
     ev("closeSettings(); __vib.length=0; __osc.length=0; startMode('full')"); pg.wait_for_timeout(300)
@@ -74,8 +72,8 @@ with sync_playwright() as p:
     ok(ev("__vib.length") == 0 and ev("__osc.length") == 0, 'off: no vibration, no sound on taps')
     ev("goHome()")
     # ===== вибрация
-    ev("openSettings(); settShow('touch')"); pg.wait_for_timeout(100)
-    pg.click('#tapVib'); pg.wait_for_timeout(100)
+    ev("settOpen('touch')"); pg.wait_for_timeout(100)
+    pg.click('label:has(#s_tapVib)'); pg.wait_for_timeout(100)
     ok(ev("localStorage.getItem('sr.tap.vib')") == '1', 'vibration saved')
     ev("closeSettings(); __vib.length=0"); pg.wait_for_timeout(100)
     pg.click('.mode-card[data-m="num"]'); pg.wait_for_timeout(300)
@@ -86,8 +84,8 @@ with sync_playwright() as p:
     ok(ev("__vib") == [], 'tap on empty space: nothing')
     ev("goHome()")
     # ===== звук
-    ev("openSettings(); settShow('touch'); __osc.length=0"); pg.wait_for_timeout(100)
-    pg.select_option('#tapSound', '2'); pg.wait_for_timeout(200)
+    ev("settOpen('touch'); __osc.length=0"); pg.wait_for_timeout(100)
+    ev("(()=>{const s=document.getElementById('s_tapSound'); s.value='2'; s.dispatchEvent(new Event('change'))})()"); pg.wait_for_timeout(200)
     ok(ev("localStorage.getItem('sr.tap.sound')") == '2' and ev("__osc.length") == 1, 'loud saved, sample click played on choosing')
     ev("closeSettings(); __osc.length=0"); pg.wait_for_timeout(100)
     pg.click('.mode-card[data-m="num"]'); pg.wait_for_timeout(300)
@@ -117,8 +115,8 @@ with sync_playwright() as p:
     # ===== не гасить экран
     ev("goHome()"); pg.wait_for_timeout(200)
     ok(ev("__wl.active") == 0, 'wake lock not held by default on the start screen')
-    ev("openSettings(); settShow('touch')"); pg.wait_for_timeout(100)
-    pg.click('#keepAwake'); pg.wait_for_timeout(200)
+    ev("settOpen('ctl')"); pg.wait_for_timeout(100)
+    pg.click('#s_keepAwake'); pg.wait_for_timeout(200)
     ok(ev("localStorage.getItem('sr.awake')") == '1' and ev("__wl.active") == 1, 'keep awake: wake lock held at once')
     ev("closeSettings()"); ev("startMode('abc')"); pg.wait_for_timeout(200)
     ok(ev("__wl.active") == 1, 'held in a mode without hints (ABC)')
@@ -130,8 +128,8 @@ with sync_playwright() as p:
     ok(ev("__wl.active") == 1, 'taken again when back')
     pg.reload(); pg.wait_for_timeout(500)
     ok(ev("__wl.active") == 1 and ev("document.getElementById('keepAwake').checked") is True, 'after reload: still on')
-    ev("openSettings(); settShow('touch')"); pg.wait_for_timeout(100)
-    pg.click('#keepAwake'); pg.wait_for_timeout(200)
+    ev("settOpen('ctl')"); pg.wait_for_timeout(100)
+    pg.click('#s_keepAwake'); pg.wait_for_timeout(200)
     ok(ev("__wl.active") == 0, 'switched off: released')
     # подсказка при бездействии по-прежнему держит экран в своих режимах
     ev("localStorage.setItem('sr.hint.sec','20'); closeSettings(); startMode('num')"); pg.wait_for_timeout(300)
@@ -145,21 +143,21 @@ with sync_playwright() as p:
     ev("tapSetChange('vib','0'); tapSetChange('sound','0'); tapSetChange('awake','0')")
     # ===== справка, языки, вёрстка
     ok(ev("HELP_KEYS.indexOf('s_touch')") == ev("HELP_KEYS.indexOf('s_idlehint')") + 1, 'help key placed')
-    for L, title in (('ru', 'Управление и нажатия'), ('uk', 'Керування й натискання'), ('en', 'Control and taps')):
+    for L, title in (('ru', 'Нажатия'), ('uk', 'Натискання'), ('en', 'Taps')):
         ev(f"localStorage.setItem('app_lang','{L}')"); pg.reload(); pg.wait_for_timeout(400)
         ok(ev("helpParse(currentLang).items.length") == 50, f'{L}: 50 help items')
-        ok(title in ev("document.getElementById('sgt_touch').textContent"), f'{L}: group title')
+        ev("settOpen('touch')"); ok(title in ev("document.querySelector('#sett .st-h').textContent"), f'{L}: page title')
         t = ev("(()=>{ const h = helpParse(currentLang); const i = HELP_KEYS.indexOf('s_touch'); return JSON.stringify(h.items[i]); })()")
-        ok(title.split(' ')[0] in t or title in t, f'{L}: help item for the group: ' + t[:80])
+        ok(title.lower()[:5] in t.lower(), f'{L}: help item for the group: ' + t[:80])
     for W in (360, 313, 277, 240):
         pg.set_viewport_size({'width': W, 'height': 600})
         for L in ('ru', 'uk', 'en'):
             ev(f"localStorage.setItem('app_lang','{L}')"); pg.reload(); pg.wait_for_timeout(300)
-            ev("openSettings(); settShow('touch')"); pg.wait_for_timeout(150)
+            ev("settOpen('touch')"); pg.wait_for_timeout(150)
             g = ev("""(()=>{ const vw=document.documentElement.clientWidth, out=[];
-                 document.querySelectorAll('[data-g="touch"] *').forEach(e=>{ if(!e.offsetParent) return; const r=e.getBoundingClientRect(); if(r.right>vw+1||r.left<-1) out.push(e.id||e.className); });
+                 document.querySelectorAll('#sett *').forEach(e=>{ if(!e.offsetParent) return; const r=e.getBoundingClientRect(); if(r.right>vw+1||r.left<-1) out.push(e.id||e.className); });
                  if (document.documentElement.scrollWidth > vw+1) out.push('HSCROLL');
-                 const s=document.getElementById('tapSound').getBoundingClientRect(); if (s.height<40) out.push('select small');
+                 const s=document.querySelector('#sett .st-seg button').getBoundingClientRect(); if (s.height<40) out.push('select small');
                  return out; })()""")
             ok(not g, f'{L} {W}: group layout ' + str(g))
     ok(not errs, 'no page errors: ' + str(errs))

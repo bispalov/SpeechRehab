@@ -2,7 +2,7 @@ import threading, http.server, functools, json, sys
 from playwright.sync_api import sync_playwright
 
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sr_site import make_root, serve, shots_dir
+from sr_site import autoyes, sopen, sclose, setv, yes, make_root, serve, shots_dir
 ROOT = make_root()
 H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
 class Q(http.server.ThreadingHTTPServer): pass
@@ -60,9 +60,9 @@ with sync_playwright() as p:
     NOTE = "(()=>{const n=document.getElementById('ihNote'); return n && !n.classList.contains('hidden') ? n.textContent : ''})()"
     PULSE = "[...document.querySelectorAll('.ih-pulse')].map(e=>e.id||e.className)"
     # настройка
-    ev("openSettings(); settShow('train')")
-    ok(ev("document.getElementById('labelHintIdle').textContent").startswith('Подсказывать, если долго нет действия') and ev("document.getElementById('hintIdleSelect').value") == '0', 'setting off by default')
-    ok(ev("[...document.getElementById('hintIdleSelect').options].map(o=>o.value)") == ['0','15','20','30'] and ev("document.getElementById('hintVoice').disabled") is True, 'options; voice checkbox disabled while off')
+    ev("settOpen('praise')")
+    ok(ev("document.querySelector('label[for=s_hintIdleSelect]').textContent").startswith('Подсказывать, если долго нет действия') and ev("document.getElementById('hintIdleSelect').value") == '0', 'setting off by default')
+    ok(ev("[...document.getElementById('hintIdleSelect').options].map(o=>o.value)") == ['0','15','20','30'] and ev("!document.getElementById('s_hintVoice')") is True, 'options; voice checkbox appears only when on')
     ev("closeSettings()")
     ev("startMode('full')"); pg.wait_for_timeout(300)
     ev("ihSec = () => 0.3"); ev("localStorage.setItem('sr.hint.voice','1'); ihKick()")
@@ -160,8 +160,8 @@ with sync_playwright() as p:
     a0 = ev(WL)
     ev("startMode('full')"); pg.wait_for_timeout(100)
     ok(ev(WL)[0] == 0, 'hint off: no wake lock in mode')
-    ev("openSettings(); settShow('train'); document.getElementById('hintIdleSelect').value='20'; ihSetChanged()"); pg.wait_for_timeout(100)
-    ok(ev(WL)[0] == 1 and 'не гаснет' in ev("document.getElementById('hintWakeNote').textContent"), 'hint on in mode: wake lock taken + note')
+    ev("settOpen('praise'); document.getElementById('s_hintIdleSelect').value='20'; document.getElementById('s_hintIdleSelect').dispatchEvent(new Event('change'))"); pg.wait_for_timeout(100)
+    ok(ev(WL)[0] == 1 and 'не гаснет' in ev("document.getElementById('sett').textContent"), 'hint on in mode: wake lock taken + note')
     ev("closeSettings(); goHome()"); pg.wait_for_timeout(100)
     ok(ev(WL)[0] == 0, 'start screen: released')
     for m in ['listen', 'wr', 'ser']:
@@ -171,7 +171,7 @@ with sync_playwright() as p:
     ev("startMode('full')"); pg.wait_for_timeout(100)
     ok(ev(WL)[0] == 1 and ev(WL)[1] - a0[1] <= 5, 'one lock at a time')
     ev("document.getElementById('hintIdleSelect').value='0'; ihSetChanged()"); pg.wait_for_timeout(100)
-    ok(ev(WL)[0] == 0 and ev("document.getElementById('hintWakeNote').textContent") == '', 'hint switched off: released')
+    ok(ev(WL)[0] == 0 and ev("document.getElementById('sett').textContent") == '', 'hint switched off: released')
     ev("localStorage.setItem('sr.hint.sec','0'); goHome()")
     # ===== v77: подсказка не остаётся после ухода из режима (видимость, а не только класс)
     ev("localStorage.setItem('sr.hint.sec','0')"); pg.reload(); pg.wait_for_timeout(600)
@@ -212,7 +212,7 @@ with sync_playwright() as p:
     ok(not ev(SHOWN) and ev(MARKS) == 0, 'answer tap clears hint')
     # смена языка
     setup('wr'); pg.wait_for_timeout(400); ok(ev(SHOWN), 'wr hint visible')
-    ev("toggleLanguage()"); pg.wait_for_timeout(80)
+    ev("setLang({uk:'ru',ru:'en',en:'uk'}[currentLang])"); pg.wait_for_timeout(80)
     ok(not ev(SHOWN) and ev(MARKS) == 0, 'language change clears hint')
     ev("localStorage.setItem('app_lang','ru')"); pg.reload(); pg.wait_for_timeout(600)
     ev("document.getElementById('timerEnabled').checked=false; toggleTimerFeature()")

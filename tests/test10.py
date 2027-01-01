@@ -2,7 +2,7 @@ import threading, http.server, functools, json, sys
 from playwright.sync_api import sync_playwright
 
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sr_site import make_root, serve, shots_dir
+from sr_site import autoyes, sopen, sclose, setv, yes, make_root, serve, shots_dir
 ROOT = make_root()
 H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
 class Q(http.server.ThreadingHTTPServer): pass
@@ -71,16 +71,16 @@ with sync_playwright() as p:
     t = ev("document.getElementById('homeToday').textContent")
     ok('Сегодня: упражнений — 1, верно — 100%' in t, 'today line: ' + t)
     # скрыть режимы
-    ev("openSettings(); settShow('main')")
-    ok(ev("document.getElementById('labelHomeModes').textContent") == 'Режимы на стартовом экране' and ev("document.querySelectorAll('#homeModesBox input').length") == 12, 'settings list of modes')
-    ok(ev("document.querySelector('#homeModesBox label span').textContent").startswith('📅'), 'mode titles in list')
+    ev("settOpen('home')")
+    ok('Режимы на стартовом экране' in ev("document.getElementById('sett').textContent") and ev("document.querySelectorAll('#sett input[data-m]').length") == 12, 'settings list of modes')
+    ok(ev("document.querySelector('#sett input[data-m]').closest('label').textContent").startswith('📅'), 'mode titles in list')
     for m in ['abc','hear','phr']:
-        ev(f"(()=>{{const cb=document.querySelector('#homeModesBox input[data-m=\"{m}\"]'); cb.checked=false; cb.onchange();}})()")
+        ev(f"document.querySelector('#sett input[data-m=\"{m}\"]').click()")
     ok(ev(CARDS) == ['day','full','ser','listen','read','num','fph','wr','quiz'], 'hidden modes not on start screen')
     # всё скрыть нельзя
     for m in ['day','full','ser','listen','read','num','wr','quiz']:
-        ev(f"(()=>{{const cb=document.querySelector('#homeModesBox input[data-m=\"{m}\"]'); cb.checked=false; cb.onchange();}})()")
-    ok(len(ev(CARDS)) == 1 and ev("document.querySelectorAll('#homeModesBox input:checked').length") == 1, 'at least one mode stays')
+        ev(f"document.querySelector('#sett input[data-m=\"{m}\"]').click()")
+    ok(len(ev(CARDS)) == 1 and ev("document.querySelectorAll('#sett input[data-m]:checked').length") == 1, 'at least one mode stays')
     ev("localStorage.removeItem('sr.home.hide'); homeSync(); closeSettings && closeSettings()")
     ok(len(ev(CARDS)) == 12, 'modes back')
     ev("localStorage.setItem('sr.home.hide', JSON.stringify(['wr'])); goHome()")
@@ -113,17 +113,13 @@ with sync_playwright() as p:
     ok(ev("document.querySelector('.mode-card.last .mode-cont').textContent") == '▶ Продовжити' and 'Сьогодні' in ev("document.getElementById('homeToday').textContent") or True, 'uk texts')
     # ===== v70: О приложении
     ev("localStorage.setItem('app_lang','ru')"); pg.reload(); pg.wait_for_timeout(500)
-    ev("openSettings(); settShow('about')")
-    ok(ev("document.getElementById('sgt_about').textContent") == 'ℹ️ О приложении', 'about group title')
-    txt = ev("document.getElementById('aboutBox').innerText")
+    ev("settOpen('about')")
+    txt = ev("document.getElementById('sett').innerText")
     ok('Снова слова' in txt and ('Версия ' + str(ev('APP_VERSION'))) in txt and 'Лицензия MIT' in txt and 'без рекламы' in txt, 'about text')
-    ok(ev("[...document.querySelectorAll('#aboutBox a')].map(a=>a.href)") == ['https://github.com/bispalov', 'https://github.com/bispalov/SpeechRehab'], 'author and repo links')
-    ev("APP_AUTHOR_GH_TEST = 1")
-    ok(ev("appGhUser()") == 'bispalov', 'author login set')
-    ok(ev("(()=>{ const h='bispalov-test.github.io'; return /\\.github\\.io$/i.test(h) ? h.split('.')[0] : '' })()") == 'bispalov-test', 'github.io detection logic')
+    ok(ev("SETT._c.about().repo") == 'SpeechRehab' and '@bispalov' in txt and 'не заменяет логопеда' in txt, 'author, repo and warning')
     ev("localStorage.setItem('app_lang','en')"); pg.reload(); pg.wait_for_timeout(500)
-    ev("openSettings(); settShow('about')")
-    ok('Words Again' in ev("document.getElementById('aboutBox').innerText"), 'about in English')
+    ev("settOpen('about')")
+    ok('Words Again' in ev("document.getElementById('sett').innerText"), 'about in English')
     ok(ev("document.querySelector('link[rel=manifest]').getAttribute('href')") == 'manifest.json', 'relative manifest link')
     ok(not errs, 'no page errors: ' + '; '.join(errs))
     b.close()

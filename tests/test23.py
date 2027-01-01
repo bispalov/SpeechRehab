@@ -55,9 +55,9 @@ with sync_playwright() as p:
     c, pg, errs = page([WITH_SR, VOICES(['ru-RU', 'uk-UA', 'en-US'])], ua=CHROME_A)
     ok(not shown(pg), 'Chrome with everything: no window')
     ok(pg.evaluate("brwSummary()") == 'Этот браузер: распознавание речи ✔, озвучка ✔, запись ✔.', 'summary: ' + pg.evaluate("brwSummary()"))
-    pg.evaluate("openSettings(); settShow('about')"); pg.wait_for_timeout(150)
+    pg.evaluate("settOpen('about')"); pg.wait_for_timeout(150)
     ok('распознавание речи ✔' in pg.evaluate("document.getElementById('aboutBrw').textContent"), 'about shows this browser')
-    facts = pg.evaluate("document.getElementById('aboutBox').textContent")
+    facts = pg.evaluate("document.getElementById('sett').textContent")
     ok('нигде не сохраняется' in facts and 'входит в копию данных' in facts, 'about: recordings of phrases are mentioned correctly')
     ok(not errs, 'no errors (chrome)'); c.close()
 

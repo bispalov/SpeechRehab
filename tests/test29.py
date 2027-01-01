@@ -112,8 +112,8 @@ with sync_playwright() as p:
     long_full = ev("document.documentElement.scrollHeight > innerHeight + 150")
     drag(pg, cdp, 180, 520, -300)
     ok(ev("scrollY") > 100 or not long_full, 'finger scroll in the full trainer: scrollY %d' % ev("scrollY"))
-    ev("goHome(); openSettings()"); pg.wait_for_timeout(300)
-    box = ev("""(() => { const e = [...document.querySelectorAll('*')].find(e => { const s = getComputedStyle(e); return /(auto|scroll)/.test(s.overflowY) && e.scrollHeight > e.clientHeight + 50 && e.offsetParent; });
+    ev("goHome(); settOpen('day')"); pg.wait_for_timeout(300)
+    box = ev("""(() => { const e = [...document.querySelectorAll('*')].find(e => { const s = getComputedStyle(e); return /(auto|scroll)/.test(s.overflowY) && e.scrollHeight > e.clientHeight + 50 && e.getClientRects().length; });
        if (!e) return null; window.__sc = e; e.scrollTop = 0; const r = e.getBoundingClientRect(); return [r.left + r.width / 2, Math.min(innerHeight - 40, r.top + r.height * 0.7)]; })()""")
     if box:
         drag(pg, cdp, box[0], box[1], -250)
@@ -151,8 +151,8 @@ with sync_playwright() as p:
     ok(r[2] and r[3], 'gesturestart / gesturechange are cancelled')
     ok(r[4] and not r[5], 'Ctrl + wheel is cancelled, ordinary wheel is not')
     # щипок внутри области с прокруткой (окно настроек)
-    ev("openSettings()"); pg.wait_for_timeout(300)
-    box = ev("""(() => { const e = [...document.querySelectorAll('*')].find(e => { const s = getComputedStyle(e); return /(auto|scroll)/.test(s.overflowY) && e.scrollHeight > e.clientHeight + 50 && e.offsetParent; });
+    ev("settOpen('day')"); pg.wait_for_timeout(300)
+    box = ev("""(() => { const e = [...document.querySelectorAll('*')].find(e => { const s = getComputedStyle(e); return /(auto|scroll)/.test(s.overflowY) && e.scrollHeight > e.clientHeight + 50 && e.getClientRects().length; });
        const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()""")
     pinch(pg, cdp, box[0], box[1])
     ok(abs(scale(pg) - 1) < 0.01, 'pinch inside the scrolling settings window does not zoom')

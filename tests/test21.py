@@ -70,9 +70,9 @@ with sync_playwright() as p:
 
     # ===== настройка
     fresh(auto=False)
-    ev("openSettings(); settShow('train')"); pg.wait_for_timeout(150)
-    lbl = ev("document.getElementById('labelFullAutoMic').textContent")
-    ok('Проговорить' in lbl and 'микрофон' in lbl and 'Обязательно проговаривать' in lbl, 'label ru: ' + lbl)
+    ev("settOpen('train')"); pg.wait_for_timeout(150)
+    lbl = ev("document.querySelector('#s_fullAutoMic').closest('label').textContent")
+    ok('микрофон' in lbl and 'Обязательно проговаривать' in lbl, 'label ru: ' + lbl)
     ok(ev("document.getElementById('fullAutoMic').checked") is False, 'off by default')
     ev("document.getElementById('requireSpeech').checked=false; saveSettings()")
     ok(ev("document.getElementById('fullAutoMic').disabled") is True, 'disabled without «require speech»')
@@ -196,16 +196,16 @@ with sync_playwright() as p:
     for L, word in (('ru', 'Сам включать микрофон'), ('uk', 'Самому вмикати мікрофон'), ('en', 'Turn the microphone on by itself')):
         ev(f"localStorage.setItem('app_lang','{L}')"); pg.reload(); pg.wait_for_timeout(400)
         ok(word in ev("helpParse(currentLang).items.map(i=>i.html||i.text||JSON.stringify(i)).join(' ')") or word in ev("document.body.innerHTML"), f'{L}: help mentions the setting')
-        lb = ev("document.getElementById('labelFullAutoMic').textContent")
-        ok(lb and ev("i18n[currentLang].recordBtnStart").split(' ')[1].rstrip('и') in lb, f'{L}: label names the button: ' + lb)
+        lb = ev("(()=>{settOpen('train');const r=document.querySelector('#s_fullAutoMic').closest('label').textContent;closeSettings();return r})()")
+        ok(word in lb, f'{L}: label on the page: ' + lb)
     ok(ev("helpParse('ru').items.length") == ev("HELP_KEYS.length") == 50, 'help item count')
     # вёрстка настройки
     for W in (360, 313, 277, 240):
         pg.set_viewport_size({'width': W, 'height': 600})
         for L in ('ru', 'uk', 'en'):
             ev(f"localStorage.setItem('app_lang','{L}')"); pg.reload(); pg.wait_for_timeout(300)
-            ev("openSettings(); settShow('train')"); pg.wait_for_timeout(150)
-            r = ev("(()=>{const e=document.getElementById('fullAutoMic').closest('label').getBoundingClientRect(); return [e.left, e.right, document.documentElement.clientWidth, document.documentElement.scrollWidth]})()")
+            ev("settOpen('train')"); pg.wait_for_timeout(150)
+            r = ev("(()=>{const e=document.getElementById('s_fullAutoMic').closest('label').getBoundingClientRect(); return [e.left, e.right, document.documentElement.clientWidth, document.documentElement.scrollWidth]})()")
             ok(r[0] >= 0 and r[1] <= r[2] + 1 and r[3] <= r[2] + 1, f'{L} {W}: setting fits ' + str(r))
     ok(not errs, 'no page errors: ' + str(errs))
     b.close()

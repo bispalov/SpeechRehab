@@ -1,6 +1,6 @@
 // Service worker: сохраняет приложение на устройстве, чтобы оно работало без интернета.
 // При любом изменении файлов приложения увеличивайте номер версии (v1 -> v2 ...).
-const VER = 'speech-rehab-v108';
+const VER = 'speech-rehab-v109';
 // Папка приложения определяется по адресу самого sw.js (на GitHub Pages это /SpeechRehab/),
 // поэтому приложение можно разместить в любой папке любого сайта без правки этого файла.
 const BASE = new URL('./', self.location).pathname;
@@ -13,7 +13,7 @@ function isOwnOldCache(k) {
   return i >= 0 ? k.slice(i + 1) === BASE : BASE === '/SpeechRehab/';          // прежние имена без папки (до v72) — только у копии в /SpeechRehab/
 }
 const PAGE = BASE + 'index.html';
-const ASSETS = ['', 'index.html', 'manifest.json', 'accents.js', 'dict-en.js', 'dict-uk.js', 'dict-ru.js', 'icon-192.png', 'icon-512.png'].map(f => BASE + f);
+const ASSETS = ['', 'index.html', 'sett.js', 'manifest.json', 'accents.js', 'dict-en.js', 'dict-uk.js', 'dict-ru.js', 'icon-192.png', 'icon-512.png'].map(f => BASE + f);
 const isPage = p => p === BASE || p === PAGE;
 const isLex = p => p.startsWith(BASE + 'lex/') && /^[a-z]+\.txt$/.test(p.slice(BASE.length + 4));
 

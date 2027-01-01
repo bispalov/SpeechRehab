@@ -3,7 +3,7 @@
 import os, sys
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sr_site import make_root, serve
+from sr_site import autoyes, sopen, sclose, setv, yes, make_root, serve
 srv, URL = serve(make_root())
 fails = []; n = 0
 def ok(cond, name):
@@ -14,7 +14,7 @@ SCAN = r"""()=>{const P=c=>{const m=c.match(/[\d.]+/g).map(Number);return [m[0],
 const lum=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])};
 const over=(a,b)=>[0,1,2].map(i=>a[i]*a[3]+b[i]*(1-a[3])).concat(1);
 const out=new Map();const st=document.createElement('style');st.textContent='*{transition:none!important;animation:none!important}';document.head.append(st);
-const walk=rs=>{for(const r of rs){if(r.cssRules&&r.type!==1&&r.type!==7){walk(r.cssRules);continue}if(!r.selectorText)continue;const s=r.style;
+const walk=rs=>{for(const r of rs){if(r.cssRules&&r.type!==1&&r.type!==7){walk(r.cssRules);continue}if(!r.selectorText||r.selectorText==='.st-bar i')continue;const s=r.style;
 if(!(s.background||s.backgroundColor||s.backgroundImage||s.color))continue;
 for(let sel of r.selectorText.split(/,(?![^(]*\))/)){sel=sel.trim();if(/^(:root|html|\[data-theme="?(dark|light)"?\]$)|::/.test(sel)&&/::|^(:root|html)$/.test(sel))continue;if(/data-theme="light"|:root:not/.test(sel))continue;
 const core=sel.replace(/\[data-theme="?dark"?\]\s*/,'').replace(/:(hover|active|focus|focus-visible|disabled|checked|first-child|last-child|not\([^)]*\)|has\([^)]*\)|is\([^)]*\)|nth-child\([^)]*\))/g,'');

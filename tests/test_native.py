@@ -154,23 +154,24 @@ with sync_playwright() as p:
     ck('wakeLock вмикає й вимикає екран', ev("(async()=>{__calls.length=0;const l=await navigator.wakeLock.request('screen');let r=0;l.addEventListener('release',()=>r++);await l.release();return JSON.stringify(__calls.map(x=>x[1].on))==='[true,false]'&&r===1&&l.released})()"))
     ck('window.open зовнішнього посилання', ev("(()=>{__calls.length=0;const w=window.open('https://wa.me/380','_blank','noopener');return !!w&&__n('openUrl')===1})()"))
 
-    # --- оновлення ---
-    ev("__calls.length=0;NATIVE.updCheck(true)"); pg.wait_for_selector('#apkUpd')
-    t = pg.inner_text('#apkUpd'); ck('вікно оновлення: версія, текст, розмір', '51' in t and 'Нове: перевірка' in t and '5' in t, t)
-    pg.screenshot(path=os.path.join(os.environ.get('NATIVE_SHOTS') or os.path.join(APP, 'tests', 'out'), NAME + '-upd.png')) if os.environ.get('NATIVE_SHOTS') else None
-    ck('кнопки не виходять за екран', ev("[...document.querySelectorAll('#apkUpd button')].every(b=>{const r=b.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.height>=56})"))
-    ck('«Назад» закриває вікно', ev("NATIVE.back()===true&&!document.querySelector('#apkUpd')"))
-    ev("window.__noInst=1;NATIVE.updCheck(true)"); pg.click('#apkGo'); W(100)
-    ck('спершу — дозвіл на встановлення', ev("__n('downloadApk')") == 0 and ev("document.querySelectorAll('#apkUpd button').length") == 2)
-    ev("window.__noInst=0;NATIVE.back();NATIVE.updCheck(true)"); W(150); pg.click('#apkGo'); W(200)
+    # --- оновлення: нічого не вискакує, лише значок на ⚙️ і сторінка «Застосунок → Оновлення» (sett.js) ---
+    OPEN = "settOpen('upd')"; BADGE = "document.querySelector('#settingsBtn').classList.contains('st-upd')"
+    ev("localStorage.removeItem('apk.upd');localStorage.removeItem('apk.updAt')"); ev(OPEN); W(150)
+    ck('сторінка «Оновлення»: версія, перевірка ввімкнена', '50' in pg.inner_text('.sx') and pg.get_attribute('#setUpdAuto', 'aria-pressed') == 'true')
+    pg.click('#updCheck'); pg.wait_for_selector('#updGo')
+    t = pg.inner_text('.sx'); ck('нова версія: номер, текст, розмір', '51' in t and 'Нове: перевірка' in t and '5' in t, t)
+    ck('кнопки не виходять за екран', ev("[...document.querySelectorAll('.sx button')].every(b=>{const r=b.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.height>=50})"))
+    ev("window.__noInst=1;__calls.length=0"); pg.click('#updGo'); W(150)
+    ck('спершу — дозвіл на встановлення', ev("__n('downloadApk')") == 0 and 'Дозволити' in pg.inner_text('#updGo'))
+    ev("window.__noInst=0;SETT.back()"); ck('«Назад» — до списку, значок на ⚙️', ev(BADGE)); ev(OPEN); W(100); pg.click('#updGo'); W(300)
     ck('завантажує файл версії (не постійну копію) і відкриває встановлення', ev("(__calls.find(x=>x[0]==='downloadApk')||[,{}])[1].url") == REL['assets'][1]['browser_download_url'] and ev("__n('install')") == 1)
-    ev("NATIVE.back();document.querySelectorAll('#apkMsg').forEach(x=>x.remove())")
-    ck('блок «Про застосунок»', ev("(()=>{const d=document.createElement('div');document.body.append(d);NATIVE.about(d);NATIVE.about(d);const ok=d.querySelectorAll('.apkbox').length===1&&!!d.querySelector('#apkCheck')&&d.querySelector('#apkAuto').checked;d.remove();return ok})()"))
+    ev("SETT.back()"); ev(OPEN); W(100); pg.click('#updSkip'); W(150); ck('пропущена версія: значка немає, оновити вручну можна', not ev(BADGE) and pg.locator('#updGo').count() == 1)
+    ev("localStorage.setItem('apk.updAt','0');localStorage.setItem('apk.updSkip','0');NATIVE.upd.check(false)"); W(300); ck('автоперевірка мовчки показує значок', ev(BADGE))
+    ev("document.querySelectorAll('#apkMsg').forEach(x=>x.remove())")
 
     # --- у самому застосунку ---
     ev("goHome();openSettings()"); W(150)
-    ck('⚙️ → «Про застосунок»: блок APK, без напису про чужий сайт', ev("document.querySelectorAll('#aboutBox .apkbox').length===1&&!document.querySelector('#aboutBox').textContent.includes(ABOUT_T.uk.mirror)"))
-    ck('«Назад» закриває налаштування', (ev("NATIVE.back()"), W(200), ev("!overlayOpen('settingsOverlay')&&screenName==='select'"))[2])
+    ck('«Назад» закриває налаштування', (ev("NATIVE.back()"), W(200), ev("!overlayOpen('sett')&&screenName==='select'"))[2])
     ev("__calls.length=0;recognizeOnce(()=>{window.__st=1},r=>{window.__res=r})"); W(60)
     ev("__sr('ready');__sr('begin');__sr('final',{texts:['Корова','корона','ворона']})"); W(100)
     ck('вправа: три варіанти до перевірки', ev("__st===1&&__res.alts.join()==='корова,корона,ворона'&&__res.how==='final'"), ev("JSON.stringify(__res)"))

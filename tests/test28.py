@@ -63,17 +63,17 @@ with sync_playwright() as p:
     ok(not ev("!!document.querySelector('.mode-card[data-m=teen]')") and 'teen' not in ev("HOME_MODES") and 'teen' not in ev("STAT_TABS"), 'no separate «Второй десяток» mode')
 
     # ===== настройка
-    ev("openSettings(); settShow('num')"); pg.wait_for_timeout(200)
+    ev("settOpen('num')"); pg.wait_for_timeout(200)
     opts = ev("[...document.querySelectorAll('#nmSetRange option')].map(o=>o.value)")
     ok('steps' in opts and opts.index('steps') == opts.index('teens') + 1, 'range option «11–20 по шагам» after 11–19')
     ok(ev("document.querySelector('#nmSetRange option[value=steps]').textContent") == '11–20 по шагам', 'option text')
-    ok(ev("getComputedStyle(document.getElementById('nmSetSteps')).display") == 'none', 'steps box hidden for other ranges')
+    ok(ev("!document.getElementById('nmStReset')"), 'steps box hidden for other ranges')
     ev("const s=document.getElementById('nmSetRange'); s.value='steps'; s.dispatchEvent(new Event('change'))"); pg.wait_for_timeout(100)
-    ok(ev("nmSet().range") == 'steps' and ev("getComputedStyle(document.getElementById('nmSetSteps')).display") != 'none', 'chosen: steps box shown')
-    t = ev("document.getElementById('nmSetSteps').innerText")
+    ok(ev("nmSet().range") == 'steps' and ev("!!document.getElementById('nmStReset')"), 'chosen: steps box shown')
+    t = ev("document.getElementById('sett').innerText")
     ok('Сейчас в работе: 11, 15' in t and '8' in t and 'Сейчас: 0 из 0' in t, 'box: numbers in practice and rule: ' + t.replace('\n', ' / '))
     ev("const s=document.getElementById('nmSetRange'); s.value='to20'; s.dispatchEvent(new Event('change'))")
-    ok(ev("getComputedStyle(document.getElementById('nmSetSteps')).display") == 'none', 'other range: box hidden again')
+    ok(ev("!document.getElementById('nmStReset')"), 'other range: box hidden again')
     ev("nmSetChange('range','steps'); closeSettings()")
 
     # ===== только числа в работе
@@ -120,15 +120,15 @@ with sync_playwright() as p:
 
     # ===== кнопки в настройках
     SETST(3, [1, 0])
-    ev("openSettings(); settShow('num'); nmStepsInfo()"); pg.wait_for_timeout(200)
-    ok('11, 15, 18' in ev("document.getElementById('nmSetSteps').innerText") and 'Сейчас: 1 из 2' in ev("document.getElementById('nmSetSteps').innerText"), 'box shows current numbers and count')
-    ev("document.querySelector('#nmSetSteps .nm-st-add').click()"); pg.wait_for_timeout(100)
-    ok(ST()['k'] == 4 and '11, 15, 18, 12' in ev("document.getElementById('nmSetSteps').innerText"), '«Добавить следующее число»')
-    ev("document.querySelector('#nmSetSteps .nm-st-reset').click()"); pg.wait_for_timeout(100)
-    ok(ST() is None and 'Сейчас в работе: 11, 15' in ev("document.getElementById('nmSetSteps').innerText"), '«Начать снова с двух чисел»')
+    ev("settOpen('num')"); pg.wait_for_timeout(200)
+    ok('11, 15, 18' in ev("document.getElementById('sett').innerText") and 'Сейчас: 1 из 2' in ev("document.getElementById('sett').innerText"), 'box shows current numbers and count')
+    ev("document.getElementById('nmStAdd').click()"); pg.wait_for_timeout(100)
+    ok(ST()['k'] == 4 and '11, 15, 18, 12' in ev("document.getElementById('sett').innerText"), '«Добавить следующее число»')
+    ev("document.getElementById('nmStReset').click()"); pg.wait_for_timeout(100)
+    ok(ST() is None and 'Сейчас в работе: 11, 15' in ev("document.getElementById('sett').innerText"), '«Начать снова с двух чисел»')
     SETST(10, [])
-    ev("nmStepsInfo()")
-    ok('Все числа от 11 до 20 уже в работе' in ev("document.getElementById('nmSetSteps').innerText") and ev("getComputedStyle(document.querySelector('#nmSetSteps .nm-st-add')).display") == 'none', 'all in: no add button')
+    ev("SETT.draw(true)")
+    ok('Все числа от 11 до 20 уже в работе' in ev("document.getElementById('sett').innerText") and ev("!document.getElementById('nmStAdd')"), 'all in: no add button')
     ok(ev("nmPool().join(',')") == '11,15,18,12,20,13,16,19,14,17', 'order: different-sounding first, 14 and 17 last')
     ok(ev("bkOwnKey('sr.num.steps.ru')"), 'progress goes into the data copy')
     ev("closeSettings()")
@@ -148,16 +148,16 @@ with sync_playwright() as p:
             q = ctx.new_page(); q.set_viewport_size({'width': w, 'height': 640}); q.on('pageerror', lambda e: errs.append(str(e)))
             q.goto(URL); q.wait_for_timeout(200)
             q.evaluate(f"localStorage.setItem('app_lang','{lang}'); localStorage.setItem('app_theme','dark'); localStorage.setItem('sr.num.set', JSON.stringify({{range:'steps'}}))"); q.reload(); q.wait_for_timeout(400)
-            q.evaluate("openSettings(); settShow('num')"); q.wait_for_timeout(150)
+            q.evaluate("settOpen('num')"); q.wait_for_timeout(150)
             r = q.evaluate(r"""(() => { const out = [], vw = document.documentElement.clientWidth;
-              document.querySelectorAll('#nmSetSteps, #nmSetSteps *').forEach(e => { const r = e.getBoundingClientRect(); if (!r.width) return;
+              document.querySelectorAll('#sett *').forEach(e => { const r = e.getBoundingClientRect(); if (!r.width) return;
                 if (r.right > vw + 1 || r.left < -1) out.push('OUT ' + e.className);
                 if (e.scrollWidth > e.clientWidth + 2) out.push('OVER ' + e.className);
                 if (e.tagName === 'BUTTON' && r.height < 40) out.push('SMALL ' + e.className); });
               if (document.documentElement.scrollWidth > vw + 1) out.push('HSCROLL'); return out; })()""")
             if r: bad.append(f'{lang} {w}: {r[:3]}')
             if lang == 'ru' and w == 360:
-                q.evaluate("document.getElementById('nmSetSteps').scrollIntoView({block:'center'})"); q.wait_for_timeout(100); q.screenshot(path='/tmp/nm_steps.png')
+                q.evaluate("document.getElementById('nmStReset').scrollIntoView({block:'center'})"); q.wait_for_timeout(100); q.screenshot(path='/tmp/nm_steps.png')
             q.close()
     ok(not bad, 'layout of the steps box 360/313/277/240 × ru/uk/en: ' + '; '.join(bad[:5]))
     ok(not errs, 'no page errors: ' + str(errs[:3]))

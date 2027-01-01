@@ -2,7 +2,7 @@ import threading, http.server, functools, json, sys
 from playwright.sync_api import sync_playwright
 
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sr_site import make_root, serve, shots_dir
+from sr_site import autoyes, sopen, sclose, setv, yes, make_root, serve, shots_dir
 ROOT = make_root()
 H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
 class Q(http.server.ThreadingHTTPServer): pass
@@ -113,7 +113,7 @@ with sync_playwright() as p:
     ok(ev("document.querySelectorAll('#wrScreen .abc-letter').length") == 0 and ev("!!document.querySelector('#wrScreen .wr-typed')") and ev("!!document.querySelector('#wrScreen .wr-check')"), 'wr: letters hidden, typed and check stay')
     ev("[...document.querySelectorAll('#wrScreen .abc-kbt')].find(b=>b.textContent.includes('▴')).click()")
     ok(ev("document.querySelectorAll('#wrScreen .abc-letter').length") > 30, 'wr: letters shown again')
-    ok(ev("!!document.getElementById('setWrAutoHide') && document.getElementById('setWrAutoHide').closest('.sg').dataset.g") == 'train', 'wr autohide setting in Words group')
+    ok(ev("(()=>{settOpen('wr');const r=!!document.getElementById('s_setWrAutoHide');closeSettings();return r})()"), 'wr autohide setting on the Writing page')
     ev("document.getElementById('setWrAutoHide').checked=true; extraSettingChanged('wrAutoHide'); document.querySelectorAll('#wrScreen .abc-letter')[0].click()")
     ok(ev("document.querySelectorAll('#wrScreen .abc-letter').length") == 0, 'wr: auto-collapse after letter')
     ev("wrBack()"); ok(ev("document.querySelectorAll('#wrScreen .abc-letter').length") > 30, 'wr: erase shows letters again')
@@ -147,7 +147,7 @@ with sync_playwright() as p:
     for gn, exp in [('0', ''), ('3', 'кор'), ('1', 'к')]:
         ev("document.getElementById('setWrGiven').value=%r; extraSettingChanged('wrGiven'); wrSetLevel(1); wr.word='ко-ро-ва'; wrNew(true)" % gn)
         ok(ev("wr.typed") == exp and ev("wr.given") == len(exp), 'given letters = ' + gn)
-    ok(ev("document.getElementById('optWrG2').textContent") == '2 буквы' and ev("document.getElementById('setWrGiven').closest('.sg').dataset.g") == 'train', 'given setting localized, in Words group')
+    ok(ev("(()=>{settOpen('wr');const r=document.getElementById('s_setWrGiven').options[2].textContent;closeSettings();return r})()").lower() == '2 буквы', 'given setting localized, on the Writing page')
     ev("wr.word='кот'; localStorage.setItem('sr.wr.given','3'); wrNew(true)")
     ok(ev("wr.typed") == 'ко', 'given never reveals whole word')
     ev("localStorage.setItem('sr.wr.given','1')")
@@ -182,7 +182,7 @@ with sync_playwright() as p:
     ev("document.getElementById('setWrGiven').value='0'; extraSettingChanged('wrGiven')")
     ok(ev("wr.typed") == '' and ev("wr.word") == 'Доброе утро', 'setting 0 applies immediately to current phrase')
     ev("localStorage.setItem('sr.wr.given','1')")
-    ev("openSettings()"); ok(ev("document.querySelector('.sg.open').dataset.g") == 'train', 'settings group for writing'); ev("closeSettings()")
+    ev("openSettings()"); ok(ev("SETT.page") == 'wr', 'settings page for writing'); ev("closeSettings()")
     ev("history.back()"); pg.wait_for_timeout(300)
     ok(ev("screenName") == 'select', 'back from writing')
     ev("localStorage.setItem('app_lang','en')"); pg.reload(); pg.wait_for_timeout(500)
