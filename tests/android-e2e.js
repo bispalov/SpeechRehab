@@ -33,7 +33,7 @@ const adb = c => execSync('adb shell ' + c).toString();
   await step('speech one phrase', `new Promise(ok=>{const E=[],r=new webkitSpeechRecognition();r.lang='en-US';r.interimResults=true;for(const k of ['start','end','error','nomatch','result'])r['on'+k]=e=>{E.push(k+(e.error?':'+e.error:''));if(k==='end')ok(E)};r.start();setTimeout(()=>{E.push('stop()');r.stop()},9000);setTimeout(()=>ok(E.concat('NO END')),20000)})`, v => v.includes('end'), 25000);
   await step('speech abort', `new Promise(ok=>{const E=[],r=new webkitSpeechRecognition();r.continuous=true;for(const k of ['start','end','error'])r['on'+k]=e=>{E.push(k+(e.error?':'+e.error:''));if(k==='end')ok(E)};r.start();setTimeout(()=>r.abort(),1500);setTimeout(()=>ok(E.concat('NO END')),6000)})`, v => v[v.length - 1] === 'end');
   await step('update page: check answers', `(async()=>{settOpen('upd');await NATIVE.upd.check(true);return (document.querySelector('#updMsg')||{}).textContent+'|'+!!document.querySelector('#updGo')})()`, v => v.length > 6, 30000);
-  await step('Back: page → list → closed', `[NATIVE.back(),!!document.querySelector('#sett .st-gr'),NATIVE.back(),settIsOpen()]`, v => v.join() === 'true,true,true,false');
+  await step('Back: page → list → closed', `(async()=>{const w=()=>new Promise(r=>setTimeout(r,600)),a=NATIVE.back();await w();const l=!!document.querySelector('#sett .st-gr'),b=NATIVE.back();await w();return [a,l,b,settIsOpen()]})()`, v => v.join() === 'true,true,true,false');
 
   // тема «Як у системі»: нічний режим телефона вмикається й вимикається на ходу
   await step('theme: as in system', "(()=>{themePref='auto';themeApply();return document.documentElement.dataset.theme})()", v => v === 'dark' || v === 'light');
