@@ -20,10 +20,10 @@
     <style>
         :root {
             /* Цвета — единые для пяти приложений, см. DESIGN.md */
-            --bg-color: #EEF2F5; --card-bg: #EEF2F5; --text-color: #14202B; --label-color: #14202B; --mute: #4B5866;
-            --input-bg: #FFFFFF; --input-border: #CBD5E1; --word-box-bg: #F6F8FA;
-            --option-btn-bg: #FFFFFF; --option-btn-text: #14202B; --option-btn-border: #2563EB; --option-btn-hover: #DCE8F8;
-            --shadow: rgba(0, 0, 0, 0.1); --navy: #16384F; --hi: #B07A00; --hit: #7A5200; --ok: #0E6B3A; --no: #9B1C13; --link: #1D4ED8;
+            --bg-color: #D1CBBD; --card-bg: #D1CBBD; --text-color: #0B0F13; --label-color: #0B0F13; --mute: #2E3439;
+            --input-bg: #E5E0D4; --input-border: #746D5E; --word-box-bg: #DAD4C7;
+            --option-btn-bg: #E5E0D4; --option-btn-text: #0B0F13; --option-btn-border: #2563EB; --option-btn-hover: #D3D5D8;
+            --shadow: rgba(0, 0, 0, 0.1); --navy: #16384F; --hi: #7E5300; --hit: #4A3000; --ok: #06401F; --no: #6E0D05; --link: #123C9C;
         }
 
         [data-theme="dark"] {
@@ -1330,6 +1330,18 @@
         [data-theme="dark"] #hearScreen .chip.pick:not(.online), [data-theme="dark"] #hearScreen .hbuild .sum .newest, [data-theme="dark"] .abc-word.armed, [data-theme="dark"] #hearScreen .wd.armed { background: #1D4ED8; color: #fff; }
         [data-theme="dark"] #readScreen .rd-word.sweep { background-image: linear-gradient(#5A4800, #5A4800); }
         [data-theme="dark"] #readScreen .rd-syl.on { background: #4A3B00; color: #FFE27A; border-color: #F2B705; }
+
+        /* ===== Светлая тема (песочная): плашки без ярких заливок, текст не слабее 4,5 : 1 ===== */
+        [data-theme="light"] .speech-result-box.correct, [data-theme="light"] .feedback-msg.praise { background-color: #CDDAC6; color: var(--ok); border: 2px solid #3F7A4F; }
+        [data-theme="light"] .speech-result-box.incorrect { background-color: #EACDC4; color: var(--no); border: 2px solid #B23A32; }
+        [data-theme="light"] .speech-result-box.info, [data-theme="light"] .feedback-msg.retry { background-color: #E5E0D4; color: var(--text-color); border: 2px solid var(--input-border); }
+        [data-theme="light"] .hint-box { background-color: #E8DDB5; color: var(--hit); border: 2px solid var(--hi); }
+        [data-theme="light"] .letter-tile.bad, [data-theme="light"] #readScreen .rd-syl.bad, [data-theme="light"] #fphScreen .fp-w.bad { background: #EACDC4 !important; color: var(--no) !important; border-color: #B23A32 !important; }
+        [data-theme="light"] .res-ok, [data-theme="light"] .wr-typed .wr-ok, [data-theme="light"] .ph-great { color: var(--ok); }
+        [data-theme="light"] .res-bad, [data-theme="light"] .day-cal-d.we, [data-theme="light"] .day-cal-w.we { color: var(--no); }
+        [data-theme="light"] .accent-char { color: #8F3800; }
+        [data-theme="light"] .res-calm, [data-theme="light"] .day-cal-w.now { color: var(--hit); }
+        [data-theme="light"] .mode-card.day-home, [data-theme="light"] #dayScreen .day-card, [data-theme="light"] #dayScreen .day-ev-line, [data-theme="light"] .day-cal-d.today { border-color: var(--hi); }
     </style>
 </head>
 <body>
@@ -8766,7 +8778,7 @@
         if (window.NATIVE) NATIVE.about(box);   // лише в APK: версія й «Перевірити оновлення» (app/native.js)
     }
     // Номер версии приложения (совпадает с номером в sw.js) — виден внизу настроек
-    const APP_VERSION = 107;
+    const APP_VERSION = 108;
     function syncSettGroups() {
         let ver = document.getElementById('appVer');
         if (!ver) { ver = document.createElement('div'); ver.id = 'appVer'; ver.className = 'app-ver'; document.getElementById('settingsPanel').appendChild(ver); }

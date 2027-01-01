@@ -48,8 +48,8 @@ with sync_playwright() as p:
     pg.evaluate("closeHelp();themeSet('light')"); ok(pg.evaluate("getComputedStyle(document.documentElement).colorScheme") == 'light', 'theme switch: light')
     c.close()
     c, pg = page('light'); pg.evaluate("startMode('full')")
-    for t, want in (('correct', ['rgb(212, 237, 218)', 'rgb(21, 87, 36)']), ('incorrect', ['rgb(248, 215, 218)', 'rgb(114, 28, 36)']), ('info', ['rgb(226, 227, 229)', 'rgb(56, 61, 65)'])):
-        ok(pg.evaluate(BOX + f"('{t}')") == want, f'light {t}: as before')
+    for t, want in (('correct', ['rgb(205, 218, 198)', 'rgb(6, 64, 31)']), ('incorrect', ['rgb(234, 205, 196)', 'rgb(110, 13, 5)']), ('info', ['rgb(229, 224, 212)', 'rgb(11, 15, 19)'])):
+        ok(pg.evaluate(BOX + f"('{t}')") == want, f'light {t}: sand palette (v108)')
     c.close(); ok(not errs, 'no page errors ' + str(errs[:3])); b.close()
 srv.shutdown()
 print(f"{n - len(fails)}/{n} passed")

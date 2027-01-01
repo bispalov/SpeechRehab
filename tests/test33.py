@@ -36,7 +36,7 @@ with sync_playwright() as p:
         o = pg.evaluate("[...document.querySelector('" + SEL + "').options].map(o=>[o.value,o.text])")
         check(f'{lang}: dark, light, as in system', [x[0] for x in o] == ['dark', 'light', 'auto'] and NAMES[lang] in o[2][1], o)
         pg.select_option(SEL, 'auto'); pg.wait_for_timeout(500)
-        check(f'{lang}: applied at once', pg.evaluate(TH) == 'light' and pg.evaluate("getComputedStyle(document.body).backgroundColor") == 'rgb(238, 242, 245)')
+        check(f'{lang}: applied at once', pg.evaluate(TH) == 'light' and pg.evaluate("getComputedStyle(document.body).backgroundColor") == 'rgb(209, 203, 189)')
         check(f'{lang}: 240 px, no sideways scroll', pg.evaluate('document.documentElement.scrollWidth<=innerWidth'))
         pg.reload(); pg.wait_for_timeout(400); check(f'{lang}: kept after restart', pg.evaluate(TH) == 'light' and pg.evaluate("localStorage.getItem('app_theme')") == 'auto', pg.evaluate("localStorage.getItem('app_theme')"))
         pg.emulate_media(color_scheme='dark'); pg.wait_for_timeout(500)
